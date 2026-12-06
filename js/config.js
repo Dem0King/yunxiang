@@ -9,7 +9,7 @@
     PRODUCTS_JSON_PATH: 'images/products.json',
     IMAGES_JSON_PATH: 'images/images.json',
     IMAGES_DIR: 'images',
-    ADMIN_PWD_SHA: '5c3ef2eb5c7e527c99a859aafa16d1b77a8bc68ccde24e1e6cd24264688c4c8c',
+    ADMIN_PWD_SHA: '34a7690d72f268775649e8c37c7da56f75f8e97b4301c563ac9b1ae17f379d69',
     KEYS: {
       TOKEN: 'yxf_gh_token',
       MODE: 'yxf_work_mode', // 'github' | 'draft'
