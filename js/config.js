@@ -1,0 +1,337 @@
+// 云祥家具城 全局配置与数据规范化工具
+(function (global) {
+  'use strict';
+
+  var CONFIG = {
+    GH_OWNER: 'Dem0King',
+    GH_REPO: 'yunxiang',
+    GH_BRANCH: 'main',
+    PRODUCTS_JSON_PATH: 'images/products.json',
+    IMAGES_JSON_PATH: 'images/images.json',
+    IMAGES_DIR: 'images',
+    ADMIN_PWD_SHA: '5c3ef2eb5c7e527c99a859aafa16d1b77a8bc68ccde24e1e6cd24264688c4c8c',
+    KEYS: {
+      TOKEN: 'yxf_gh_token',
+      MODE: 'yxf_work_mode', // 'github' | 'draft'
+      WISHLIST: 'yxf_wishlist',
+      DRAFT_SITE: 'yxf_draft_site',
+      DRAFT_GALLERY: 'yxf_draft_gallery',
+      CACHE_SITE: 'yxf_local_site',
+      CACHE_GALLERY: 'yxf_local_images',
+      PUBLIC_URL: 'yxf_public_url'
+    },
+    DEFAULT_PUBLIC_URL: 'https://dem0king.github.io/yunxiang/'
+  };
+
+  var CATEGORIES = {
+    sofa: {
+      id: 'sofa',
+      name: '沙发',
+      desc: '实木 · 软皮 · 布艺 · 多功能',
+      subs: [
+        { id: 'wood', name: '实木沙发' },
+        { id: 'leather', name: '软皮沙发' },
+        { id: 'fabric', name: '布艺沙发' },
+        { id: 'recliner', name: '多功能沙发' }
+      ],
+      sizePresets: ['2.8m 三人位', '3.2m 四人位', '3.6m 转角贵妃位', '单人功能位']
+    },
+    mattress: {
+      id: 'mattress',
+      name: '床垫',
+      desc: '独立弹簧 · 乳胶 · 护脊睡眠',
+      subs: [
+        { id: 'spring', name: '独立弹簧' },
+        { id: 'latex', name: '天然乳胶' },
+        { id: 'spine', name: '护脊偏硬' },
+        { id: 'kids', name: '青少年款' }
+      ],
+      sizePresets: ['1.8 × 2.0 m', '1.5 × 2.0 m', '1.2 × 2.0 m', '1.8 × 2.0 m / 1.5 × 2.0 m']
+    },
+    bed: {
+      id: 'bed',
+      name: '床',
+      desc: '实木床 · 软包床 · 储物床',
+      subs: [
+        { id: 'solid', name: '实木床' },
+        { id: 'soft', name: '软包床' },
+        { id: 'storage', name: '高箱储物床' }
+      ],
+      sizePresets: ['1.8 × 2.0 m', '1.5 × 2.0 m', '1.2 × 2.0 m']
+    },
+    dining: {
+      id: 'dining',
+      name: '餐桌',
+      desc: '岩板餐桌 · 实木餐桌 · 伸缩圆桌',
+      subs: [
+        { id: 'slate', name: '岩板餐桌' },
+        { id: 'wood', name: '实木餐桌' },
+        { id: 'round', name: '圆桌/伸缩桌' }
+      ],
+      sizePresets: ['1.4 × 0.8 m 一桌四椅', '1.6 × 0.9 m 一桌六椅', '1.35 m 可变圆桌']
+    },
+    wardrobe: {
+      id: 'wardrobe',
+      name: '衣柜',
+      desc: '推拉门 · 平开门 · 定制组合',
+      subs: [
+        { id: 'sliding', name: '推拉门衣柜' },
+        { id: 'hinged', name: '平开门衣柜' },
+        { id: 'custom', name: '组合衣柜' }
+      ],
+      sizePresets: ['1.6 m 四门', '2.0 m 五门', '2.4 m 组合款']
+    },
+    other: {
+      id: 'other',
+      name: '配套家具',
+      desc: '茶几 · 电视柜 · 床头柜 · 书桌',
+      subs: [
+        { id: 'table', name: '茶几/边几' },
+        { id: 'tv', name: '电视柜' },
+        { id: 'desk', name: '书桌/梳妆台' }
+      ],
+      sizePresets: ['1.3 × 0.7 m', '2.0 m 电视柜', '1.2 m 书桌']
+    }
+  };
+
+  var PRESET_BRANDS = ['喜临门', '琪辉功能沙发', '云祥严选'];
+  var PRESET_TAGS = ['主推', '新品', '热销', '特价', '展厅现货'];
+
+  var DEFAULT_STORE = {
+    name: '云祥家具城',
+    slogan: '恭城燕新路实体展厅，喜临门与琪辉官方授权',
+    notice: '全城送货上门，专业师傅免费安装，床垫质保10年',
+    address: '恭城燕新路 · 云祥家具城',
+    parking: '燕新路路边可停车，公交站步行3分钟',
+    hours: '每天 10:00 - 18:00',
+    phone: '18177310007',
+    backupPhones: ['13457337032', '18978398756'],
+    wechatSameAsPhone: true,
+    wechatQr: '',
+    amap: { lng: 110.8295, lat: 24.8336, name: '云祥家具城' }
+  };
+
+  function escapeHtml(str) {
+    if (str === null || str === undefined) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function rawURL(path) {
+    var clean = String(path || '').replace(/^\/+/, '');
+    return 'https://raw.githubusercontent.com/' + CONFIG.GH_OWNER + '/' + CONFIG.GH_REPO + '/' + CONFIG.GH_BRANCH + '/' + clean;
+  }
+
+  function apiURL(path) {
+    var clean = String(path || '').replace(/^\/+/, '');
+    return 'https://api.github.com/repos/' + CONFIG.GH_OWNER + '/' + CONFIG.GH_REPO + '/contents/' + clean;
+  }
+
+  // 解析图片地址：dataURL 或本地相对路径直接用，历史 raw URL 自动提取相对路径以提高加载稳定性
+  function resolveImageUrl(url) {
+    if (!url) return '';
+    var s = String(url).trim();
+    if (s.indexOf('data:') === 0 || s.indexOf('blob:') === 0) return s;
+    var marker = '/' + CONFIG.GH_OWNER + '/' + CONFIG.GH_REPO + '/' + CONFIG.GH_BRANCH + '/';
+    var idx = s.indexOf(marker);
+    if (idx !== -1) {
+      return s.slice(idx + marker.length).split('?')[0];
+    }
+    return s;
+  }
+
+  // 当相对路径在本地或未同步 CDN 时，给出 raw.githubusercontent.com 回退地址
+  function getFallbackRawUrl(url) {
+    if (!url) return '';
+    var s = String(url).trim();
+    if (s.indexOf('data:') === 0 || s.indexOf('http') === 0) return '';
+    return rawURL(s.split('?')[0]);
+  }
+
+  function getCategoryName(catId) {
+    return (CATEGORIES[catId] && CATEGORIES[catId].name) || '其他';
+  }
+
+  function getSubName(catId, subId) {
+    var cat = CATEGORIES[catId];
+    if (!cat || !subId) return '';
+    for (var i = 0; i < cat.subs.length; i++) {
+      if (cat.subs[i].id === subId) return cat.subs[i].name;
+    }
+    return '';
+  }
+
+  function formatPrice(product) {
+    if (!product) return '到店咨询';
+    var mode = product.priceMode || 'consult';
+    var val = product.price !== undefined && product.price !== null ? String(product.price).trim() : '';
+    var unit = product.priceUnit ? String(product.priceUnit).trim() : '';
+    if (mode === 'fixed' && val) {
+      return '¥' + val + (unit ? ' ' + unit : '');
+    }
+    if (mode === 'from' && val) {
+      return '¥' + val + ' 起';
+    }
+    return '到店咨询';
+  }
+
+  function normalizeProduct(p, idx) {
+    var item = p && typeof p === 'object' ? Object.assign({}, p) : {};
+    item.id = item.id || ('p' + (idx + 1));
+    item.brand = item.brand || '云祥严选';
+    item.name = item.name || '未命名商品';
+    item.model = item.model || '';
+    item.desc = item.desc || '';
+    item.tag = item.tag || '';
+    item.tagType = item.tagType || (item.tag === '新品' ? 'new' : (item.tag ? 'hot' : ''));
+    item.category = CATEGORIES[item.category] ? item.category : 'other';
+    item.sub = item.sub || '';
+    item.priceMode = item.priceMode || (item.price ? 'fixed' : 'consult');
+    item.price = item.price !== undefined && item.price !== null ? String(item.price) : '';
+    item.priceUnit = item.priceUnit || '';
+    item.inStock = item.inStock !== false;
+    item.status = item.status === 'off' ? 'off' : 'on';
+    item.specs = Object.assign({ size: '', material: '', color: '', warranty: '' }, item.specs || {});
+    var imgs = Array.isArray(item.images) ? item.images.filter(Boolean) : [];
+    if (imgs.length === 0 && item.image) imgs = [item.image];
+    item.images = imgs.map(resolveImageUrl);
+    item.image = item.images[0] || resolveImageUrl(item.image || '');
+    item.updatedAt = item.updatedAt || '';
+    return item;
+  }
+
+  function normalizeBrand(b, idx) {
+    var item = b && typeof b === 'object' ? Object.assign({}, b) : {};
+    item.id = item.id || ('b' + (idx + 1));
+    item.name = item.name || '合作品牌';
+    item.badge = item.badge || '合作品牌';
+    item.badgeType = item.badgeType || 'new';
+    item.desc = item.desc || '';
+    item.feature = Boolean(item.feature);
+    item.image = resolveImageUrl(item.image || '');
+    return item;
+  }
+
+  function normalizeSiteData(raw) {
+    var data = raw && typeof raw === 'object' ? raw : {};
+    var store = Object.assign({}, DEFAULT_STORE, data.store || {});
+    store.backupPhones = Array.isArray(store.backupPhones) ? store.backupPhones.filter(Boolean) : DEFAULT_STORE.backupPhones.slice();
+    store.amap = Object.assign({}, DEFAULT_STORE.amap, store.amap || {});
+    store.wechatQr = resolveImageUrl(store.wechatQr || '');
+
+    var products = Array.isArray(data.products) ? data.products.map(normalizeProduct) : [];
+    var brands = Array.isArray(data.brands) ? data.brands.map(normalizeBrand) : [];
+    return {
+      schemaVersion: 2,
+      store: store,
+      products: products,
+      brands: brands
+    };
+  }
+
+  function normalizeGallery(raw) {
+    if (!Array.isArray(raw)) return [];
+    return raw.map(function (item) {
+      var obj = item && typeof item === 'object' ? Object.assign({}, item) : {};
+      obj.name = obj.name || ('img_' + Date.now() + '.jpg');
+      obj.url = resolveImageUrl(obj.url || (obj.name ? CONFIG.IMAGES_DIR + '/' + obj.name : ''));
+      obj.caption = obj.caption || '';
+      obj.time = obj.time || '';
+      return obj;
+    });
+  }
+
+  function formatPhoneDisplay(num) {
+    var digits = String(num || '').replace(/\D/g, '');
+    if (digits.length === 11) {
+      return digits.slice(0, 3) + ' ' + digits.slice(3, 7) + ' ' + digits.slice(7);
+    }
+    return String(num || '');
+  }
+
+  function getPublicBaseUrl() {
+    try {
+      var saved = localStorage.getItem(CONFIG.KEYS.PUBLIC_URL);
+      if (saved) return saved.replace(/\/?$/, '/');
+    } catch (e) {}
+    if (global.location && global.location.hostname && global.location.hostname !== 'localhost' && global.location.hostname !== '127.0.0.1') {
+      var path = global.location.pathname.replace(/[^/]*$/, '');
+      return global.location.origin + path;
+    }
+    return CONFIG.DEFAULT_PUBLIC_URL;
+  }
+
+  function showToast(msg, type) {
+    var el = document.getElementById('yxToast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'yxToast';
+      el.className = 'yx-toast';
+      el.setAttribute('role', 'status');
+      el.setAttribute('aria-live', 'polite');
+      document.body.appendChild(el);
+    }
+    el.textContent = msg || '';
+    el.className = 'yx-toast ' + (type || '') + ' show';
+    clearTimeout(el._timer);
+    el._timer = setTimeout(function () {
+      el.classList.remove('show');
+    }, 2600);
+  }
+
+  function copyText(text, successMsg) {
+    var str = String(text || '');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(str).then(function () {
+        showToast(successMsg || ('已复制：' + str), 'success');
+        return true;
+      }).catch(function () {
+        return fallbackCopy(str, successMsg);
+      });
+    }
+    return Promise.resolve(fallbackCopy(str, successMsg));
+  }
+
+  function fallbackCopy(str, successMsg) {
+    var ta = document.createElement('textarea');
+    ta.value = str;
+    ta.style.cssText = 'position:fixed;left:-9999px;top:0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try {
+      ok = document.execCommand('copy');
+      if (ok) showToast(successMsg || ('已复制：' + str), 'success');
+    } catch (e) {}
+    document.body.removeChild(ta);
+    if (!ok) showToast('请长按或手动复制', 'error');
+    return ok;
+  }
+
+  global.YX = {
+    CONFIG: CONFIG,
+    CATEGORIES: CATEGORIES,
+    PRESET_BRANDS: PRESET_BRANDS,
+    PRESET_TAGS: PRESET_TAGS,
+    DEFAULT_STORE: DEFAULT_STORE,
+    escapeHtml: escapeHtml,
+    rawURL: rawURL,
+    apiURL: apiURL,
+    resolveImageUrl: resolveImageUrl,
+    getFallbackRawUrl: getFallbackRawUrl,
+    getCategoryName: getCategoryName,
+    getSubName: getSubName,
+    formatPrice: formatPrice,
+    normalizeProduct: normalizeProduct,
+    normalizeSiteData: normalizeSiteData,
+    normalizeGallery: normalizeGallery,
+    formatPhoneDisplay: formatPhoneDisplay,
+    getPublicBaseUrl: getPublicBaseUrl,
+    showToast: showToast,
+    copyText: copyText
+  };
+})(window);

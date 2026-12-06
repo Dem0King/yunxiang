@@ -1,31 +1,36 @@
 [
   {
     "name": "img_1788608925448_j2gxwd.jpg",
-    "url": "https://raw.githubusercontent.com/Dem0King/yunxiang/main/images/img_1788608925448_j2gxwd.jpg",
+    "url": "images/img_1788608925448_j2gxwd.jpg",
+    "caption": "门店实景展厅",
     "sha": "ba1c0457bce36a84ab702f7cf4279ca5f34afe98",
     "time": "2026-09-05T11:48:48.448Z"
   },
   {
     "name": "img_1788608864084_z3v48e.jpg",
-    "url": "https://raw.githubusercontent.com/Dem0King/yunxiang/main/images/img_1788608864084_z3v48e.jpg",
+    "url": "images/img_1788608864084_z3v48e.jpg",
+    "caption": "品牌陈列区",
     "sha": "c63160e0aeef8de326e5fcc1316e921c0d914816",
     "time": "2026-09-05T11:47:47.101Z"
   },
   {
     "name": "img_1788608604224_6woke2.jpg",
-    "url": "https://raw.githubusercontent.com/Dem0King/yunxiang/main/images/img_1788608604224_6woke2.jpg",
+    "url": "images/img_1788608604224_6woke2.jpg",
+    "caption": "睡眠体验区",
     "sha": "1f38803ff5488a5b5ce3814426491b40858d3666",
     "time": "2026-09-05T11:43:27.537Z"
   },
   {
     "name": "img_1788608532067_mv3hoc.jpg",
-    "url": "https://raw.githubusercontent.com/Dem0King/yunxiang/main/images/img_1788608532067_mv3hoc.jpg",
+    "url": "images/img_1788608532067_mv3hoc.jpg",
+    "caption": "客厅沙发实拍",
     "sha": "0350b3a79b7b81bfbd7c43693134f4fa7a21f8ba",
     "time": "2026-09-05T11:42:15.282Z"
   },
   {
     "name": "img_1788530469931_wusncu.jpg",
-    "url": "https://raw.githubusercontent.com/Dem0King/yunxiang/main/images/img_1788530469931_wusncu.jpg",
+    "url": "images/img_1788530469931_wusncu.jpg",
+    "caption": "展厅实拍",
     "sha": "e8bacd58d9fccf6bedbc57f9813990d1f78583d3",
     "time": "2026-09-04T14:01:12.266Z"
   }

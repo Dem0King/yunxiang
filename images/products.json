@@ -1,40 +1,109 @@
 {
+  "schemaVersion": 2,
+  "store": {
+    "name": "云祥家具城",
+    "slogan": "恭城燕新路实体展厅，喜临门与琪辉官方授权",
+    "notice": "全城送货上门，专业师傅免费安装，床垫质保10年",
+    "address": "恭城燕新路 · 云祥家具城",
+    "parking": "燕新路路边可停车，公交站步行3分钟",
+    "hours": "每天 10:00 - 18:00",
+    "phone": "18177310007",
+    "backupPhones": [
+      "13457337032",
+      "18978398756"
+    ],
+    "wechatSameAsPhone": true,
+    "wechatQr": "",
+    "amap": {
+      "lng": 110.8295,
+      "lat": 24.8336,
+      "name": "云祥家具城"
+    }
+  },
   "products": [
     {
       "id": "p1",
       "brand": "喜临门",
       "name": "欢乐颂 系列床垫",
+      "model": "XLM-HLS",
       "desc": "独立袋装弹簧 + 乳胶舒适层，贴合人体曲线，静音抗干扰。喜临门旗舰系列，为深度睡眠而生。",
       "tag": "主推",
-      "tagType": "",
+      "tagType": "hot",
       "action": "咨询价格",
       "category": "mattress",
-      "sub": "",
-      "image": "https://raw.githubusercontent.com/Dem0King/yunxiang/main/images/product_1_1788553492634.jpg?t=1788553496223"
+      "sub": "spring",
+      "priceMode": "consult",
+      "price": "",
+      "priceUnit": "元/张",
+      "inStock": true,
+      "status": "on",
+      "specs": {
+        "size": "1.8 × 2.0 m / 1.5 × 2.0 m",
+        "material": "独立袋装弹簧 + 天然乳胶",
+        "color": "经典米白",
+        "warranty": "质保10年"
+      },
+      "image": "images/product_1_1788553492634.jpg",
+      "images": [
+        "images/product_1_1788553492634.jpg"
+      ],
+      "updatedAt": "2026-09-05T14:30:00.000Z"
     },
     {
       "id": "p2",
       "brand": "琪辉",
       "name": "电动功能沙发",
-      "desc": "一键电动调节，可躺可坐可睡。",
+      "model": "QH-801",
+      "desc": "一键电动调节靠背与脚踏，可坐可躺可小憩，包裹感强，适合现代客厅与小户型。",
       "tag": "新品",
       "tagType": "new",
       "action": "咨询价格",
       "category": "sofa",
       "sub": "recliner",
-      "image": "https://raw.githubusercontent.com/Dem0King/yunxiang/main/images/product_2_1788553508127.jpg?t=1788553510826"
+      "priceMode": "consult",
+      "price": "",
+      "priceUnit": "元/套",
+      "inStock": true,
+      "status": "on",
+      "specs": {
+        "size": "三人位 / 多规格可选",
+        "material": "科技布 / 高弹海绵 / 合金支架",
+        "color": "暖咖色",
+        "warranty": "质保3年"
+      },
+      "image": "images/product_2_1788553508127.jpg",
+      "images": [
+        "images/product_2_1788553508127.jpg"
+      ],
+      "updatedAt": "2026-09-05T14:30:00.000Z"
     },
     {
       "id": "p3",
       "brand": "喜临门",
       "name": "云呼吸系列床垫",
-      "desc": "高密度回弹海绵，可拆洗面料。",
+      "model": "XLM-YHX",
+      "desc": "高密度回弹海绵搭配可拆洗亲肤面料，透气舒爽，打理省心。",
       "tag": "",
       "tagType": "",
       "action": "咨询价格",
       "category": "mattress",
-      "sub": "",
-      "image": "https://raw.githubusercontent.com/Dem0King/yunxiang/main/images/product_3_1788553604128.jpg?t=1788553607229"
+      "sub": "latex",
+      "priceMode": "consult",
+      "price": "",
+      "priceUnit": "元/张",
+      "inStock": true,
+      "status": "on",
+      "specs": {
+        "size": "1.8 × 2.0 m / 1.5 × 2.0 m",
+        "material": "高密度回弹海绵 + 可拆洗面料",
+        "color": "云朵白",
+        "warranty": "质保10年"
+      },
+      "image": "images/product_3_1788553604128.jpg",
+      "images": [
+        "images/product_3_1788553604128.jpg"
+      ],
+      "updatedAt": "2026-09-05T14:30:00.000Z"
     }
   ],
   "brands": [
@@ -43,18 +112,18 @@
       "name": "喜临门",
       "badge": "核心品牌",
       "badgeType": "core",
-      "desc": "喜临门家居，专注睡眠与健康，国内知名的床垫品牌。以优质弹簧、乳胶、记忆棉技术，为每一个家庭带来健康好睡眠。云祥家具城为喜临门恭城区域代理，全系产品均可到店体验。",
+      "desc": "喜临门家居专注睡眠与健康，以独立弹簧、天然乳胶与记忆棉技术带来整夜安稳支撑。云祥家具城为恭城区域正式代理，全系床垫可到店试躺。",
       "feature": true,
-      "image": "https://raw.githubusercontent.com/Dem0King/yunxiang/main/images/brand_1_1788548431251.jpg?t=1788548434425"
+      "image": "images/brand_1_1788548431251.jpg"
     },
     {
       "id": "b2",
       "name": "琪辉功能沙发",
-      "badge": "新增品牌",
+      "badge": "合作品牌",
       "badgeType": "new",
-      "desc": "琪辉功能沙发，专注多功能沙发领域，可躺可坐可睡，一键电动调节，小户型也能舒适自如。",
+      "desc": "琪辉专注多功能电动沙发研发，一键调节坐躺角度，兼顾客厅待客与日常小憩，大小户型皆能舒展自如。",
       "feature": false,
-      "image": "https://raw.githubusercontent.com/Dem0King/yunxiang/main/images/brand_2_1788553379400.jpg?t=1788553382479"
+      "image": "images/brand_2_1788553379400.jpg"
     }
   ]
 }

@@ -1,78 +1,94 @@
-// 云祥家具城 Service Worker
-// 版本号，更新时修改此值会触发缓存更新
-const CACHE_VERSION = 'v1.0.0';
-const CACHE_NAME = `yunxiang-${CACHE_VERSION}`;
+// 云祥家具城 Service Worker v2.0.1
+const CACHE_VERSION = 'v2.0.1';
+const STATIC_CACHE = `yunxiang-static-${CACHE_VERSION}`;
+const RUNTIME_CACHE = `yunxiang-runtime-${CACHE_VERSION}`;
 
-// 需要缓存的静态资源
-const STATIC_ASSETS = [
-  '/',
-  '/index.html',
-  '/manifest.json',
-  '/images/icon-192.png',
-  '/images/icon-512.png'
+const PRECACHE_URLS = [
+  './',
+  './index.html',
+  './admin.html',
+  './category.html',
+  './manifest.json',
+  './css/tokens.css',
+  './css/store.css',
+  './css/admin.css',
+  './js/config.js',
+  './js/storage.js',
+  './js/qrcode.js',
+  './js/pwa.js',
+  './js/store.js',
+  './js/admin.js',
+  './images/icon-192.png',
+  './images/icon-512.png',
+  './images/apple-touch-icon.png'
 ];
 
-// 安装事件 - 预缓存静态资源
 self.addEventListener('install', event => {
   event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => {
-        console.log('缓存静态资源');
-        return cache.addAll(STATIC_ASSETS);
-      })
+    caches.open(STATIC_CACHE)
+      .then(cache => cache.addAll(PRECACHE_URLS))
       .then(() => self.skipWaiting())
   );
 });
 
-// 激活事件 - 清理旧缓存
 self.addEventListener('activate', event => {
   event.waitUntil(
-    caches.keys().then(cacheNames => {
+    caches.keys().then(names => {
       return Promise.all(
-        cacheNames
-          .filter(name => name !== CACHE_NAME)
+        names
+          .filter(name => name !== STATIC_CACHE && name !== RUNTIME_CACHE)
           .map(name => caches.delete(name))
       );
     }).then(() => self.clients.claim())
   );
 });
 
-// 请求拦截 - 网络优先策略
 self.addEventListener('fetch', event => {
   const { request } = event;
-  
-  // 跳过非GET请求
   if (request.method !== 'GET') return;
-  
-  // 跳过API请求（GitHub API）
-  if (request.url.includes('api.github.com')) return;
-  
-  // 跳过外部资源（CDN图片等）
-  if (!request.url.startsWith(self.location.origin)) return;
-  
+
+  const url = new URL(request.url);
+  if (url.hostname === 'api.github.com') return;
+  if (url.origin !== self.location.origin) return;
+
+  // HTML、JSON、CSS、JS：网络优先，更新同步写入当前缓存，断网回退缓存
+  if (
+    request.mode === 'navigate' ||
+    url.pathname.endsWith('.html') ||
+    url.pathname.endsWith('.json') ||
+    url.pathname.endsWith('.css') ||
+    url.pathname.endsWith('.js')
+  ) {
+    event.respondWith(
+      fetch(request)
+        .then(res => {
+          if (res && res.ok) {
+            const clone = res.clone();
+            caches.open(STATIC_CACHE).then(c => c.put(request, clone));
+          }
+          return res;
+        })
+        .catch(() =>
+          caches.match(request).then(cached => cached || caches.match('./index.html'))
+        )
+    );
+    return;
+  }
+
+  // 图片与图标资源：缓存优先并后台刷新同一缓存
   event.respondWith(
-    fetch(request)
-      .then(response => {
-        // 网络请求成功，更新缓存
-        if (response && response.status === 200) {
-          const responseClone = response.clone();
-          caches.open(CACHE_NAME).then(cache => {
-            cache.put(request, responseClone);
-          });
-        }
-        return response;
+    caches.open(RUNTIME_CACHE).then(cache =>
+      cache.match(request).then(cached => {
+        const networkFetch = fetch(request)
+          .then(res => {
+            if (res && res.ok) {
+              cache.put(request, res.clone());
+            }
+            return res;
+          })
+          .catch(() => cached || caches.match(request));
+        return cached || networkFetch || caches.match(request);
       })
-      .catch(() => {
-        // 网络失败，从缓存读取
-        return caches.match(request).then(cachedResponse => {
-          if (cachedResponse) {
-            return cachedResponse;
-          }
-          // 如果是页面请求，返回离线页面
-          if (request.headers.get('accept').includes('text/html')) {
-            return caches.match('/index.html');
-          }
-        });
-      })
+    )
   );
 });

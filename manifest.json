@@ -1,28 +1,43 @@
 {
-  "name": "云祥家具城",
+  "name": "云祥家具城 · 展厅选品画册",
   "short_name": "云祥家具",
-  "description": "恭城燕新路家具展厅，代理喜临门床垫、琪辉功能沙发",
-  "start_url": "/",
+  "description": "恭城燕新路实体展厅，喜临门与琪辉功能沙发官方授权，扫码查看全部家具款式与规格。",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#faf8f5",
-  "theme_color": "#3d2b1f",
+  "background_color": "#F7F6F3",
+  "theme_color": "#2C211B",
   "orientation": "portrait-primary",
   "lang": "zh-CN",
   "icons": [
     {
       "src": "images/icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     },
     {
       "src": "images/icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "浏览全部商品",
+      "short_name": "选品",
+      "url": "./index.html#catalog"
     },
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' fill='%233d2b1f' rx='32'/%3E%3Cpath d='M48 136 C32 136 20 124 20 108 C20 92 32 84 48 84 C48 60 68 44 96 44 C124 44 144 60 144 84 C160 84 172 92 172 108 C172 124 160 136 144 136' stroke='%23c89b6f' stroke-width='10' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cline x1='40' y1='152' x2='152' y2='152' stroke='%23c89b6f' stroke-width='10' stroke-linecap='round'/%3E%3Cline x1='56' y1='152' x2='56' y2='168' stroke='%23c89b6f' stroke-width='10' stroke-linecap='round'/%3E%3Cline x1='136' y1='152' x2='136' y2='168' stroke='%23c89b6f' stroke-width='10' stroke-linecap='round'/%3E%3C/svg%3E",
-      "sizes": "192x192",
-      "type": "image/svg+xml"
+      "name": "到店指南与电话",
+      "short_name": "到店",
+      "url": "./index.html#store"
+    },
+    {
+      "name": "商家管理后台",
+      "short_name": "后台",
+      "url": "./admin.html"
     }
   ]
 }

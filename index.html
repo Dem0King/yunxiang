@@ -3,2133 +3,320 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#3d2b1f">
+<meta name="theme-color" content="#2C211B">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="云祥家具城">
-<meta name="description" content="云祥家具城，恭城燕新路家具展厅，代理喜临门、琪辉功能沙发。沙发、床、床垫、餐桌、衣柜等品牌家具，温暖每一个家。">
-<meta name="format-detection" content="telephone=no">
-<meta name="wx:title" content="云祥家具城 — 温暖每一个家">
-<meta name="wx:desc" content="恭城燕新路家具展厅，代理喜临门、琪辉功能沙发">
-<!-- 微信/OpenGraph 分享卡片 -->
-<meta property="og:title" content="云祥家具城 — 温暖每一个家">
-<meta property="og:description" content="恭城燕新路家具展厅，代理喜临门、琪辉功能沙发。到店体验，让家成为你最想待的地方。">
+<meta name="description" content="云祥家具城，恭城燕新路实体展厅，喜临门与琪辉功能沙发授权，扫码查看全部家具款式与规格。">
+<meta property="og:title" content="云祥家具城 · 实体展厅数字画册">
+<meta property="og:description" content="恭城燕新路实体展厅，代理喜临门床垫、琪辉功能沙发，到店试坐试躺。">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="zh_CN">
-<meta property="og:site_name" content="云祥家具城">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="云祥家具城 — 温暖每一个家">
-<meta name="twitter:description" content="恭城燕新路家具展厅，代理喜临门、琪辉功能沙发。">
-<title>云祥家具城 — 温暖每一个家 | 恭城燕新路</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' fill='%233d2b1f' rx='8'/%3E%3Cpath d='M12 34 C8 34 5 31 5 27 C5 23 8 21 12 21 C12 15 17 11 24 11 C31 11 36 15 36 21 C40 21 43 23 43 27 C43 31 40 34 36 34' stroke='%23c89b6f' stroke-width='2.5' stroke-linecap='round' fill='none'/%3E%3Cline x1='10' y1='38' x2='38' y2='38' stroke='%23c89b6f' stroke-width='2.5' stroke-linecap='round'/%3E%3Cline x1='14' y1='38' x2='14' y2='42' stroke='%23c89b6f' stroke-width='2.5' stroke-linecap='round'/%3E%3Cline x1='34' y1='38' x2='34' y2='42' stroke='%23c89b6f' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E" type="image/svg+xml">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' fill='%233d2b1f' rx='32'/%3E%3Cpath d='M48 136 C32 136 20 124 20 108 C20 92 32 84 48 84 C48 60 68 44 96 44 C124 44 144 60 144 84 C160 84 172 92 172 108 C172 124 160 136 144 136' stroke='%23c89b6f' stroke-width='10' stroke-linecap='round' fill='none'/%3E%3Cline x1='40' y1='152' x2='152' y2='152' stroke='%23c89b6f' stroke-width='10' stroke-linecap='round'/%3E%3Cline x1='56' y1='152' x2='56' y2='168' stroke='%23c89b6f' stroke-width='10' stroke-linecap='round'/%3E%3Cline x1='136' y1='152' x2='136' y2='168' stroke='%23c89b6f' stroke-width='10' stroke-linecap='round'/%3E%3C/svg%3E">
-<!-- 字体已改为系统字体，无需加载 Google Fonts -->
+<title>云祥家具城 · 实体展厅数字画册</title>
+<link rel="icon" href="images/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
-<style>
-/* ═══════════════════════════════════════════════════════
-   云祥家具城 — V3  玻璃拟态 + 琪辉品牌 + 移动扫码优化
-   ═══════════════════════════════════════════════════════ */
-:root {
-  --space-xs:4px; --space-sm:8px; --space-md:12px; --space-base:16px;
-  --space-lg:20px; --space-xl:24px; --space-2xl:32px; --space-3xl:40px;
-  --space-4xl:48px; --space-5xl:64px; --space-6xl:80px; --space-7xl:96px;
-  --c-bg:#faf8f5; --c-text:#2c2218; --c-text-muted:#8b7d6b;
-  --c-primary:#3d2b1f; --c-secondary:#c89b6f; --c-accent:#d4a574;
-  --c-border:#e8e0d5; --c-card-bg:#fff; --c-heading:#6b4423;
-  --c-success:#16a34a; --c-warning:#f59e0b; --c-error:#dc2626; --c-info:#3b82f6;
-  --font-heading:"Songti SC","Noto Serif SC","SimSun",serif;
-  --font-body:"PingFang SC","Microsoft YaHei UI","Noto Sans SC",system-ui,sans-serif;
-  --radius-sm:6px; --radius-md:10px; --radius-lg:16px; --radius-xl:24px;
-  --shadow-sm:0 1px 3px rgba(61,43,31,.08);
-  --shadow-md:0 4px 12px rgba(61,43,31,.1);
-  --shadow-lg:0 12px 32px rgba(61,43,31,.15);
-  --ease:cubic-bezier(.2,0,0,1);
-  --ease-spring:cubic-bezier(.34,1.56,.64,1);
-  --tf:150ms var(--ease); --td:200ms var(--ease); --ts:400ms var(--ease);
-  /* ═══ 玻璃拟态变量 ═══ */
-  --glass-bg:rgba(255,255,255,.55);
-  --glass-bg-strong:rgba(255,255,255,.72);
-  --glass-bg-dark:rgba(61,43,31,.55);
-  --glass-border:rgba(255,255,255,.45);
-  --glass-border-dark:rgba(200,155,111,.35);
-  --glass-blur:blur(16px);
-  --glass-blur-strong:blur(24px);
-  --glass-shadow:0 8px 32px rgba(61,43,31,.08);
-  --glass-shadow-hover:0 16px 48px rgba(61,43,31,.12);
-  --glass-inset:inset 0 1px 0 rgba(255,255,255,.5);
-}
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:var(--font-body);font-size:16px;line-height:1.6;color:var(--c-text);background:var(--c-bg);overflow-x:hidden;-webkit-tap-highlight-color:transparent}
-
-/* ═══ 加载动画 ═══ */
-.loading-screen{position:fixed;inset:0;z-index:9999;background:linear-gradient(135deg,#3d2b1f,#2a1e15);display:flex;align-items:center;justify-content:center;transition:opacity .5s,visibility .5s}
-.loading-screen.hide{opacity:0;visibility:hidden;pointer-events:none}
-.loading-content{text-align:center;color:#faf8f5}
-.loading-logo{width:80px;height:80px;margin:0 auto var(--space-xl);color:var(--c-accent);animation:pulse 2s ease-in-out infinite}
-.loading-logo svg{width:100%;height:100%}
-@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.1);opacity:.8}}
-.loading-text{font-family:var(--font-heading);font-size:24px;font-weight:700;margin-bottom:var(--space-xl);letter-spacing:.1em}
-.loading-bar{width:200px;height:3px;background:rgba(255,255,255,.2);border-radius:10px;overflow:hidden;margin:0 auto var(--space-lg)}
-.loading-bar-inner{width:0;height:100%;background:linear-gradient(90deg,var(--c-accent),var(--c-secondary));border-radius:10px;animation:loadingProgress 1.5s ease-out forwards}
-@keyframes loadingProgress{0%{width:0}50%{width:70%}100%{width:100%}}
-.loading-tip{font-size:13px;opacity:.6;animation:fadeIn 1s ease .5s both}
-@keyframes fadeIn{from{opacity:0}to{opacity:.6}}
-img{max-width:100%;display:block}
-a{color:inherit;text-decoration:none}
-button{font-family:inherit;cursor:pointer;border:none;background:none}
-ul{list-style:none}
-
-/* ═══ 滚动进度条 (玻璃质感) ═══ */
-.scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--c-secondary),var(--c-accent));z-index:200;transition:width .1s linear;box-shadow:0 0 8px rgba(200,155,111,.5)}
-
-/* ═══ 入场动画 ═══ */
-@keyframes riseIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-@keyframes drift{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-12px) rotate(2deg)}}
-@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
-@keyframes pulse-ring{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.5);opacity:0}}
-@keyframes glass-shine{0%{transform:translateX(-100%) rotate(35deg)}100%{transform:translateX(200%) rotate(35deg)}}
-.rise{opacity:0;animation:riseIn .6s var(--ease) forwards}
-.rise-1{animation-delay:.05s}.rise-2{animation-delay:.18s}.rise-3{animation-delay:.31s}.rise-4{animation-delay:.44s}.rise-5{animation-delay:.57s}.rise-6{animation-delay:.7s}
-.scroll-reveal{opacity:0;transform:translateY(30px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
-.scroll-reveal.visible{opacity:1;transform:translateY(0)}
-.scroll-reveal.delay-1{transition-delay:.1s}.scroll-reveal.delay-2{transition-delay:.2s}.scroll-reveal.delay-3{transition-delay:.3s}
-@media(prefers-reduced-motion:reduce){.rise,.scroll-reveal{animation:none!important;opacity:1!important;transform:none!important;transition:none!important}html{scroll-behavior:auto}}
-
-.container{max-width:1200px;margin:0 auto;padding:0 var(--space-xl)}
-.section{padding:var(--space-6xl) 0}
-.section-label{font-size:12px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--c-secondary);margin-bottom:var(--space-base)}
-.section-title{font-family:var(--font-heading);font-size:clamp(28px,4vw,40px);font-weight:700;line-height:1.2;color:var(--c-primary);margin-bottom:var(--space-base)}
-.section-desc{font-size:16px;line-height:1.7;color:var(--c-text-muted);max-width:30em}
-
-/* ═══ 玻璃拟态通用类 ═══ */
-.glass{background:var(--glass-bg);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow),var(--glass-inset)}
-.glass-strong{background:var(--glass-bg-strong);backdrop-filter:var(--glass-blur-strong);-webkit-backdrop-filter:var(--glass-blur-strong);border:1px solid var(--glass-border);box-shadow:var(--glass-shadow),var(--glass-inset)}
-.glass-dark{background:var(--glass-bg-dark);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:1px solid var(--glass-border-dark);box-shadow:0 8px 32px rgba(0,0,0,.12)}
-
-/* ═══ 导航栏 (玻璃拟态) ═══ */
-.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:var(--space-base) 0;background:rgba(250,248,245,.65);backdrop-filter:var(--glass-blur-strong);-webkit-backdrop-filter:var(--glass-blur-strong);border-bottom:1px solid rgba(255,255,255,.3);transition:padding var(--td),box-shadow var(--td),background var(--td)}
-.nav.scrolled{background:rgba(250,248,245,.85);box-shadow:0 4px 24px rgba(61,43,31,.06);padding:var(--space-sm) 0}
-.nav-inner{max-width:1200px;margin:0 auto;padding:0 var(--space-xl);display:flex;align-items:center;justify-content:space-between;gap:var(--space-xl)}
-.nav-logo{display:flex;align-items:center;gap:var(--space-sm);font-family:var(--font-heading);font-size:20px;font-weight:700;color:var(--c-primary);flex-shrink:0;transition:transform var(--tf)}
-.nav-logo:active{transform:scale(.96)}
-.nav-logo svg{width:36px;height:36px;flex-shrink:0}
-.nav-links{display:flex;align-items:center;gap:var(--space-2xl)}
-.nav-links a{font-size:15px;font-weight:500;color:var(--c-text);transition:color var(--tf);position:relative}
-.nav-links a:hover{color:var(--c-secondary)}
-.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--c-secondary);transition:width var(--td)}
-.nav-links a:hover::after{width:100%}
-.nav-cta{display:inline-flex;align-items:center;gap:var(--space-sm);padding:10px 20px;background:var(--c-primary);color:#fff;border-radius:var(--radius-md);font-size:14px;font-weight:500;transition:background var(--tf),transform var(--tf);white-space:nowrap}
-.nav-cta:hover{background:#2a1e15;transform:scale(1.02)}
-.nav-cta:active{transform:scale(.98)}
-.nav-cta svg{width:16px;height:16px}
-.nav-toggle{display:none;width:44px;height:44px;align-items:center;justify-content:center}
-.nav-toggle svg{width:24px;height:24px}
-@media(max-width:768px){
-  .nav-links{display:none}
-  .nav-toggle{display:flex}
-  .nav-links.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:rgba(250,248,245,.92);backdrop-filter:var(--glass-blur-strong);-webkit-backdrop-filter:var(--glass-blur-strong);padding:var(--space-xl);gap:var(--space-lg);border-bottom:1px solid var(--c-border);box-shadow:var(--shadow-md);animation:fadeIn .2s var(--ease)}
-}
-
-/* ═══ Hero ═══ */
-.hero{min-height:100vh;display:flex;align-items:center;position:relative;background:linear-gradient(135deg,#3d2b1f 0%,#2a1e15 60%,#1a1208 100%);color:#faf8f5;overflow:hidden}
-/* 玻璃光斑装饰 */
-.hero-glow{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none;opacity:.15}
-.hero-glow-1{top:-5%;right:-5%;width:500px;height:500px;background:var(--c-secondary)}
-.hero-glow-2{bottom:-10%;left:-5%;width:400px;height:400px;background:var(--c-accent);opacity:.1}
-/* 浮动云朵装饰 */
-.hero-cloud{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(200,155,111,.12),transparent 70%);pointer-events:none;animation:drift 8s ease-in-out infinite}
-.hero-cloud-1{top:10%;right:5%;width:320px;height:320px;animation-duration:7s}
-.hero-cloud-2{bottom:15%;left:0;width:280px;height:280px;animation-duration:9s;animation-delay:1s}
-.hero-cloud-3{top:40%;right:30%;width:200px;height:200px;animation-duration:11s;animation-delay:2s}
-/* 视差容器 */
-.hero-bg{position:absolute;inset:0;will-change:transform}
-.hero-inner{max-width:1200px;margin:0 auto;padding:120px var(--space-xl) var(--space-6xl);width:100%;position:relative;z-index:1}
-.hero-tag{display:inline-block;font-size:13px;letter-spacing:.15em;text-transform:uppercase;color:var(--c-accent);margin-bottom:var(--space-xl);font-weight:500;padding:6px 16px;border-radius:100px;background:rgba(200,155,111,.1);border:1px solid rgba(200,155,111,.2)}
-.hero-title{font-family:var(--font-heading);font-size:clamp(36px,6vw,64px);font-weight:900;line-height:1.15;letter-spacing:.02em;margin-bottom:var(--space-xl);max-width:14em}
-.hero-title .accent{color:var(--c-accent)}
-.hero-subtitle{font-size:clamp(16px,2vw,18px);line-height:1.7;opacity:.85;max-width:30em;margin-bottom:var(--space-3xl)}
-.hero-actions{display:flex;gap:var(--space-base);flex-wrap:wrap}
-.btn-primary{display:inline-flex;align-items:center;gap:var(--space-sm);padding:14px 28px;background:var(--c-secondary);color:#fff;border-radius:var(--radius-md);font-size:15px;font-weight:600;transition:background var(--tf),transform var(--tf),box-shadow var(--tf);box-shadow:0 4px 14px rgba(200,155,111,.3)}
-.btn-primary:hover{background:#b08855;transform:translateY(-2px);box-shadow:0 8px 24px rgba(200,155,111,.4)}
-.btn-primary:active{transform:translateY(0) scale(.98)}
-.btn-primary svg{width:18px;height:18px;transition:transform var(--tf)}
-.btn-primary:hover svg{transform:translateX(3px)}
-.btn-ghost{display:inline-flex;align-items:center;gap:var(--space-sm);padding:14px 28px;border:1.5px solid rgba(250,248,245,.3);color:#faf8f5;border-radius:var(--radius-md);font-size:15px;font-weight:500;transition:border-color var(--tf),background var(--tf)}
-.btn-ghost:hover{border-color:var(--c-accent);background:rgba(212,165,116,.1)}
-.btn-ghost svg{width:18px;height:18px}
-/* Hero 统计 — 玻璃卡片 */
-.hero-stats{display:flex;gap:var(--space-2xl);margin-top:var(--space-5xl);padding-top:var(--space-3xl);border-top:1px solid rgba(250,248,245,.15)}
-.hero-stat{display:flex;flex-direction:column;gap:var(--space-xs)}
-.hero-stat-num{font-family:var(--font-heading);font-size:32px;font-weight:700;color:var(--c-accent)}
-.hero-stat-label{font-size:13px;opacity:.7}
-@media(max-width:640px){.hero-stats{flex-wrap:wrap;gap:var(--space-2xl)}.hero-stat-num{font-size:24px}}
-/* 滚动提示 */
-.scroll-hint{position:absolute;bottom:var(--space-3xl);left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:var(--space-xs);opacity:.5;animation:fadeIn 1s var(--ease) 1s both}
-.scroll-hint svg{width:24px;height:24px;animation:drift 2s ease-in-out infinite}
-.scroll-hint span{font-size:11px;letter-spacing:.1em;text-transform:uppercase}
-
-/* ═══ 品牌馆 (3 品牌 + 玻璃卡片) ═══ */
-.brands{background:var(--c-bg)}
-.brand-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-xl);margin-top:var(--space-3xl)}
-.brand-card{background:var(--glass-bg);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:1px solid var(--glass-border);border-radius:var(--radius-xl);overflow:hidden;transition:transform var(--td),box-shadow var(--td);box-shadow:var(--glass-shadow),var(--glass-inset);position:relative}
-.brand-card:hover{transform:translateY(-8px);box-shadow:var(--glass-shadow-hover),var(--glass-inset)}
-/* 玻璃光斑效果 */
-.brand-card::before{content:'';position:absolute;top:0;left:0;right:0;height:40%;background:linear-gradient(180deg,rgba(255,255,255,.3),transparent);pointer-events:none;z-index:0}
-/* 玻璃流光扫过 */
-.brand-card::after{content:'';position:absolute;top:0;left:0;width:60%;height:100%;background:linear-gradient(115deg,transparent,rgba(255,255,255,.15),transparent);transform:translateX(-100%) rotate(35deg);transition:transform .8s var(--ease);pointer-events:none;z-index:0}
-.brand-card:hover::after{transform:translateX(250%) rotate(35deg)}
-.brand-card-body{padding:var(--space-3xl);position:relative;z-index:1}
-.brand-badge{display:inline-block;font-size:12px;font-weight:600;padding:4px 12px;border-radius:100px;margin-bottom:var(--space-base)}
-.brand-badge.core{background:rgba(200,155,111,.15);color:var(--c-secondary);border:1px solid rgba(200,155,111,.25)}
-.brand-badge.partner{background:rgba(107,68,35,.1);color:var(--c-heading);border:1px solid rgba(107,68,35,.15)}
-.brand-badge.new{background:rgba(22,163,74,.12);color:var(--c-success);border:1px solid rgba(22,163,74,.2)}
-.brand-name{font-family:var(--font-heading);font-size:28px;font-weight:700;color:var(--c-primary);margin-bottom:var(--space-sm)}
-.brand-card.feature .brand-name{font-size:32px}
-.brand-desc{font-size:15px;line-height:1.7;color:var(--c-text-muted);margin-bottom:var(--space-xl)}
-.brand-card.feature{grid-row:span 1}
-.brand-card-img{width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,rgba(240,235,227,.6),rgba(232,224,213,.4));display:flex;align-items:center;justify-content:center;color:var(--c-text-muted);font-size:14px;font-weight:500;position:relative;overflow:hidden}
-/* 喜临门品牌图片竖版比例 */
-.brand-card.xilinmen .brand-card-img{aspect-ratio:9/16}
-.brand-card-img::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);background-size:200% 100%;animation:shimmer 2.5s infinite}
-@media(max-width:1024px){.brand-grid{grid-template-columns:1fr 1fr}.brand-card.feature{grid-column:span 2}}
-@media(max-width:640px){.brand-grid{grid-template-columns:1fr}.brand-card.feature{grid-column:span 1}}
-
-/* ═══ 品类导航 ═══ */
-.categories{background:#fff}
-.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-xl);margin-top:var(--space-3xl)}
-.category-card{padding:var(--space-3xl) var(--space-2xl);border:1px solid var(--c-border);border-radius:var(--radius-lg);text-align:center;transition:border-color var(--td),transform var(--td),background var(--td);cursor:pointer;background:rgba(255,255,255,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.category-card:hover{border-color:var(--c-secondary);transform:translateY(-4px);background:rgba(253,251,248,.8);box-shadow:var(--shadow-md)}
-.category-card:focus-visible{outline:2px solid var(--c-secondary);outline-offset:2px}
-.category-card:active{transform:scale(.98)}
-.category-icon{width:56px;height:56px;margin:0 auto var(--space-base);color:var(--c-secondary);transition:transform var(--td)}
-.category-card:hover .category-icon{transform:scale(1.1) rotate(-5deg)}
-.category-name{font-family:var(--font-heading);font-size:18px;font-weight:600;color:var(--c-primary);margin-bottom:var(--space-xs)}
-.category-desc{font-size:13px;color:var(--c-text-muted);line-height:1.5}
-@media(max-width:768px){.category-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:480px){.category-grid{grid-template-columns:1fr}}
-
-/* ═══ 服务保障 ═══ */
-.guarantee{background:#fff}
-.guarantee-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-xl);margin-top:var(--space-3xl)}
-@media(max-width:768px){.guarantee-grid{grid-template-columns:repeat(2,1fr)}}
-.guarantee-card{text-align:center;padding:var(--space-2xl) var(--space-lg);border-radius:var(--radius-lg);border:1px solid var(--c-border);transition:all .3s}
-.guarantee-card:hover{border-color:var(--c-secondary);transform:translateY(-4px);box-shadow:var(--shadow-md)}
-.guarantee-icon{width:56px;height:56px;margin:0 auto var(--space-md);color:var(--c-secondary);background:rgba(200,155,111,.1);border-radius:50%;display:flex;align-items:center;justify-content:center}
-.guarantee-icon svg{width:28px;height:28px}
-.guarantee-card h3{font-family:var(--font-heading);font-size:16px;font-weight:600;color:var(--c-primary);margin-bottom:var(--space-xs)}
-.guarantee-card p{font-size:13px;color:var(--c-text-muted);line-height:1.5}
-
-/* ═══ 筛选标签栏 ═══ */
-.filter-tabs{display:flex;gap:var(--space-sm);flex-wrap:wrap;margin:var(--space-2xl) 0 var(--space-xl);justify-content:center}
-.filter-tab{padding:8px 20px;border-radius:100px;border:1.5px solid var(--c-border);background:#fff;font-size:13px;font-weight:500;color:var(--c-text-muted);cursor:pointer;transition:all .2s}
-.filter-tab:hover{border-color:var(--c-secondary);color:var(--c-secondary)}
-.filter-tab.active{background:var(--c-primary);color:#fff;border-color:var(--c-primary)}
-
-/* ═══ 精选产品 — Bento Grid + 玻璃卡片 ═══ */
-.products{background:var(--c-bg)}
-.product-bento{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-xl);margin-top:var(--space-3xl)}
-.product-card{background:var(--glass-bg);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:1px solid var(--glass-border);border-radius:var(--radius-xl);overflow:hidden;transition:transform var(--td),box-shadow var(--td);display:flex;flex-direction:column;position:relative;box-shadow:var(--glass-shadow)}
-.product-card:hover{transform:translateY(-6px);box-shadow:var(--glass-shadow-hover)}
-.product-card:focus-visible{outline:2px solid var(--c-secondary);outline-offset:2px}
-/* Bento: 第1张占2列2行 */
-.product-card.feature{grid-column:span 2;grid-row:span 2}
-.product-card.feature .product-img{aspect-ratio:16/9}
-/* 喜临门产品图片竖版比例 */
-.product-card.xilinmen .product-img{aspect-ratio:9/16}
-/* 3D 倾斜容器 */
-.product-tilt{transition:transform .2s var(--ease);transform-style:preserve-3d}
-.product-img{width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,rgba(240,235,227,.6),rgba(232,224,213,.4));display:flex;align-items:center;justify-content:center;color:var(--c-text-muted);font-size:13px;position:relative;overflow:hidden}
-.product-img::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);background-size:200% 100%;animation:shimmer 3s infinite}
-.product-tag{position:absolute;top:var(--space-sm);left:var(--space-sm);font-size:11px;font-weight:600;padding:3px 10px;border-radius:100px;background:rgba(200,155,111,.9);color:#fff;z-index:1;backdrop-filter:blur(4px)}
-.product-tag.new{background:rgba(22,163,74,.85)}
-/* hover 浮层 — 玻璃质感 */
-.product-overlay{position:absolute;inset:0;background:rgba(61,43,31,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity var(--td);cursor:pointer;z-index:1}
-.product-card:hover .product-overlay{opacity:1}
-.product-overlay span{color:#fff;font-size:14px;font-weight:600;padding:10px 24px;border:1.5px solid rgba(250,248,245,.4);border-radius:100px;transform:translateY(10px);transition:transform var(--td);background:rgba(255,255,255,.1)}
-.product-card:hover .product-overlay span{transform:translateY(0)}
-/* 管理员模式下隐藏覆盖层，让图片可点击替换 */
-body.admin-mode .product-overlay{display:none}
-.product-body{padding:var(--space-lg);flex:1;display:flex;flex-direction:column}
-.product-brand{font-size:12px;color:var(--c-secondary);font-weight:600;letter-spacing:.05em;margin-bottom:var(--space-xs)}
-.product-name{font-family:var(--font-heading);font-size:16px;font-weight:600;color:var(--c-primary);margin-bottom:var(--space-sm);line-height:1.4}
-.product-card.feature .product-name{font-size:22px}
-.product-desc{font-size:13px;color:var(--c-text-muted);line-height:1.5;margin-bottom:var(--space-base);flex:1}
-.product-card.feature .product-desc{font-size:14px}
-.product-action{display:inline-flex;align-items:center;gap:var(--space-xs);font-size:14px;font-weight:500;color:var(--c-secondary);transition:gap var(--tf)}
-.product-action:hover{gap:var(--space-sm)}
-@media(max-width:1024px){
-  .product-bento{grid-template-columns:repeat(2,1fr)}
-  .product-card.feature{grid-column:span 2}
-  .product-card.feature .product-img{aspect-ratio:16/9}
-}
-@media(max-width:480px){
-  .product-bento{grid-template-columns:1fr}
-  .product-card.feature{grid-column:span 1}
-}
-
-/* ═══ 数据统计 (玻璃卡片) ═══ */
-.stats{background:#fff;padding:var(--space-5xl) 0}
-.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-xl);max-width:1000px;margin:0 auto}
-.stat-item{text-align:center;padding:var(--space-2xl) var(--space-base);border-radius:var(--radius-lg);background:rgba(255,255,255,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:transform var(--td)}
-.stat-item:hover{transform:translateY(-4px)}
-.stat-num{font-family:var(--font-heading);font-size:clamp(32px,5vw,48px);font-weight:900;color:var(--c-primary);line-height:1}
-.stat-num .plus{color:var(--c-secondary)}
-.stat-label{font-size:13px;color:var(--c-text-muted);margin-top:var(--space-sm)}
-@media(max-width:768px){.stats-grid{grid-template-columns:repeat(2,1fr)}}
-
-/* ═══ 门店信息 ═══ */
-.store{background:var(--c-primary);color:#faf8f5;position:relative;overflow:hidden}
-.store::before{content:'';position:absolute;top:-20%;right:-10%;width:500px;height:500px;background:radial-gradient(circle,rgba(200,155,111,.08),transparent 70%);pointer-events:none}
-.store .section-title{color:#faf8f5}
-.store .section-desc{color:rgba(250,248,245,.7)}
-.store .section-label{color:var(--c-accent)}
-.store-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3xl);margin-top:var(--space-3xl);align-items:start}
-.store-info{display:flex;flex-direction:column;gap:var(--space-2xl)}
-.store-info-item{display:flex;gap:var(--space-base);align-items:flex-start}
-.store-info-icon{width:44px;height:44px;border-radius:var(--radius-md);background:rgba(200,155,111,.15);border:1px solid rgba(200,155,111,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--c-accent)}
-.store-info-icon svg{width:22px;height:22px}
-.store-info-label{font-size:13px;color:rgba(250,248,245,.6);margin-bottom:var(--space-xs)}
-.store-info-value{font-size:16px;font-weight:500;line-height:1.6}
-.store-info-value a{color:var(--c-accent);transition:opacity var(--tf)}
-.store-info-value a:hover{opacity:.8}
-/* 门店玻璃卡片 */
-.store-card{background:rgba(255,255,255,.06);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius-lg);padding:var(--space-3xl)}
-.store-map{width:100%;height:320px;border-radius:var(--radius-lg);background:rgba(200,155,111,.1);border:1px solid rgba(200,155,111,.2);display:flex;align-items:center;justify-content:center;color:rgba(250,248,245,.5);font-size:14px}
-.nav-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 28px;background:var(--c-accent);color:#fff;border-radius:100px;font-size:14px;font-weight:600;transition:all .2s;box-shadow:0 4px 16px rgba(212,165,116,.4)}
-.nav-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(212,165,116,.5)}
-.nav-btn:active{transform:scale(.98)}
-@media(max-width:768px){.store-grid{grid-template-columns:1fr}}
-
-/* ═══ 联系 CTA ═══ */
-.contact{background:var(--c-bg);text-align:center}
-.contact-card{max-width:700px;margin:var(--space-3xl) auto 0;background:var(--glass-bg-strong);backdrop-filter:var(--glass-blur-strong);-webkit-backdrop-filter:var(--glass-blur-strong);border:1px solid var(--glass-border);border-radius:var(--radius-xl);padding:var(--space-5xl) var(--space-3xl);box-shadow:var(--glass-shadow),var(--glass-inset);position:relative;overflow:hidden}
-.contact-card::before{content:'';position:absolute;top:0;left:0;right:0;height:50%;background:linear-gradient(180deg,rgba(255,255,255,.3),transparent);pointer-events:none}
-.contact-title{font-family:var(--font-heading);font-size:28px;font-weight:700;color:var(--c-primary);margin-bottom:var(--space-base);position:relative}
-.contact-desc{font-size:15px;color:var(--c-text-muted);margin-bottom:var(--space-3xl);line-height:1.7;position:relative}
-.contact-phones{display:flex;justify-content:center;gap:var(--space-2xl);margin-bottom:var(--space-3xl);flex-wrap:wrap;position:relative}
-.contact-phone{display:flex;flex-direction:column;align-items:center;gap:var(--space-xs)}
-.contact-phone a{font-family:var(--font-heading);font-size:24px;font-weight:700;color:var(--c-primary);transition:color var(--tf)}
-.contact-phone a:hover{color:var(--c-secondary)}
-.contact-phone-label{font-size:12px;color:var(--c-text-muted)}
-.contact-actions{display:flex;justify-content:center;gap:var(--space-base);flex-wrap:wrap;position:relative}
-
-/* 联系方式优化 */
-.contact-main{text-align:center;margin-bottom:var(--space-2xl)}
-.contact-phone-main{display:inline-block}
-.phone-big{font-family:var(--font-heading);font-size:28px;font-weight:700;color:var(--c-primary);letter-spacing:2px;display:block;margin-bottom:4px}
-.phone-label{font-size:13px;color:var(--c-secondary);font-weight:500}
-.more-contacts{margin-top:var(--space-xl);border-top:1px solid var(--c-border);padding-top:var(--space-lg)}
-.more-contacts summary{cursor:pointer;font-size:13px;color:var(--c-text-muted);text-align:center;padding:8px;transition:color .2s}
-.more-contacts summary:hover{color:var(--c-secondary)}
-.more-contacts[open] summary{margin-bottom:var(--space-md)}
-.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);z-index:500;display:none;align-items:center;justify-content:center;padding:20px}
-.modal-overlay.active{display:flex}
-.modal{background:var(--c-bg);border-radius:var(--radius-xl);padding:var(--space-2xl);position:relative;box-shadow:var(--shadow-lg)}
-.modal-close{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,.05);border:none;font-size:18px;color:var(--c-text-muted);display:flex;align-items:center;justify-content:center;cursor:pointer}
-.btn-warm{display:inline-flex;align-items:center;gap:var(--space-sm);padding:14px 28px;background:var(--c-secondary);color:#fff;border-radius:var(--radius-md);font-size:15px;font-weight:600;transition:background var(--tf),transform var(--tf),box-shadow var(--tf);box-shadow:0 4px 14px rgba(200,155,111,.3)}
-.btn-warm:hover{background:#b08855;transform:translateY(-2px);box-shadow:0 8px 24px rgba(200,155,111,.4)}
-.btn-warm:active{transform:scale(.98)}
-.btn-warm svg{width:18px;height:18px}
-.btn-outline{display:inline-flex;align-items:center;gap:var(--space-sm);padding:14px 28px;border:1.5px solid var(--c-border);color:var(--c-primary);border-radius:var(--radius-md);font-size:15px;font-weight:500;transition:border-color var(--tf),background var(--tf)}
-.btn-outline:hover{border-color:var(--c-secondary);background:#fdfbf8}
-.btn-outline svg{width:18px;height:18px}
-@media(max-width:640px){.contact-phones{flex-direction:column;gap:var(--space-lg)}.contact-phone a{font-size:20px}}
-
-/* ═══ Footer ═══ */
-.footer{background:var(--c-primary);color:rgba(250,248,245,.7);padding:var(--space-4xl) 0 calc(var(--space-3xl) + 70px)}
-.footer-inner{max-width:1200px;margin:0 auto;padding:0 var(--space-xl);display:flex;justify-content:space-between;align-items:center;gap:var(--space-xl);flex-wrap:wrap}
-.footer-brand{display:flex;align-items:center;gap:var(--space-sm);font-family:var(--font-heading);font-size:18px;font-weight:700;color:#faf8f5}
-.footer-brand svg{width:32px;height:32px}
-.footer-links{display:flex;gap:var(--space-2xl)}
-.footer-links a{font-size:14px;transition:color var(--tf)}
-.footer-links a:hover{color:var(--c-accent)}
-.footer-copy{font-size:13px;color:rgba(250,248,245,.4)}
-@media(max-width:640px){.footer-inner{flex-direction:column;text-align:center}.footer-links{flex-wrap:wrap;justify-content:center}}
-
-/* ═══ 悬浮电话按钮 (玻璃拟态) ═══ */
-.fab{position:fixed;bottom:80px;right:var(--space-xl);z-index:90;display:none}
-.fab a{display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:rgba(200,155,111,.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;box-shadow:0 8px 24px rgba(200,155,111,.4),inset 0 1px 0 rgba(255,255,255,.3);transition:transform var(--tf);position:relative;border:1px solid rgba(255,255,255,.2)}
-.fab a:hover{transform:scale(1.05)}
-.fab a:active{transform:scale(.95)}
-.fab a svg{width:24px;height:24px}
-.fab a::before{content:'';position:absolute;inset:0;border-radius:50%;background:var(--c-secondary);animation:pulse-ring 2s ease-out infinite;z-index:-1}
-@media(max-width:768px){.fab{display:block}}
-
-/* ═══ 底部 Tab 栏 (玻璃拟态强化) ═══ */
-.tabbar{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.75);backdrop-filter:blur(24px) saturate(1.8);-webkit-backdrop-filter:blur(24px) saturate(1.8);border-top:1px solid rgba(255,255,255,.5);display:none;z-index:95;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 24px rgba(61,43,31,.06)}
-.tabbar-inner{display:flex;justify-content:space-around;align-items:center;height:56px;max-width:500px;margin:0 auto}
-.tabbar-item{display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--c-text-muted);font-size:10px;font-weight:500;transition:color var(--tf);min-width:44px;min-height:44px;justify-content:center}
-.tabbar-item.active{color:var(--c-secondary)}
-.tabbar-item svg{width:22px;height:22px}
-@media(max-width:768px){.tabbar{display:block}}
-
-/* ═══ 回到顶部 (玻璃) ═══ */
-.back-top{position:fixed;bottom:80px;left:var(--space-xl);z-index:88;opacity:0;pointer-events:none;transition:opacity var(--td),transform var(--td);transform:translateY(10px)}
-.back-top.visible{opacity:1;pointer-events:auto;transform:translateY(0)}
-.back-top button{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:var(--shadow-md);border:1px solid rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;color:var(--c-primary);transition:transform var(--tf)}
-.back-top button:hover{transform:scale(1.05)}
-.back-top button:active{transform:scale(.95)}
-.back-top svg{width:22px;height:22px}
-@media(max-width:768px){.back-top{bottom:140px}}
-
-/* ═══ 占位图通用样式 ═══ */
-.placeholder-img{display:flex;align-items:center;justify-content:center;color:var(--c-text-muted);position:relative}
-.placeholder-img svg{flex-shrink:0}
-
-/* ═══ 关于我们 ═══ */
-.about{background:#fff}
-.about-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-xl);margin-top:var(--space-3xl)}
-.about-card{padding:var(--space-3xl) var(--space-2xl);border:1px solid var(--c-border);border-radius:var(--radius-lg);text-align:center;transition:border-color var(--td),transform var(--td),box-shadow var(--td);background:rgba(255,255,255,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.about-card:hover{border-color:var(--c-secondary);transform:translateY(-4px);box-shadow:var(--shadow-md)}
-.about-icon{width:56px;height:56px;margin:0 auto var(--space-base);color:var(--c-secondary);transition:transform var(--td)}
-.about-card:hover .about-icon{transform:scale(1.1) rotate(-5deg)}
-.about-card-title{font-family:var(--font-heading);font-size:20px;font-weight:600;color:var(--c-primary);margin-bottom:var(--space-sm)}
-.about-card-desc{font-size:14px;color:var(--c-text-muted);line-height:1.7}
-@media(max-width:768px){.about-grid{grid-template-columns:1fr}}
-@media(min-width:769px) and (max-width:1024px){.about-grid{grid-template-columns:1fr 1fr 1fr}}
-
-/* ═══ 电话复制提示 ═══ */
-.copy-toast{position:fixed;bottom:160px;left:50%;transform:translateX(-50%) translateY(20px);background:rgba(61,43,31,.9);color:#faf8f5;padding:10px 24px;border-radius:100px;font-size:14px;font-weight:500;z-index:300;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;white-space:nowrap;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.copy-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-
-/* ═══ 门店地图占位增强 ═══ */
-.store-map{flex-direction:column;gap:var(--space-sm)}
-
-/* ═══ 图片展厅（手机优先） ═══ */
-.gallery{background:#fff}
-.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-sm);margin-top:var(--space-2xl)}
-.gallery-item{position:relative;aspect-ratio:9/16;border-radius:var(--radius-md);overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.gallery-item img{width:100%;height:100%;object-fit:contain;background:#f5f0eb}
-.gallery-item.admin-edit::after{content:'点击编辑';position:absolute;inset:0;background:rgba(61,43,31,.45);display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:500;opacity:0;transition:opacity .2s}
-.gallery-item.admin-edit:active::after{opacity:1}
-.gallery-insert{
-  aspect-ratio:9/16;border:2px dashed rgba(200,155,111,.4);border-radius:var(--radius-md);
-  display:flex;align-items:center;justify-content:center;
-  font-size:24px;color:var(--c-secondary);cursor:pointer;
-  -webkit-tap-highlight-color:transparent;
-  background:rgba(200,155,111,.03);transition:background .15s,border-color .15s;
-}
-.gallery-insert:active{background:rgba(200,155,111,.12);border-color:var(--c-secondary)}
-.gallery-empty{grid-column:1/-1;text-align:center;padding:var(--space-4xl) var(--space-xl);color:var(--c-text-muted)}
-.gallery-empty svg{width:40px;height:40px;margin-bottom:var(--space-sm);opacity:.25}
-.gallery-empty p{font-size:13px}
-@media(max-width:640px){
-  .gallery-grid{grid-template-columns:1fr 1fr}
-}
-@media(min-width:769px){
-  .gallery-grid{grid-template-columns:repeat(3,1fr);gap:var(--space-base);margin-top:var(--space-3xl)}
-}
-
-/* ═══ 登录弹窗 / 操作菜单 ═══ */
-.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);z-index:500;display:none;align-items:flex-end;justify-content:center;padding:0}
-.modal-overlay.active{display:flex}
-@media(min-width:769px){.modal-overlay{align-items:center;padding:var(--space-xl)}}
-.modal{background:var(--c-bg);border-radius:var(--radius-xl) var(--radius-xl) 0 0;padding:var(--space-2xl) var(--space-xl) calc(var(--space-2xl) + env(safe-area-inset-bottom));max-width:100%;width:100%;position:relative;box-shadow:var(--shadow-lg);max-height:90vh;overflow-y:auto}
-@media(min-width:769px){.modal{border-radius:var(--radius-xl);max-width:400px;padding:var(--space-3xl)}}
-.modal-close{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,.05);display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--c-text-muted);cursor:pointer;border:none}
-.modal h2{font-family:var(--font-heading);font-size:20px;font-weight:700;color:var(--c-primary);margin-bottom:var(--space-xs)}
-.modal p{font-size:13px;color:var(--c-text-muted);margin-bottom:var(--space-lg)}
-.modal-input{width:100%;height:48px;border:1.5px solid var(--c-border);border-radius:var(--radius-md);padding:0 var(--space-base);font-size:16px;font-family:var(--font-body);background:#fff}
-.modal-input:focus{outline:none;border-color:var(--c-secondary)}
-.modal-input.error{border-color:var(--c-error);animation:shake .4s}
-@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-.modal-btn{width:100%;height:48px;background:var(--c-primary);color:#fff;border:none;border-radius:var(--radius-md);font-size:15px;font-weight:600;font-family:var(--font-body);cursor:pointer;margin-top:var(--space-sm);transition:background .15s,transform .15s}
-.modal-btn:active{transform:scale(.97)}
-.modal-error{font-size:13px;color:var(--c-error);margin-top:var(--space-sm);display:none}
-
-/* ═══ 管理员登录入口优化（手机端） ═══ */
-#footerAdmin{display:inline-block;padding:8px 16px;margin:-8px -16px;border-radius:var(--radius-md);transition:background var(--tf),transform var(--tf);-webkit-tap-highlight-color:transparent}
-#footerAdmin:hover{background:rgba(200,155,111,.1)}
-#footerAdmin:active{transform:scale(.95);background:rgba(200,155,111,.2)}
-
-/* ═══ 令牌输入区域样式 ═══ */
-#tokenSection{background:rgba(200,155,111,.05);border:1px solid rgba(200,155,111,.15);border-radius:var(--radius-md);padding:var(--space-base);margin-top:var(--space-sm)}
-#tokenSection p{margin-bottom:var(--space-sm)}
-#tokenSection .modal-input{font-size:14px;height:44px}
-#tokenSection div{line-height:1.5}
-
-/* ═══ 管理员编辑模式提示 ═══ */
-.product-img[title],.brand-card-img[title]{position:relative}
-.product-img[title]::after,.brand-card-img[title]::after{
-  content:'点击换图';position:absolute;inset:0;
-  background:rgba(61,43,31,.5);color:#fff;
-  display:flex;align-items:center;justify-content:center;
-  font-size:13px;font-weight:500;opacity:0;transition:opacity .2s;
-  border-radius:inherit;z-index:2;
-}
-.product-img[title]:active::after,.brand-card-img[title]:active::after{opacity:1}
-.product-name[contenteditable],.product-desc[contenteditable],.product-brand[contenteditable],
-.brand-name[contenteditable],.brand-desc[contenteditable]{
-  background:rgba(200,155,111,.08);border-radius:4px;
-}
-
-/* ═══ 管理员浮动按钮（手机端） ═══ */
-.admin-fab{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);z-index:89;display:none;padding:8px 20px;background:rgba(200,155,111,.9);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:100px;font-size:13px;font-weight:500;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 4px 16px rgba(200,155,111,.35);-webkit-tap-highlight-color:transparent}
-.admin-fab.active{display:block}
-
-/* ═══ 灯箱 ═══ */
-.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:600;display:none;align-items:center;justify-content:center}
-.lightbox.active{display:flex}
-.lightbox img{max-width:95vw;max-height:90vh;object-fit:contain}
-.lightbox-close{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;border:none;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center}
-
-/* ═══ 产品详情弹窗 ═══ */
-.detail-modal{position:fixed;inset:0;z-index:550;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
-.detail-modal.active{display:flex}
-@media(min-width:769px){.detail-modal{align-items:center}}
-.detail-content{background:var(--c-bg);width:100%;max-width:480px;max-height:90vh;border-radius:var(--radius-xl) var(--radius-xl) 0 0;overflow-y:auto;-webkit-overflow-scrolling:touch}
-@media(min-width:769px){.detail-content{border-radius:var(--radius-xl)}}
-.detail-close{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.4);color:#fff;border:none;font-size:22px;cursor:pointer;z-index:2;display:flex;align-items:center;justify-content:center}
-.detail-img{width:100%;aspect-ratio:9/16;object-fit:contain;background:linear-gradient(135deg,#f0e6d8,#dcc9b3)}
-.detail-body{padding:var(--space-xl)}
-.detail-brand{font-size:13px;color:var(--c-secondary);font-weight:600;margin-bottom:var(--space-xs)}
-.detail-name{font-family:var(--font-heading);font-size:22px;font-weight:700;color:var(--c-primary);margin-bottom:var(--space-sm)}
-.detail-desc{font-size:15px;color:var(--c-text-muted);line-height:1.7;margin-bottom:var(--space-xl)}
-.detail-actions{display:flex;gap:var(--space-sm)}
-.detail-actions a{flex:1;display:flex;align-items:center;justify-content:center;gap:var(--space-sm);height:48px;border-radius:var(--radius-md);font-size:15px;font-weight:600;text-decoration:none}
-.detail-actions .detail-call{background:var(--c-secondary);color:#fff}
-.detail-actions .detail-wechat{background:transparent;color:var(--c-primary);border:1.5px solid var(--c-border)}
-</style>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/store.css">
 </head>
 <body>
 
-<!-- 加载动画 -->
-<div id="loadingScreen" class="loading-screen">
-  <div class="loading-content">
-    <div class="loading-logo">
+<div class="offline-banner" id="offlineBanner" hidden>当前处于离线状态，正在浏览本地缓存的展厅画册</div>
+
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a href="#catalog" class="brand-mark" aria-label="云祥家具城">
       <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-        <path d="M12 34 C8 34 5 31 5 27 C5 23 8 21 12 21 C12 15 17 11 24 11 C31 11 36 15 36 21 C40 21 43 23 43 27 C43 31 40 34 36 34" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <line x1="10" y1="38" x2="38" y2="38" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-        <line x1="14" y1="38" x2="14" y2="42" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-        <line x1="34" y1="38" x2="34" y2="42" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M12 34 C8 34 5 31 5 27 C5 23 8 21 12 21 C12 15 17 11 24 11 C31 11 36 15 36 21 C40 21 43 23 43 27 C43 31 40 34 36 34" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="10" y1="38" x2="38" y2="38" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+        <line x1="14" y1="38" x2="14" y2="42" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+        <line x1="34" y1="38" x2="34" y2="42" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
       </svg>
-    </div>
-    <div class="loading-text">云祥家具城</div>
-    <div class="loading-bar">
-      <div class="loading-bar-inner"></div>
-    </div>
-    <div class="loading-tip">温暖每一个家</div>
-  </div>
-</div>
-
-<!-- 滚动进度条 -->
-<div class="scroll-progress" id="scrollProgress"></div>
-
-<!-- ═══ 导航栏 ═══ -->
-<nav class="nav" id="nav">
-  <div class="nav-inner">
-    <a href="#hero" class="nav-logo" aria-label="云祥家具城">
-      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-        <path d="M12 34 C8 34 5 31 5 27 C5 23 8 21 12 21 C12 15 17 11 24 11 C31 11 36 15 36 21 C40 21 43 23 43 27 C43 31 40 34 36 34" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <line x1="10" y1="38" x2="38" y2="38" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-        <line x1="14" y1="38" x2="14" y2="42" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-        <line x1="34" y1="38" x2="34" y2="42" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-      </svg>
-      <span>云祥家具城</span>
+      <span class="brand-wordmark" id="brandWordmark">云祥家具城</span>
     </a>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#brands">品牌馆</a></li>
-      <li><a href="#categories">品类</a></li>
-      <li><a href="#products">精选产品</a></li>
-      <li><a href="#gallery">图片展厅</a></li>
-      <li><a href="#about">关于我们</a></li>
-      <li><a href="#store">门店信息</a></li>
-      <li><a href="#contact">联系我们</a></li>
-    </ul>
-    <a href="tel:18177310007" class="nav-cta">
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <span>立即咨询</span>
-    </a>
-    <button class="nav-toggle" id="navToggle" aria-label="菜单" aria-expanded="false">
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-      </svg>
-    </button>
-  </div>
-</nav>
 
-<!-- ═══ Hero ═══ -->
-<section class="hero" id="hero">
-  <!-- 玻璃光斑 + 浮动云朵 -->
-  <div class="hero-bg" id="heroBg">
-    <div class="hero-glow hero-glow-1"></div>
-    <div class="hero-glow hero-glow-2"></div>
-    <div class="hero-cloud hero-cloud-1"></div>
-    <div class="hero-cloud hero-cloud-2"></div>
-    <div class="hero-cloud hero-cloud-3"></div>
-  </div>
-  <div class="hero-inner">
-    <div class="hero-tag rise rise-1">云祥家具城 · 恭城燕新路</div>
-    <h1 class="hero-title rise rise-2">
-      <span class="accent">云祥</span>家具，<br>温暖每一个家
-    </h1>
-    <p class="hero-subtitle rise rise-3">
-      代理喜临门、琪辉功能沙发，精选沙发、床、床垫、餐桌、衣柜等品牌家具。到店体验，让家成为你最想待的地方。
-    </p>
-    <div class="hero-actions rise rise-4">
-      <a href="#products" class="btn-primary">
-        <span>浏览产品</span>
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </a>
-      <a href="tel:18177310007" class="btn-ghost">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <span>电话咨询</span>
-      </a>
-    </div>
-    <div class="hero-stats rise rise-5">
-      <div class="hero-stat">
-        <div class="hero-stat-num" data-count="2">0</div>
-        <div class="hero-stat-label">代理品牌</div>
-      </div>
-      <div class="hero-stat">
-        <div class="hero-stat-num" data-count="7" data-suffix="+">0</div>
-        <div class="hero-stat-label">家具品类</div>
-      </div>
-      <div class="hero-stat">
-        <div class="hero-stat-num" style="font-size:24px">10:00–18:00</div>
-        <div class="hero-stat-label">每日营业</div>
-      </div>
-    </div>
-  </div>
-  <div class="scroll-hint">
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M12 5v14M19 12l-7 7-7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-    <span>向下滚动</span>
-  </div>
-</section>
+    <nav class="header-nav" aria-label="主导航">
+      <a href="#catalog">选品画册</a>
+      <a href="#brands">代理品牌</a>
+      <a href="#gallery">门店实拍</a>
+      <a href="#store">到店指南</a>
+    </nav>
 
-<!-- ═══ 品牌馆 ═══ -->
-<section class="section brands" id="brands">
-  <div class="container">
-    <div class="scroll-reveal">
-      <div class="section-label">品牌馆</div>
-      <h2 class="section-title">代理品牌</h2>
-      <p class="section-desc">精选优质家具品牌，从床垫到功能沙发，为每一个家庭提供温暖舒适的生活体验。</p>
+    <div class="header-actions">
+      <button type="button" class="icon-btn" data-open-wishlist aria-label="意向清单">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <span>意向单</span>
+        <span class="wish-count" data-wish-badge data-zero="true"></span>
+      </button>
+      <button type="button" class="icon-btn" id="headerInstallBtn" data-open-share>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h3"/></svg>
+        <span>扫码<span class="hide-xs"> / 装App</span></span>
+      </button>
+      <a href="tel:18177310007" class="btn btn-primary btn-sm header-call" data-primary-tel>电话咨询</a>
     </div>
-    <div class="brand-grid">
-      <!-- 核心品牌：喜临门（大卡） -->
-      <div class="brand-card feature xilinmen scroll-reveal">
-        <div class="brand-card-img placeholder-img" style="background:linear-gradient(135deg,#f5ebe0,#dcc9b3)">
-          <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" style="width:48px;height:48px;opacity:.45"><rect x="10" y="20" width="44" height="18" rx="4" stroke="currentColor" stroke-width="2.5"/><path d="M8 38h48v6a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3v-6z" stroke="currentColor" stroke-width="2.5"/><path d="M16 38v-8M48 38v-8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M22 14l10-6 10 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <div class="brand-card-body">
-          <span class="brand-badge core">核心品牌</span>
-          <h3 class="brand-name">喜临门</h3>
-          <p class="brand-desc">喜临门家居，专注睡眠与健康，国内知名床垫品牌。以优质弹簧、乳胶、记忆棉技术，为每一个家庭带来健康好睡眠。云祥家具城为喜临门恭城区域代理，全系产品均可到店体验。</p>
-        </div>
+  </div>
+</header>
+
+<main id="catalog">
+  <section class="catalog-intro">
+    <div class="container intro-row">
+      <div>
+        <h1 class="intro-title" id="introTitle">云祥家具城</h1>
+        <p class="intro-copy" id="introSlogan">恭城燕新路实体展厅，喜临门与琪辉官方授权</p>
+        <p class="intro-notice" id="introNotice"></p>
       </div>
-      <!-- 新增品牌：琪辉功能沙发 -->
-      <div class="brand-card scroll-reveal delay-1">
-        <div class="brand-card-img placeholder-img" style="background:linear-gradient(135deg,#e8ddd0,#c9b89a)">
-          <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" style="width:48px;height:48px;opacity:.45"><path d="M8 36V24a5 5 0 0 1 5-5h38a5 5 0 0 1 5 5v12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M6 36h52v8a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3v-8z" stroke="currentColor" stroke-width="2.5"/><path d="M14 36v-5M50 36v-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="14" r="3" stroke="currentColor" stroke-width="2"/><path d="M26 19v-5M38 19v-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <div class="intro-tools">
+        <button type="button" class="btn btn-outline btn-sm" data-open-wechat>微信客服</button>
+        <a href="admin.html" class="btn btn-outline btn-sm">商家后台</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="filter-dock" aria-label="商品检索与筛选">
+    <div class="container">
+      <div class="search-row">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input type="search" id="searchInput" class="search-input" placeholder="搜索品名、型号、喜临门、乳胶、功能沙发..." autocomplete="off">
+          <button type="button" id="searchClear" class="search-clear" hidden aria-label="清空搜索">&times;</button>
         </div>
-        <div class="brand-card-body">
-          <span class="brand-badge new">新增品牌</span>
-          <h3 class="brand-name">琪辉功能沙发</h3>
-          <p class="brand-desc">琪辉功能沙发，专注多功能沙发领域，可躺可坐可睡，一键电动调节，小户型也能舒适自如。</p>
+        <div class="filter-selects">
+          <select id="brandFilter" class="select-ctrl" aria-label="按品牌筛选">
+            <option value="all">全部品牌</option>
+          </select>
+          <select id="sortSelect" class="select-ctrl" aria-label="排序方式">
+            <option value="featured">推荐排序</option>
+            <option value="newest">最新上架</option>
+            <option value="priceAsc">标价由低到高</option>
+          </select>
         </div>
       </div>
 
+      <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="家具品类"></div>
+      <div class="sub-tabs" id="subTabs" hidden aria-label="细分款式"></div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ═══ 品类导航 ═══ -->
-<section class="section categories" id="categories">
-  <div class="container">
-    <div class="scroll-reveal">
-      <div class="section-label">家具品类</div>
-      <h2 class="section-title">找到适合你家的</h2>
-      <p class="section-desc">从客厅到卧室，从餐厅到书房，全品类覆盖。</p>
+  <section class="catalog-section">
+    <div class="container">
+      <div class="result-bar">
+        <span id="resultCount">加载展厅商品中...</span>
+        <span class="hide-xs">点击商品卡片可看高清多图、规格参数与分享价签</span>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
     </div>
-    <div class="category-grid">
-      <a href="category.html?category=sofa" class="category-card scroll-reveal" tabindex="0" aria-label="沙发">
-        <div class="category-icon">
-          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M8 28V18a4 4 0 0 1 4-4h24a4 4 0 0 1 4 4v10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M6 28h36v8a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-8z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M12 28v-4M36 28v-4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
-        </div>
-        <h3 class="category-name">沙发</h3>
-        <p class="category-desc">实木 · 软皮 · 多功能</p>
-      </a>
-      <a href="category.html?category=mattress" class="category-card scroll-reveal delay-1" tabindex="0" aria-label="床垫">
-        <div class="category-icon">
-          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="8" y="20" width="32" height="14" rx="3" stroke="currentColor" stroke-width="2.5"/><path d="M8 27h32" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/><path d="M14 24h4M30 24h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 34v3M36 34v3" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
-        </div>
-        <h3 class="category-name">床垫</h3>
-        <p class="category-desc">喜临门核心品类</p>
-      </a>
-      <a href="category.html?category=bed" class="category-card scroll-reveal delay-2" tabindex="0" aria-label="床">
-        <div class="category-icon">
-          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M6 34V20a2 2 0 0 1 2-2h32a2 2 0 0 1 2 2v14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M6 28h36M6 34v4M42 34v4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><rect x="10" y="20" width="10" height="6" rx="1" stroke="currentColor" stroke-width="2"/></svg>
-        </div>
-        <h3 class="category-name">床</h3>
-        <p class="category-desc">好床，好梦，好日子</p>
-      </a>
-      <a href="category.html?category=dining" class="category-card scroll-reveal" tabindex="0" aria-label="餐桌">
-        <div class="category-icon">
-          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M8 22h32" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M14 22v16M34 22v16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M6 18h36" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity="0.4"/></svg>
-        </div>
-        <h3 class="category-name">餐桌</h3>
-        <p class="category-desc">一日三餐，家的团聚</p>
-      </a>
-      <a href="category.html?category=wardrobe" class="category-card scroll-reveal delay-1" tabindex="0" aria-label="衣柜">
-        <div class="category-icon">
-          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="12" y="8" width="24" height="34" rx="2" stroke="currentColor" stroke-width="2.5"/><path d="M24 8v34" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="25" r="1.5" fill="currentColor"/><circle cx="28" cy="25" r="1.5" fill="currentColor"/></svg>
-        </div>
-        <h3 class="category-name">衣柜</h3>
-        <p class="category-desc">收纳有序，生活有度</p>
-      </a>
-      <a href="index.html#gallery" class="category-card scroll-reveal delay-2" tabindex="0" aria-label="门店实拍">
-        <div class="category-icon">
-          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="6" y="10" width="36" height="28" rx="3" stroke="currentColor" stroke-width="2.5"/><circle cx="18" cy="22" r="4" stroke="currentColor" stroke-width="2"/><path d="M6 34l10-10 8 8 6-6 12 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <h3 class="category-name">门店实拍</h3>
-        <p class="category-desc">到店实拍，所见即所得</p>
-      </a>
-      <a href="tel:18177310007" class="category-card scroll-reveal" tabindex="0" aria-label="电话咨询">
-        <div class="category-icon">
-          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M42 36v4a4 4 0 0 1-4.36 4 39.6 39.6 0 0 1-17.26-6.14 39 39 0 0 1-12-12A39.6 39.6 0 0 1 2.24 12.36 4 4 0 0 1 6 8h4a4 4 0 0 1 4 3.64c.24 2.54.72 5.04 1.42 7.46a4 4 0 0 1-.9 4.22l-2.52 2.52a32 32 0 0 0 12 12l2.52-2.52a4 4 0 0 1 4.22-.9c2.42.7 4.92 1.18 7.46 1.42A4 4 0 0 1 42 36z" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <h3 class="category-name">电话咨询</h3>
-        <p class="category-desc">了解更多产品信息</p>
-      </a>
-    </div>
-  </div>
-</section>
+  </section>
 
-<!-- ═══ 服务保障 ═══ -->
-<section class="section guarantee" id="guarantee">
-  <div class="container">
-    <div class="scroll-reveal">
-      <div class="section-label" style="text-align:center">服务承诺</div>
-      <h2 class="section-title" style="text-align:center">买得放心，用得安心</h2>
+  <section class="band band-white" id="brands">
+    <div class="container">
+      <h2 class="section-heading">授权代理品牌</h2>
+      <p class="section-lead">门店直接授权拿货，点击品牌卡片可直接筛选查看该品牌在售款式。</p>
+      <div class="brands-grid" id="brandsGrid"></div>
     </div>
-    <div class="guarantee-grid">
-      <div class="guarantee-card scroll-reveal">
-        <div class="guarantee-icon">
-          <svg viewBox="0 0 48 48" fill="none"><path d="M6 24h36M6 24l8-8M6 24l8 8M42 24l-8-8M42 24l-8 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <h3>送货上门</h3>
-        <p>送货上门</p>
-      </div>
-      <div class="guarantee-card scroll-reveal delay-1">
-        <div class="guarantee-icon">
-          <svg viewBox="0 0 48 48" fill="none"><path d="M8 40V18l16-10 16 10v22H8z" stroke="currentColor" stroke-width="2.5"/><path d="M18 40V28h12v12" stroke="currentColor" stroke-width="2.5"/><path d="M18 22h4M26 22h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        </div>
-        <h3>上门安装</h3>
-        <p>专业师傅免费上门安装调试</p>
-      </div>
-      <div class="guarantee-card scroll-reveal delay-2">
-        <div class="guarantee-icon">
-          <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="18" stroke="currentColor" stroke-width="2.5"/><path d="M24 14v10l7 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <h3>质保承诺</h3>
-        <p>床垫质保10年，沙发质保3年</p>
-      </div>
-      <div class="guarantee-card scroll-reveal">
-        <div class="guarantee-icon">
-          <svg viewBox="0 0 48 48" fill="none"><path d="M24 4l6 12h14l-10 8 4 14-14-8-14 8 4-14L4 16h14l6-12z" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <h3>正品保障</h3>
-        <p>品牌授权，假一赔十</p>
-      </div>
-    </div>
-  </div>
-</section>
+  </section>
 
-<!-- ═══ 精选产品 — Bento Grid ═══ -->
-<section class="section products" id="products">
-  <div class="container">
-    <div class="scroll-reveal">
-      <div class="section-label">精选产品</div>
-      <h2 class="section-title" id="productsTitle">热门推荐</h2>
-      <p class="section-desc" id="productsDesc">以下为部分代表性产品，更多产品请到店咨询。</p>
+  <section class="band" id="gallery">
+    <div class="container">
+      <h2 class="section-heading">门店实拍展厅</h2>
+      <p class="section-lead">实体展厅实景拍摄，所见即所得，点击图片可放大左右浏览。</p>
+      <div class="gallery-grid" id="galleryGrid"></div>
     </div>
-    <!-- 筛选标签栏 -->
-    <div class="filter-tabs" id="filterTabs">
-      <button class="filter-tab active" data-filter="all">全部</button>
-      <button class="filter-tab" data-filter="sofa">沙发</button>
-      <button class="filter-tab" data-filter="mattress">床垫</button>
-      <button class="filter-tab" data-filter="bed">床</button>
-      <button class="filter-tab" data-filter="dining">餐桌</button>
-      <button class="filter-tab" data-filter="wardrobe">衣柜</button>
-    </div>
-    <div class="product-bento" id="productsGrid">
-      <!-- 动态加载产品 -->
-    </div>
-  </div>
-</section>
+  </section>
 
-<!-- ═══ 图片展厅 ═══ -->
-<section class="section gallery" id="gallery">
-  <div class="container">
-    <div class="scroll-reveal">
-      <div class="section-label">图片展厅</div>
-      <h2 class="section-title">门店实拍</h2>
-      <p class="section-desc">到店实拍，所见即所得。</p>
-    </div>
-    <div class="gallery-grid" id="galleryGrid">
-      <div class="gallery-empty" id="galleryEmpty">
-        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="6" y="10" width="36" height="28" rx="3" stroke="currentColor" stroke-width="2.5"/><circle cx="18" cy="22" r="4" stroke="currentColor" stroke-width="2"/><path d="M6 34l10-10 8 8 6-6 12 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <p>暂无图片，敬请期待</p>
+  <section class="band band-white" id="guarantee">
+    <div class="container">
+      <h2 class="section-heading">售后服务承诺</h2>
+      <p class="section-lead">本地老店经营，送货、安装与售后由门店直接跟进。</p>
+      <div class="guarantee-list">
+        <div class="guarantee-item">
+          <h3>送货上门</h3>
+          <p>恭城县城及周边乡镇安排专车配送到家。</p>
+        </div>
+        <div class="guarantee-item">
+          <h3>免费安装</h3>
+          <p>专业安装师傅上门组装调试，安装完清理现场。</p>
+        </div>
+        <div class="guarantee-item">
+          <h3>质保承诺</h3>
+          <p>喜临门床垫按标准提供质保，沙发提供门店售后。</p>
+        </div>
+        <div class="guarantee-item">
+          <h3>正品保障</h3>
+          <p>品牌正规授权经销，支持到店试坐试躺再下单。</p>
+        </div>
       </div>
     </div>
-    <input type="file" id="galleryFileInput" accept="image/*" style="display:none">
-  </div>
-</section>
+  </section>
 
-<!-- ═══ 关于我们 ═══ -->
-<section class="section about" id="about">
-  <div class="container">
-    <div class="scroll-reveal">
-      <div class="section-label">关于我们</div>
-      <h2 class="section-title">云祥家具城</h2>
-      <p class="section-desc">恭城燕新路老牌家具展厅，用心经营多年，为千家万户提供温暖舒适的家居方案。</p>
-    </div>
-    <div class="about-grid">
-      <div class="about-card scroll-reveal">
-        <div class="about-icon">
-          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 4L4 18v26h16V30h8v14h16V18L24 4z" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <h3 class="about-card-title">实体门店</h3>
-        <p class="about-card-desc">位于恭城燕新路，交通便利，欢迎到店亲身感受每一件家具的质感与舒适度。眼见为实，坐过才算数。</p>
-      </div>
-      <div class="about-card scroll-reveal delay-1">
-        <div class="about-icon">
-          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 4l5.09 10.31L40 16.18l-8 7.8 1.89 11.02L24 30.27l-9.89 4.73L16 23.98l-8-7.8 10.91-1.87L24 4z" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <h3 class="about-card-title">品牌授权</h3>
-        <p class="about-card-desc">喜临门恭城区域正式代理，琪辉功能沙发合作品牌。正品保障，售后无忧。</p>
-      </div>
-      <div class="about-card scroll-reveal delay-2">
-        <div class="about-icon">
-          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="20" stroke="currentColor" stroke-width="2.5"/><path d="M24 12v12l8 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <h3 class="about-card-title">贴心服务</h3>
-        <p class="about-card-desc">每天 10:00–18:00 营业，三个电话随时可咨询。微信号同手机号，加微信即可在线沟通，选家具不纠结。</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ 门店信息 ═══ -->
-<section class="section store" id="store">
-  <div class="container">
-    <div class="scroll-reveal">
-      <div class="section-label">门店信息</div>
-      <h2 class="section-title">到店体验</h2>
-      <p class="section-desc">恭城燕新路，欢迎到店感受每一件家具的质感与温度。</p>
-    </div>
-    <div class="store-grid">
-      <div class="store-info scroll-reveal">
-        <div class="store-info-item">
-          <div class="store-info-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="2"/></svg></div>
-          <div><div class="store-info-label">门店地址</div><div class="store-info-value">恭城燕新路 · 云祥家具城</div></div>
-        </div>
-        <div class="store-info-item">
-          <div class="store-info-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><polyline points="12 6 12 12 16 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div><div class="store-info-label">营业时间</div><div class="store-info-value">每天 10:00 — 18:00</div></div>
-        </div>
-        <div class="store-info-item">
-          <div class="store-info-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div><div class="store-info-label">联系电话</div><div class="store-info-value"><a href="tel:18177310007">18177310007</a> · <a href="tel:13457337032">13457337032</a> · <a href="tel:18978398756">18978398756</a></div></div>
-        </div>
-        <div class="store-info-item">
-          <div class="store-info-icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <div><div class="store-info-label">微信咨询</div><div class="store-info-value">微信号同手机号</div></div>
-        </div>
-      </div>
-      <div class="store-map scroll-reveal placeholder-img" style="flex-direction:column;gap:16px">
-        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true" style="width:48px;height:48px;opacity:.6">
-          <path d="M24 4C15.2 4 8 11.2 8 20c0 12 16 24 16 24s16-12 16-24c0-8.8-7.2-16-16-16z" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="24" cy="20" r="5" stroke="currentColor" stroke-width="2"/>
-        </svg>
-        <div style="text-align:center">
-          <div style="font-size:16px;font-weight:600;margin-bottom:4px">恭城燕新路 · 云祥家具城</div>
-          <div style="font-size:12px;color:rgba(250,248,245,.6)">燕新路路边可停车 · 公交站步行3分钟</div>
-        </div>
-        <a href="https://uri.amap.com/marker?position=110.8295,24.8336&name=云祥家具城&src=web" target="_blank" rel="noopener" class="nav-btn">
-          <svg viewBox="0 0 24 24" fill="none" style="width:18px;height:18px"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="2"/></svg>
-          <span>一键导航到店</span>
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ 联系 CTA ═══ -->
-<section class="section contact" id="contact">
-  <div class="container">
-    <div class="scroll-reveal">
-      <div class="section-label" style="text-align:center">联系我们</div>
-      <h2 class="section-title" style="text-align:center">有疑问，随时联系</h2>
-    </div>
-    <div class="contact-card scroll-reveal">
-      <h3 class="contact-title">云祥家具，温暖每一个家</h3>
-      
-      <!-- 主推号码 -->
-      <div class="contact-main">
-        <div class="contact-phone-main">
-          <a href="tel:18177310007" class="phone-big">181 7731 0007</a>
-          <span class="phone-label">主推号码 · 电话/微信同号</span>
-        </div>
-      </div>
-      
-      <!-- 操作按钮 -->
-      <div class="contact-actions">
-        <a href="tel:18177310007" class="btn-warm">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span>立即拨打</span>
-        </a>
-        <button class="btn-outline" onclick="document.getElementById('wechatModal').classList.add('active')">
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span>微信咨询</span>
-        </button>
-      </div>
-      
-      <!-- 微信二维码弹窗 -->
-      <div class="modal-overlay" id="wechatModal">
-        <div class="modal" style="max-width:320px;text-align:center">
-          <button class="modal-close" onclick="document.getElementById('wechatModal').classList.remove('active')">&times;</button>
-          <h3 style="margin-bottom:12px">微信扫码咨询</h3>
-          <div class="qr-code-box">
-            <!-- 替换为真实二维码图片 -->
-            <img src="images/wechat-qr.jpg" alt="微信二维码" style="width:200px;height:200px;border-radius:8px;background:#f0e6d8" onerror="this.parentElement.innerHTML='<div style=\'width:200px;height:200px;background:#f0e6d8;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#8b7d6b;font-size:13px\'>请添加微信二维码图片<br>images/wechat-qr.jpg</div>'">
+  <section class="band" id="store">
+    <div class="container">
+      <h2 class="section-heading">到店指南与联系方式</h2>
+      <p class="section-lead">看中款式可加入意向单后微信发送给我们核价或预约到店体验。</p>
+      <div class="store-layout">
+        <div class="store-details">
+          <div class="store-row">
+            <span class="store-label">门店地址</span>
+            <span class="store-value" id="storeAddressVal">恭城燕新路 · 云祥家具城</span>
           </div>
-          <p style="margin-top:12px;font-size:13px;color:#8b7d6b">长按识别二维码添加好友</p>
+          <div class="store-row">
+            <span class="store-label">停车与交通</span>
+            <span class="store-value" id="storeParkingVal">燕新路路边可停车，公交站步行3分钟</span>
+          </div>
+          <div class="store-row">
+            <span class="store-label">营业时间</span>
+            <span class="store-value" id="storeHoursVal">每天 10:00 - 18:00</span>
+          </div>
+          <div class="store-row">
+            <span class="store-label">主推电话 / 微信同号</span>
+            <span class="store-value"><a id="storePrimaryPhone" href="tel:18177310007">181 7731 0007</a></span>
+          </div>
+          <div class="store-row">
+            <span class="store-label">备用咨询电话</span>
+            <span class="store-value" id="storeBackupPhones"></span>
+          </div>
+        </div>
+
+        <div class="store-cta-panel">
+          <div>
+            <h3>先在手机选款，再到店试坐试躺</h3>
+            <p style="margin-top:8px">可将本店安装到手机桌面，或把心仪家具保存成二维码价签发给家人商量。</p>
+          </div>
+          <div class="store-cta-actions">
+            <a id="amapNavLink" href="https://uri.amap.com/marker?position=110.8295,24.8336&name=云祥家具城&src=web" target="_blank" rel="noopener" class="btn btn-light">高德地图导航</a>
+            <button type="button" class="btn btn-outline-light" data-open-wechat>微信扫码咨询</button>
+            <button type="button" class="btn btn-outline-light" data-open-share>门店二维码 / 装App</button>
+          </div>
         </div>
       </div>
-      
-      <!-- 更多联系方式折叠 -->
-      <details class="more-contacts">
-        <summary>更多联系方式</summary>
-        <div class="contact-phones">
-          <div class="contact-phone"><a href="tel:13457337032">134 5733 7032</a><span class="contact-phone-label">备用号码</span></div>
-          <div class="contact-phone"><a href="tel:18978398756">189 7839 8756</a><span class="contact-phone-label">备用号码</span></div>
-        </div>
-      </details>
     </div>
-  </div>
-</section>
+  </section>
+</main>
 
-<!-- ═══ Footer ═══ -->
-<footer class="footer">
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-        <path d="M12 34 C8 34 5 31 5 27 C5 23 8 21 12 21 C12 15 17 11 24 11 C31 11 36 15 36 21 C40 21 43 23 43 27 C43 31 40 34 36 34" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <line x1="10" y1="38" x2="38" y2="38" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-        <line x1="14" y1="38" x2="14" y2="42" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-        <line x1="34" y1="38" x2="34" y2="42" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-      </svg>
-      <span>云祥家具城</span>
-    </div>
-    <div class="footer-links">
-      <a href="#brands">品牌馆</a>
-      <a href="#categories">品类</a>
-      <a href="#products">产品</a>
-      <a href="#gallery">展厅</a>
-      <a href="#about">关于</a>
-      <a href="#store">门店</a>
-      <a href="#contact">联系</a>
-    </div>
-    <div class="footer-copy">© 2026 云祥家具城 · 恭城燕新路 · <a href="javascript:void(0)" id="footerAdmin" style="color:rgba(200,155,111,.6);font-size:12px">管理</a></div>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span id="footerStoreCopy">© 2026 云祥家具城 · 恭城燕新路</span>
+    <a href="admin.html" class="footer-admin-link">商家管理员后台</a>
   </div>
 </footer>
 
-<!-- ═══ 悬浮电话按钮 (移动端) ═══ -->
-<div class="fab">
-  <a href="tel:18177310007" aria-label="拨打电话">
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-  </a>
-</div>
-
-<!-- ═══ 回到顶部 ═══ -->
-<div class="back-top" id="backTop">
-  <button aria-label="回到顶部">
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
+<nav class="mobile-tabbar" aria-label="手机底部导航">
+  <button type="button" class="tabbar-btn active" data-scroll-to="catalog">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+    <span>选品</span>
   </button>
-</div>
-
-<!-- ═══ 底部 Tab 栏 (移动端) ═══ -->
-<nav class="tabbar" aria-label="底部导航">
-  <div class="tabbar-inner">
-    <a href="#hero" class="tabbar-item active" data-target="hero">
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 22V12h6v10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>首页</span>
-    </a>
-    <a href="#categories" class="tabbar-item" data-target="categories">
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/><rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/><rect x="14" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/></svg>
-      <span>展厅</span>
-    </a>
-    <a href="#products" class="tabbar-item" data-target="products">
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 7l-8-4-8 4 8 4 8-4z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 7v10l8 4M20 7v10l-8 4M12 11v10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>产品</span>
-    </a>
-    <a href="#brands" class="tabbar-item" data-target="brands">
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15a3 3 0 100-6 3 3 0 000 6z" stroke="currentColor" stroke-width="2"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>品牌</span>
-    </a>
-    <a href="#contact" class="tabbar-item" data-target="contact">
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>联系</span>
-    </a>
-  </div>
+  <button type="button" class="tabbar-btn" data-scroll-to="brands">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+    <span>品牌</span>
+  </button>
+  <button type="button" class="tabbar-btn" data-scroll-to="gallery">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+    <span>展厅</span>
+  </button>
+  <button type="button" class="tabbar-btn" data-open-wishlist>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    <span>意向单</span>
+    <span class="tabbar-badge" data-wish-badge data-zero="true"></span>
+  </button>
+  <button type="button" class="tabbar-btn" data-scroll-to="store">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+    <span>到店</span>
+  </button>
 </nav>
 
-<!-- 管理员浮动按钮 -->
-<button class="admin-fab" id="adminFab">已登录 · 点击退出 · 长按图片更多</button>
-
-<!-- 复制提示 -->
-<div class="copy-toast" id="copyToast">已复制到剪贴板 ✓</div>
-
-<!-- 登录弹窗 -->
-<div class="modal-overlay" id="loginModal">
-  <div class="modal">
-    <button class="modal-close" id="loginClose">&times;</button>
-    <h2>管理员登录</h2>
-    <p>输入管理密码后可直接点击图片进行替换或删除</p>
-    <input type="password" class="modal-input" id="loginPassword" placeholder="请输入管理密码" autocomplete="off">
-    <div id="tokenSection" style="display:none">
-      <p style="font-size:12px;color:var(--c-text-muted);margin-bottom:8px">首次登录需要 GitHub 令牌（用于上传图片）</p>
-      <input type="text" class="modal-input" id="loginToken" placeholder="ghp_ 或 github_pat_ 开头的令牌" autocomplete="off" style="margin-bottom:8px">
-      <div style="font-size:11px;color:var(--c-text-muted);margin-bottom:12px">
-        获取令牌：GitHub → Settings → Developer settings → Personal access tokens → Generate new token </div>
+<!-- 商品详情弹窗 -->
+<div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+  <div class="modal-sheet">
+    <button type="button" class="modal-close" data-close-modal="detailModal" aria-label="关闭">&times;</button>
+    <div class="detail-gallery">
+      <img id="detailMainImg" src="" alt="">
+      <button type="button" class="gallery-nav prev" id="detailImgPrev" aria-label="上一张">&#8249;</button>
+      <button type="button" class="gallery-nav next" id="detailImgNext" aria-label="下一张">&#8250;</button>
     </div>
-    <button class="modal-btn" id="loginSubmit">登录</button>
-    <div class="modal-error" id="loginError">密码错误</div>
+    <div class="gallery-dots" id="detailDots"></div>
+    <div class="detail-brand" id="detailBrand"></div>
+    <h2 class="detail-title" id="detailTitle"></h2>
+    <div class="detail-price-row">
+      <span class="detail-price" id="detailPrice"></span>
+      <span class="detail-stock" id="detailStock"></span>
+    </div>
+    <div class="specs-table" id="detailSpecs"></div>
+    <p class="detail-desc" id="detailDesc"></p>
+    <div class="detail-actions">
+      <button type="button" class="btn btn-outline" id="detailWishBtn">加入意向单</button>
+      <button type="button" class="btn btn-outline" id="detailPosterBtn">生成价签图</button>
+      <button type="button" class="btn btn-accent" id="detailWechatBtn">微信咨询</button>
+      <a href="tel:18177310007" class="btn btn-primary" data-primary-tel>电话咨询</a>
+    </div>
   </div>
 </div>
 
-<!-- 图片操作菜单（点击图片弹出） -->
-<div class="modal-overlay" id="actionSheet">
-  <div class="modal" style="max-width:340px;text-align:center">
-    <button class="modal-close" id="actionClose">&times;</button>
-    <div style="margin-bottom:16px"><img id="actionPreview" style="width:100%;max-height:50vh;aspect-ratio:9/16;object-fit:contain;border-radius:12px;background:#f5f0eb" alt=""></div>
-    <div style="display:flex;flex-direction:column;gap:10px">
-      <div style="display:flex;gap:8px">
-        <button class="modal-btn" id="actionMoveLeft" style="background:var(--c-primary);margin-top:0">← 左移</button>
-        <button class="modal-btn" id="actionMoveRight" style="background:var(--c-primary);margin-top:0">右移 →</button>
+<!-- 意向单弹窗 -->
+<div class="modal-backdrop" id="wishlistModal" role="dialog" aria-modal="true" aria-labelledby="wishlistTitle">
+  <div class="modal-sheet">
+    <button type="button" class="modal-close" data-close-modal="wishlistModal" aria-label="关闭">&times;</button>
+    <h2 class="detail-title" id="wishlistTitle">我的意向清单</h2>
+    <p class="section-lead">选好款式后可一键复制清单，发送给门店微信获取组合优惠报价。</p>
+    <div class="wish-list" id="wishList"></div>
+    <div class="store-cta-actions" id="wishActions" style="margin-top:20px">
+      <button type="button" class="btn btn-accent" id="wishSendWechatBtn">一键复制清单并微信咨询</button>
+      <button type="button" class="btn btn-outline" id="wishClearBtn">清空清单</button>
+    </div>
+  </div>
+</div>
+
+<!-- 微信客服弹窗 -->
+<div class="modal-backdrop" id="wechatModal" role="dialog" aria-modal="true" aria-labelledby="wechatTitle">
+  <div class="modal-sheet compact">
+    <button type="button" class="modal-close" data-close-modal="wechatModal" aria-label="关闭">&times;</button>
+    <h2 class="detail-title" id="wechatTitle" style="text-align:center">微信咨询与报价</h2>
+    <div class="qr-preview-wrap">
+      <div id="wechatQrContainer"></div>
+      <p id="wechatPhoneHint" style="font-size:15px;font-weight:600"></p>
+      <button type="button" class="btn btn-primary" id="copyWechatPhoneBtn">复制电话 / 微信号</button>
+    </div>
+  </div>
+</div>
+
+<!-- 门店扫码分享与安装 App 引导弹窗 -->
+<div class="modal-backdrop" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+  <div class="modal-sheet compact">
+    <button type="button" class="modal-close" data-close-modal="shareModal" aria-label="关闭">&times;</button>
+    <h2 class="detail-title" id="shareTitle" style="text-align:center">扫码看款 / 安装到桌面</h2>
+    <div class="qr-preview-wrap">
+      <canvas id="storeShareCanvas" width="220" height="220"></canvas>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+        <button type="button" class="btn btn-primary" id="nativeInstallBtn" style="display:none">一键安装 App</button>
+        <button type="button" class="btn btn-outline" id="copyShareUrlBtn">复制展厅链接</button>
       </div>
-      <button class="modal-btn" id="actionReplace" style="background:var(--c-secondary)">替换这张图片</button>
-      <button class="modal-btn" id="actionDelete" style="background:#dc2626">删除这张图片</button>
-      <button class="modal-btn" id="actionView" style="background:transparent;color:var(--c-primary);border:1.5px solid var(--c-border)">查看大图</button>
+      <div class="guide-steps" id="installGuideBox"></div>
     </div>
   </div>
 </div>
 
-<!-- 产品详情弹窗 -->
-<div class="detail-modal" id="detailModal">
-  <div class="detail-content">
-    <button class="detail-close" id="detailClose">&times;</button>
-    <img class="detail-img" id="detailImg" src="" alt="">
-    <div class="detail-body">
-      <div class="detail-brand" id="detailBrand"></div>
-      <h2 class="detail-name" id="detailName"></h2>
-      <p class="detail-desc" id="detailDesc"></p>
-      <div class="detail-actions">
-        <a href="tel:18177310007" class="detail-call">电话咨询</a>
-        <a href="#contact" class="detail-wechat" onclick="document.getElementById('detailModal').classList.remove('active')">微信咨询</a>
-      </div>
+<!-- 单品分享价签弹窗 -->
+<div class="modal-backdrop" id="productPosterModal" role="dialog" aria-modal="true" aria-labelledby="posterTitle">
+  <div class="modal-sheet compact">
+    <button type="button" class="modal-close" data-close-modal="productPosterModal" aria-label="关闭">&times;</button>
+    <h2 class="detail-title" id="posterTitle" style="text-align:center">单品扫码价签</h2>
+    <div class="qr-preview-wrap">
+      <canvas id="productPosterCanvas" width="900" height="1280" style="max-height:60vh;width:auto"></canvas>
+      <button type="button" class="btn btn-primary" id="downloadProductPosterBtn">保存价签图片</button>
     </div>
   </div>
 </div>
 
-<!-- 灯箱 -->
-<div class="lightbox" id="lightbox">
-  <button class="lightbox-close" id="lightboxClose">&times;</button>
-  <img src="" alt="查看大图" id="lightboxImg">
+<!-- 全屏灯箱 -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+  <button type="button" class="lightbox-close" id="lightboxClose" aria-label="关闭">&times;</button>
+  <button type="button" class="lightbox-nav prev" id="lightboxPrev" aria-label="上一张">&#8249;</button>
+  <img id="lightboxImg" src="" alt="">
+  <button type="button" class="lightbox-nav next" id="lightboxNext" aria-label="下一张">&#8250;</button>
+  <div class="lightbox-cap" id="lightboxCap"></div>
 </div>
 
-<script>
-(function(){
-  'use strict';
-
-  // ── 电话号码点击复制 ──
-  var toast=document.getElementById('copyToast');
-  var toastTimer=null;
-  function showToast(msg){
-    if(!toast)return;
-    toast.textContent=msg||'已复制到剪贴板 ✓';
-    toast.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer=setTimeout(function(){toast.classList.remove('show')},2000);
-  }
-  function copyText(text){
-    if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(function(){showToast('已复制: '+text)}).catch(function(){fallbackCopy(text)});
-    }else{fallbackCopy(text)}
-  }
-  function fallbackCopy(text){
-    var ta=document.createElement('textarea');ta.value=text;ta.style.cssText='position:fixed;left:-9999px';
-    document.body.appendChild(ta);ta.select();
-    try{document.execCommand('copy');showToast('已复制: '+text)}catch(e){showToast('复制失败，请手动长按复制')}
-    document.body.removeChild(ta);
-  }
-  // 给所有电话链接添加长按复制
-  var phoneLinks=document.querySelectorAll('a[href^="tel:"]');
-  var pressTimer=null;
-  phoneLinks.forEach(function(link){
-    var phone=link.getAttribute('href').replace('tel:','');
-    // 移动端：长按复制，短按拨号
-    link.addEventListener('touchstart',function(e){
-      pressTimer=setTimeout(function(e){
-        e.preventDefault();
-        copyText(phone);
-        pressTimer='copied';
-      }.bind(null,e),600);
-    },{passive:true});
-    link.addEventListener('touchend',function(e){
-      if(pressTimer==='copied'){e.preventDefault();pressTimer=null;return}
-      clearTimeout(pressTimer);pressTimer=null;
-    });
-    link.addEventListener('touchmove',function(){clearTimeout(pressTimer);pressTimer=null},{passive:true});
-    // 桌面端：点击复制（因为桌面没有拨号功能）
-    if(!('ontouchstart'in window)){
-      link.addEventListener('click',function(e){
-        e.preventDefault();
-        copyText(phone);
-      });
-    }
-  });
-
-  // ── 滚动进度条 ──
-  var progress=document.getElementById('scrollProgress');
-  var nav=document.getElementById('nav');
-  var backTop=document.getElementById('backTop');
-  var ticking=false;
-
-  function onScroll(){
-    var st=window.scrollY;
-    var dh=document.documentElement.scrollHeight-window.innerHeight;
-    var pct=dh>0?(st/dh*100):0;
-    if(progress)progress.style.width=pct+'%';
-    if(nav){if(st>20)nav.classList.add('scrolled');else nav.classList.remove('scrolled')}
-    if(backTop){if(st>400)backTop.classList.add('visible');else backTop.classList.remove('visible')}
-    ticking=false;
-  }
-  window.addEventListener('scroll',function(){
-    if(!ticking){requestAnimationFrame(onScroll);ticking=true}
-  },{passive:true});
-
-  // ── 移动端菜单 ──
-  var navToggle=document.getElementById('navToggle');
-  var navLinks=document.getElementById('navLinks');
-  if(navToggle&&navLinks){
-    navToggle.addEventListener('click',function(){
-      var isOpen=navLinks.classList.toggle('open');
-      navToggle.setAttribute('aria-expanded',isOpen);
-    });
-    navLinks.querySelectorAll('a').forEach(function(link){
-      link.addEventListener('click',function(){
-        navLinks.classList.remove('open');
-        navToggle.setAttribute('aria-expanded','false');
-      });
-    });
-  }
-
-  // ── Hero 视差 ──
-  var heroBg=document.getElementById('heroBg');
-  if(heroBg&&window.matchMedia('(min-width:769px)').matches){
-    window.addEventListener('scroll',function(){
-      var st=window.scrollY;
-      if(st<window.innerHeight){
-        heroBg.style.transform='translateY('+(st*0.3)+'px)';
-      }
-    },{passive:true});
-  }
-
-  // ── 入场动画 ──
-  if('IntersectionObserver'in window){
-    var io=new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        if(entry.isIntersecting){
-          entry.target.classList.add('visible');
-          io.unobserve(entry.target);
-        }
-      });
-    },{threshold:0.1,rootMargin:'0px 0px -60px 0px'});
-    document.querySelectorAll('.scroll-reveal').forEach(function(el){io.observe(el)});
-  }else{
-    document.querySelectorAll('.scroll-reveal').forEach(function(el){el.classList.add('visible')});
-  }
-
-  // ── 数字计数动画 ──
-  function animateCount(el){
-    var target=parseInt(el.dataset.count,10)||0;
-    var suffix=el.dataset.suffix||'';
-    var duration=1200;
-    var startTime=null;
-    function step(ts){
-      if(!startTime)startTime=ts;
-      var progress=Math.min((ts-startTime)/duration,1);
-      var eased=1-Math.pow(1-progress,3);
-      el.textContent=Math.floor(eased*target)+(progress===1?suffix:'');
-      if(progress<1)requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-  var countEls=document.querySelectorAll('[data-count]');
-  if(countEls.length&&'IntersectionObserver'in window){
-    var countIO=new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        if(entry.isIntersecting){
-          animateCount(entry.target);
-          countIO.unobserve(entry.target);
-        }
-      });
-    },{threshold:0.5});
-    countEls.forEach(function(el){countIO.observe(el)});
-  }
-
-  // ── 产品卡 3D 倾斜 ──
-  if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
-    document.querySelectorAll('.product-card').forEach(function(card){
-      card.addEventListener('mousemove',function(e){
-        var rect=card.getBoundingClientRect();
-        var x=e.clientX-rect.left;
-        var y=e.clientY-rect.top;
-        var cx=rect.width/2;
-        var cy=rect.height/2;
-        var rx=((y-cy)/cy)*-6;
-        var ry=((x-cx)/cx)*6;
-        card.style.transform='perspective(800px) rotateX('+rx+'deg) rotateY('+ry+'deg) translateY(-4px)';
-      });
-      card.addEventListener('mouseleave',function(){
-        card.style.transform='';
-      });
-    });
-  }
-
-  // ── 回到顶部 ──
-  if(backTop){
-    backTop.querySelector('button').addEventListener('click',function(){
-      window.scrollTo({top:0,behavior:'smooth'});
-    });
-  }
-
-  // ── 底部 Tab 高亮 ──
-  var tabItems=document.querySelectorAll('.tabbar-item[data-target]');
-  if(tabItems.length&&'IntersectionObserver'in window){
-    var tabIO=new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if(e.isIntersecting){
-          var id=e.target.id;
-          tabItems.forEach(function(t){
-            t.classList.toggle('active',t.dataset.target===id);
-          });
-        }
-      });
-    },{threshold:0.3});
-    tabItems.forEach(function(t){
-      var target=document.getElementById(t.dataset.target);
-      if(target)tabIO.observe(target);
-    });
-  }
-
-  // ═══════════════════════════════════════
-  // 管理员系统：点击图片直接替换/删除
-  // ═══════════════════════════════════════
-  var GH_OWNER='Dem0King';
-  var GH_REPO='yunxiang';
-  var GH_BRANCH='main';
-  var IMAGES_JSON_PATH='images/images.json';
-  var IMAGES_DIR='images';
-  var ADMIN_PWD_SHA='5c3ef2eb5c7e527c99a859aafa16d1b77a8bc68ccde24e1e6cd24264688c4c8c';
-
-  function apiURL(p){return 'https://api.github.com/repos/'+GH_OWNER+'/'+GH_REPO+'/contents/'+p}
-  function rawURL(p){return 'https://raw.githubusercontent.com/'+GH_OWNER+'/'+GH_REPO+'/'+GH_BRANCH+'/'+p}
-  function isLoggedIn(){return!!localStorage.getItem('yxf_gh_token')}
-
-  // 通过 API 获取仓库文件（永远是最新，不受CDN缓存影响）
-  async function fetchRepoJSON(path){
-    try{
-      var headers={};
-      var token=localStorage.getItem('yxf_gh_token');
-      if(token)headers.Authorization='token '+token;
-      var r=await fetch(apiURL(path)+'?ref='+GH_BRANCH+'&t='+Date.now(),{headers:headers});
-      if(r.ok){
-        var d=await r.json();
-        return JSON.parse(decodeURIComponent(escape(atob(d.content.replace(/\s/g,'')))));
-      }
-    }catch(e){}
-    // API失败则降级到raw URL
-    try{
-      var r2=await fetch(rawURL(path)+'?t='+Date.now()+'&r='+Math.random().toString(36).slice(2));
-      if(r2.ok)return await r2.json();
-    }catch(e2){}
-    return null;
-  }
-
-  async function sha256hex(s){
-    var buf=new TextEncoder().encode(s);
-    var h=await crypto.subtle.digest('SHA-256',buf);
-    return Array.from(new Uint8Array(h)).map(function(b){return b.toString(16).padStart(2,'0')}).join('');
-  }
-  function readAsDataURL(f){return new Promise(function(r,j){var rd=new FileReader();rd.onload=function(){r(rd.result)};rd.onerror=j;rd.readAsDataURL(f)})}
-
-  // 带重试的 fetch（最多3次）
-  async function fetchRetry(url,opts,maxRetries){
-    maxRetries=maxRetries||3;
-    for(var i=0;i<maxRetries;i++){
-      try{
-        var r=await fetch(url,opts);
-        if(r.ok)return r;
-        if(r.status>=500&&i<maxRetries-1){await new Promise(function(r){setTimeout(r,1000*(i+1))});continue}
-        return r;
-      }catch(e){
-        if(i<maxRetries-1){await new Promise(function(r){setTimeout(r,1000*(i+1))});continue}
-        throw e;
-      }
-    }
-  }
-
-  // 图片压缩：最大1200px宽，质量0.8
-  function compressImage(file,maxW){
-    maxW=maxW||1200;
-    return new Promise(function(resolve){
-      if(file.size<300*1024){resolve(file);return} // 小于300KB不压缩
-      var img=new Image();
-      var url=URL.createObjectURL(file);
-      img.onload=function(){
-        var w=img.width,h=img.height;
-        if(w>maxW){h=Math.round(h*maxW/w);w=maxW}
-        var c=document.createElement('canvas');c.width=w;c.height=h;
-        c.getContext('2d').drawImage(img,0,0,w,h);
-        c.toBlob(function(blob){
-          URL.revokeObjectURL(url);
-          if(blob)resolve(new File([blob],file.name,{type:'image/jpeg',lastModified:Date.now()}));
-          else resolve(file);
-        },'image/jpeg',0.8);
-      };
-      img.onerror=function(){URL.revokeObjectURL(url);resolve(file)};
-      img.src=url;
-    });
-  }
-
-  // ── 登录 ──
-  var loginModal=document.getElementById('loginModal');
-  var loginPassword=document.getElementById('loginPassword');
-  var loginSubmit=document.getElementById('loginSubmit');
-  var loginError=document.getElementById('loginError');
-  var loginClose=document.getElementById('loginClose');
-  var footerAdmin=document.getElementById('footerAdmin');
-  var adminFab=document.getElementById('adminFab');
-  var loginToken=document.getElementById('loginToken');
-  var tokenSection=document.getElementById('tokenSection');
-
-  function showLogin(){
-    loginModal.classList.add('active');
-    loginPassword.value='';
-    loginError.style.display='none';
-    loginPassword.classList.remove('error');
-    // 显示/隐藏令牌输入区域
-    if(localStorage.getItem('yxf_gh_token')){
-      tokenSection.style.display='none';
-    }else{
-      tokenSection.style.display='block';
-      loginToken.value='';
-    }
-    setTimeout(function(){loginPassword.focus()},100);
-  }
-  function hideLogin(){loginModal.classList.remove('active')}
-
-  loginClose.addEventListener('click',hideLogin);
-  loginModal.addEventListener('click',function(e){if(e.target===loginModal)hideLogin()});
-
-  loginSubmit.addEventListener('click',async function(){
-    var pwd=loginPassword.value.trim();
-    if(!pwd){loginPassword.classList.add('error');return}
-    var hash=await sha256hex(pwd);
-    if(hash===ADMIN_PWD_SHA){
-      if(!localStorage.getItem('yxf_gh_token')){
-        var token=loginToken.value.trim();
-        if(!token){
-          loginError.textContent='请输入 GitHub 令牌';
-          loginError.style.display='block';
-          loginToken.focus();
-          return;
-        }
-        if(!token.startsWith('ghp_') && !token.startsWith('github_pat_')){
-          loginError.textContent='令牌格式不对，需要 ghp_ 或 github_pat_ 开头的那串字符';
-          loginError.style.display='block';
-          loginToken.focus();
-          return;
-        }
-        localStorage.setItem('yxf_gh_token',token);
-      }
-      hideLogin();onAdminLogin();
-    }else{
-      loginError.textContent='密码错误，请重试';
-      loginError.style.display='block';
-      loginPassword.classList.add('error');
-      setTimeout(function(){loginPassword.classList.remove('error')},500);
-    }
-  });
-  loginPassword.addEventListener('keydown',function(e){if(e.key==='Enter')loginSubmit.click()});
-  footerAdmin.addEventListener('click',function(){if(isLoggedIn()){showToast('已登录，点击图片可编辑')}else{showLogin()}});
-  // 点击adminFab显示退出选项
-  adminFab.addEventListener('click',function(){
-    if(confirm('退出管理员模式？'))onAdminLogout();
-  });
-
-  function onAdminLogin(){
-    adminFab.classList.add('active');
-    document.body.classList.add('admin-mode');
-    showToast('登录成功，点击图片可编辑，双击文字可修改');
-    renderGallery(lastImages);
-    enableAdminImageEdit();
-    enableAdminTextEdit();
-    document.querySelectorAll('.product-img,.brand-card-img').forEach(function(el){
-      el.setAttribute('title','点击替换图片');
-    });
-  }
-  function onAdminLogout(){
-    localStorage.removeItem('yxf_gh_token');
-    adminFab.classList.remove('active');
-    document.body.classList.remove('admin-mode');
-    renderGallery(lastImages);
-    showToast('已退出登录');
-  }
-
-  // ── 图片操作菜单 ──
-  var actionSheet=document.getElementById('actionSheet');
-  var actionClose=document.getElementById('actionClose');
-  var actionPreview=document.getElementById('actionPreview');
-  var actionReplace=document.getElementById('actionReplace');
-  var actionDelete=document.getElementById('actionDelete');
-  var actionView=document.getElementById('actionView');
-  var actionMoveLeft=document.getElementById('actionMoveLeft');
-  var actionMoveRight=document.getElementById('actionMoveRight');
-  var currentActionImg=null;
-  var currentActionIdx=-1;
-
-  function showAction(img,idx){
-    currentActionImg=img;
-    currentActionIdx=idx;
-    actionPreview.src=img.url;
-    actionMoveLeft.style.opacity=idx<=0?.4:1;
-    actionMoveLeft.style.pointerEvents=idx<=0?'none':'auto';
-    actionMoveRight.style.opacity=idx>=lastImages.length-1?.4:1;
-    actionMoveRight.style.pointerEvents=idx>=lastImages.length-1?'none':'auto';
-    actionSheet.classList.add('active');
-  }
-  function hideAction(){actionSheet.classList.remove('active');currentActionImg=null;currentActionIdx=-1}
-
-  actionClose.addEventListener('click',hideAction);
-  actionSheet.addEventListener('click',function(e){if(e.target===actionSheet)hideAction()});
-
-  // 替换
-  actionReplace.addEventListener('click',function(){
-    if(!currentActionImg)return;
-    hideAction();
-    var inp=document.createElement('input');inp.type='file';inp.accept='image/*';
-    inp.addEventListener('change',async function(){
-      if(!inp.files.length)return;
-      var file=inp.files[0];
-      if(file.size>20*1024*1024){showToast('文件太大');return}
-      showToast('正在压缩并替换...');
-      try{file=await compressImage(file);await uploadImage(file,currentActionImg.name);showToast('替换成功')}catch(e){showToast('替换失败: '+e.message)}
-      await loadImages();
-    });
-    inp.click();
-  });
-
-  // 删除
-  actionDelete.addEventListener('click',async function(){
-    if(!currentActionImg)return;
-    if(!confirm('确定删除？'))return;
-    hideAction();
-    showToast('正在删除...');
-    try{await deleteImage(currentActionImg);showToast('已删除')}catch(e){showToast('删除失败: '+e.message)}
-    await loadImages();
-  });
-
-  // 查看大图
-  actionView.addEventListener('click',function(){if(currentActionImg){hideAction();openLightbox(currentActionImg.url)}});
-
-  // 左移
-  actionMoveLeft.addEventListener('click',async function(){
-    if(currentActionIdx<=0)return;
-    hideAction();
-    var temp=lastImages[currentActionIdx];
-    lastImages[currentActionIdx]=lastImages[currentActionIdx-1];
-    lastImages[currentActionIdx-1]=temp;
-    try{await saveImagesOrder();showToast('已左移')}catch(e){showToast('移动失败: '+e.message)}
-    renderGallery(lastImages);
-  });
-
-  // 右移
-  actionMoveRight.addEventListener('click',async function(){
-    if(currentActionIdx>=lastImages.length-1)return;
-    hideAction();
-    var temp=lastImages[currentActionIdx];
-    lastImages[currentActionIdx]=lastImages[currentActionIdx+1];
-    lastImages[currentActionIdx+1]=temp;
-    try{await saveImagesOrder();showToast('已右移')}catch(e){showToast('移动失败: '+e.message)}
-    renderGallery(lastImages);
-  });
-
-  // 保存排序到 GitHub
-  async function saveImagesOrder(){
-    var token=localStorage.getItem('yxf_gh_token');
-    var headers={Authorization:'token '+token,'Content-Type':'application/json'};
-    var curSha=null;
-    try{var rc=await fetch(apiURL(IMAGES_JSON_PATH)+'?ref='+GH_BRANCH,{headers:headers});if(rc.ok){var cd=await rc.json();curSha=cd.sha}}catch(e){}
-    var r=await fetchRetry(apiURL(IMAGES_JSON_PATH),{
-      method:'PUT',headers:headers,
-      body:JSON.stringify({message:'调整图片顺序',content:btoa(unescape(encodeURIComponent(JSON.stringify(lastImages,null,2)))),branch:GH_BRANCH,sha:curSha})
-    });
-    if(!r||!r.ok)throw new Error('保存失败('+(r?r.status:'网络错误')+')');
-    try{localStorage.setItem('yxf_local_images',JSON.stringify(lastImages))}catch(e){}
-  }
-
-  // ── 图片上传/替换/删除 ──
-  async function uploadImage(file,replaceName){
-    var ext=file.name.split('.').pop().toLowerCase()||'jpg';
-    var fname=replaceName||('img_'+Date.now()+'_'+Math.random().toString(36).slice(2,8)+'.'+ext);
-    var dataURL=await readAsDataURL(file);
-    var base64=dataURL.split(',')[1];
-    var token=localStorage.getItem('yxf_gh_token');
-    var headers={Authorization:'token '+token,'Content-Type':'application/json'};
-
-    var oldSha=null;
-    if(replaceName){
-      try{var ro=await fetch(apiURL(IMAGES_DIR+'/'+fname)+'?ref='+GH_BRANCH,{headers:headers});if(ro.ok){var od=await ro.json();oldSha=od.sha}}catch(e){}
-    }
-
-    var body={message:(replaceName?'替换':'添加')+'图片: '+fname,content:base64,branch:GH_BRANCH};
-    if(oldSha)body.sha=oldSha;
-    var r1=await fetchRetry(apiURL(IMAGES_DIR+'/'+fname),{method:'PUT',headers:headers,body:JSON.stringify(body)});
-    if(!r1||!r1.ok)throw new Error('上传失败('+(r1?r1.status:'网络错误')+')');
-    var d1=await r1.json();
-
-    var images=await fetchRepoJSON(IMAGES_JSON_PATH)||[];
-
-    if(replaceName){
-      var found=false;
-      for(var j=0;j<images.length;j++){
-        if(images[j].name===fname){images[j].sha=d1.content.sha;images[j].time=new Date().toISOString();images[j].url=rawURL(IMAGES_DIR+'/'+fname)+'?t='+Date.now();found=true;break}
-      }
-      if(!found)images.unshift({name:fname,url:rawURL(IMAGES_DIR+'/'+fname),sha:d1.content.sha,time:new Date().toISOString()});
-    }else{
-      images.unshift({name:fname,url:rawURL(IMAGES_DIR+'/'+fname),sha:d1.content.sha,time:new Date().toISOString()});
-    }
-
-    var curSha=null;
-    try{var rc=await fetch(apiURL(IMAGES_JSON_PATH)+'?ref='+GH_BRANCH,{headers:headers});if(rc.ok){var cd=await rc.json();curSha=cd.sha}}catch(e){}
-
-    try{
-      var r2=await fetchRetry(apiURL(IMAGES_JSON_PATH),{method:'PUT',headers:headers,body:JSON.stringify({message:'更新图片列表',content:btoa(unescape(encodeURIComponent(JSON.stringify(images,null,2)))),branch:GH_BRANCH,sha:curSha})});
-      if(!r2||!r2.ok)throw new Error('更新列表失败('+(r2?r2.status:'网络错误')+')');
-      // 成功后同步保存到本地备份
-      try{localStorage.setItem('yxf_local_images',JSON.stringify(images))}catch(e){}
-    }catch(e){
-      // 如果远程更新失败，保存到本地localStorage
-      console.warn('远程更新失败，保存到本地:',e.message);
-      try{localStorage.setItem('yxf_local_images',JSON.stringify(images))}catch(e2){}
-      throw e; // 继续抛出错误，让调用者知道失败了
-    }
-  }
-
-  async function deleteImage(img){
-    var token=localStorage.getItem('yxf_gh_token');
-    var headers={Authorization:'token '+token,'Content-Type':'application/json'};
-    var fileSha=img.sha;
-    if(!fileSha){
-      try{var ri=await fetch(apiURL(IMAGES_DIR+'/'+img.name)+'?ref='+GH_BRANCH,{headers:headers});if(ri.ok){var id=await ri.json();fileSha=id.sha}}catch(e){}
-    }
-    if(fileSha){
-      await fetch(apiURL(IMAGES_DIR+'/'+img.name),{method:'DELETE',headers:headers,body:JSON.stringify({message:'删除图片: '+img.name,sha:fileSha,branch:GH_BRANCH})});
-    }
-    var images=await fetchRepoJSON(IMAGES_JSON_PATH)||[];
-    images=images.filter(function(i){return i.name!==img.name});
-    var curSha=null;
-    try{var rc=await fetch(apiURL(IMAGES_JSON_PATH)+'?ref='+GH_BRANCH,{headers:headers});if(rc.ok){var cd=await rc.json();curSha=cd.sha}}catch(e){}
-    await fetch(apiURL(IMAGES_JSON_PATH),{method:'PUT',headers:headers,body:JSON.stringify({message:'更新图片列表',content:btoa(unescape(encodeURIComponent(JSON.stringify(images,null,2)))),branch:GH_BRANCH,sha:curSha})});
-    try{localStorage.setItem('yxf_local_images',JSON.stringify(images))}catch(e){}
-  }
-
-  // ── 展示图片（核心渲染）──
-  var galleryGrid=document.getElementById('galleryGrid');
-  var galleryFileInput=document.getElementById('galleryFileInput');
-  var lastImages=[];
-
-  async function loadImages(){
-    var data=await fetchRepoJSON(IMAGES_JSON_PATH);
-    if(data && Array.isArray(data)){
-      lastImages=data;
-      try{localStorage.setItem('yxf_local_images',JSON.stringify(lastImages))}catch(e){}
-      renderGallery(lastImages);
-    }else{
-      // 远程加载失败，尝试本地备份
-      console.warn('远程图片列表加载失败，尝试本地备份');
-      try{
-        var localData=localStorage.getItem('yxf_local_images');
-        if(localData){
-          lastImages=JSON.parse(localData);
-          renderGallery(lastImages);
-        }
-      }catch(e2){}
-    }
-  }
-
-  // ═══════════════════════════════════════
-  // 产品/品牌数据管理
-  // ═══════════════════════════════════════
-  var PRODUCTS_JSON_PATH='images/products.json';
-  var siteData=null;
-
-  async function loadSiteData(){
-    var data=await fetchRepoJSON(PRODUCTS_JSON_PATH);
-    if(data){
-      siteData=data;
-      try{localStorage.setItem('yxf_local_site',JSON.stringify(siteData))}catch(e){}
-    }else{
-      try{var d=localStorage.getItem('yxf_local_site');if(d)siteData=JSON.parse(d)}catch(e){}
-    }
-    if(siteData)applySiteData();
-  }
-
-  function applySiteData(){
-    if(!siteData)return;
-    // 应用产品数据
-    var productCards=document.querySelectorAll('.product-card');
-    if(siteData.products){
-      siteData.products.forEach(function(p,i){
-        if(!productCards[i])return;
-        var card=productCards[i];
-        // 替换图片
-        if(p.image){
-          var imgDiv=card.querySelector('.product-img');
-          if(imgDiv){
-            imgDiv.style.background='#f5f0eb';
-            imgDiv.style.backgroundImage='url('+p.image+')';
-            imgDiv.style.backgroundSize='contain';
-            imgDiv.style.backgroundPosition='center';
-            imgDiv.style.backgroundRepeat='no-repeat';
-            var svg=imgDiv.querySelector('svg');if(svg)svg.style.display='none';
-          }
-        }
-        // 替换文字
-        var brandEl=card.querySelector('.product-brand');if(brandEl&&p.brand)brandEl.textContent=p.brand;
-        var nameEl=card.querySelector('.product-name');if(nameEl&&p.name)nameEl.textContent=p.name;
-        var descEl=card.querySelector('.product-desc');if(descEl&&p.desc)descEl.textContent=p.desc;
-      });
-    }
-    // 应用品牌数据
-    var brandCards=document.querySelectorAll('.brand-card');
-    if(siteData.brands){
-      siteData.brands.forEach(function(b,i){
-        if(!brandCards[i])return;
-        var card=brandCards[i];
-        if(b.image){
-          var imgDiv=card.querySelector('.brand-card-img');
-          if(imgDiv){
-            imgDiv.style.background='#f5f0eb';
-            imgDiv.style.backgroundImage='url('+b.image+')';
-            imgDiv.style.backgroundSize='contain';
-            imgDiv.style.backgroundPosition='center';
-            imgDiv.style.backgroundRepeat='no-repeat';
-            var svg=imgDiv.querySelector('svg');if(svg)svg.style.display='none';
-          }
-        }
-        var nameEl=card.querySelector('.brand-name');if(nameEl&&b.name)nameEl.textContent=b.name;
-        var descEl=card.querySelector('.brand-desc');if(descEl&&b.desc)descEl.textContent=b.desc;
-      });
-    }
-  }
-
-  // 管理员：点击产品/品牌图片可替换
-  function enableAdminImageEdit(){
-    // 产品图片 - 点击直接选择替换
-    document.querySelectorAll('.product-card .product-img').forEach(function(imgDiv,idx){
-      imgDiv.style.cursor='pointer';
-      function handleProductImgClick(e){
-        if(!isLoggedIn())return;
-        e.stopPropagation();
-        var inp=document.createElement('input');inp.type='file';inp.accept='image/*';
-        inp.addEventListener('change',async function(){
-          if(!inp.files.length)return;
-          var file=inp.files[0];
-          showToast('正在压缩并上传...');
-          try{
-            file=await compressImage(file);
-            var url=await uploadAndGetURL(file,'product_'+(idx+1));
-            if(!siteData)siteData={products:[],brands:[]};
-            if(!siteData.products[idx])siteData.products[idx]={};
-            // 保留原有的分类字段
-            var existingCategory = siteData.products[idx].category || '';
-            var existingSub = siteData.products[idx].sub || '';
-            siteData.products[idx].image=url;
-            siteData.products[idx].category=existingCategory;
-            siteData.products[idx].sub=existingSub;
-            await saveSiteData();
-            applySiteData();
-            showToast('产品图片已更新');
-          }catch(e){showToast('失败: '+e.message)}
-        });
-        inp.click();
-      }
-      imgDiv.addEventListener('click',handleProductImgClick);
-    });
-    // 品牌图片 - 点击直接选择替换
-    document.querySelectorAll('.brand-card .brand-card-img').forEach(function(imgDiv,idx){
-      imgDiv.style.cursor='pointer';
-      function handleBrandImgClick(e){
-        if(!isLoggedIn())return;
-        e.stopPropagation();
-        var inp=document.createElement('input');inp.type='file';inp.accept='image/*';
-        inp.addEventListener('change',async function(){
-          if(!inp.files.length)return;
-          var file=inp.files[0];
-          showToast('正在压缩并上传...');
-          try{
-            file=await compressImage(file);
-            var url=await uploadAndGetURL(file,'brand_'+(idx+1));
-            if(!siteData)siteData={products:[],brands:[]};
-            if(!siteData.brands[idx])siteData.brands[idx]={};
-            siteData.brands[idx].image=url;
-            await saveSiteData();
-            applySiteData();
-            showToast('品牌图片已更新');
-          }catch(e){showToast('失败: '+e.message)}
-        });
-        inp.click();
-      }
-      imgDiv.addEventListener('click',handleBrandImgClick);
-    });
-  }
-
-  // 管理员：双击产品/品牌文字可编辑
-  function enableAdminTextEdit(){
-    document.querySelectorAll('.product-name,.product-desc,.product-brand,.brand-name,.brand-desc').forEach(function(el){
-      el.addEventListener('dblclick',function(e){
-        if(!isLoggedIn())return;
-        e.stopPropagation();
-        var original=el.textContent;
-        el.contentEditable=true;
-        el.style.outline='2px solid var(--c-secondary)';
-        el.style.outlineOffset='2px';
-        el.focus();
-        function save(){
-          el.contentEditable=false;
-          el.style.outline='none';
-          if(el.textContent===original)return;
-          // 找到对应的数据索引
-          var card=el.closest('.product-card,.brand-card');
-          var isProduct=card.classList.contains('product-card');
-          var cards=Array.from(document.querySelectorAll(isProduct?'.product-card':'.brand-card'));
-          var idx=cards.indexOf(card);
-          if(idx<0)return;
-          if(!siteData)siteData={products:[],brands:[]};
-          var arr=isProduct?siteData.products:siteData.brands;
-          if(!arr[idx])arr[idx]={};
-          var field=el.classList.contains('product-brand')||el.classList.contains('brand-name')?'name':
-                    el.classList.contains('product-name')?'name':'desc';
-          // 品牌名用 brand 字段
-          if(el.classList.contains('product-brand'))field='brand';
-          arr[idx][field]=el.textContent.trim();
-          saveSiteData().then(function(){showToast('已保存')});
-        }
-        el.addEventListener('blur',save,{once:true});
-        el.addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();el.blur()}});
-      });
-    });
-  }
-
-  // 上传图片并返回 URL
-  async function uploadAndGetURL(file,prefix){
-    var fname=prefix+'_'+Date.now()+'.jpg';
-    var dataURL=await readAsDataURL(file);
-    var base64=dataURL.split(',')[1];
-    var token=localStorage.getItem('yxf_gh_token');
-    var headers={Authorization:'token '+token,'Content-Type':'application/json'};
-
-    // 检查旧文件
-    var oldSha=null;
-    try{var ro=await fetch(apiURL(IMAGES_DIR+'/'+fname)+'?ref='+GH_BRANCH,{headers:headers});if(ro.ok){var od=await ro.json();oldSha=od.sha}}catch(e){}
-
-    var body={message:'上传产品图片: '+fname,content:base64,branch:GH_BRANCH};
-    if(oldSha)body.sha=oldSha;
-    var r=await fetch(apiURL(IMAGES_DIR+'/'+fname),{method:'PUT',headers:headers,body:JSON.stringify(body)});
-    if(!r.ok)throw new Error('上传失败('+r.status+')');
-    return rawURL(IMAGES_DIR+'/'+fname)+'?t='+Date.now();
-  }
-
-  // 保存产品/品牌数据
-  async function saveSiteData(){
-    var token=localStorage.getItem('yxf_gh_token');
-    var headers={Authorization:'token '+token,'Content-Type':'application/json'};
-    var curSha=null;
-    try{var rc=await fetch(apiURL(PRODUCTS_JSON_PATH)+'?ref='+GH_BRANCH,{headers:headers});if(rc.ok){var cd=await rc.json();curSha=cd.sha}}catch(e){}
-    var r=await fetchRetry(apiURL(PRODUCTS_JSON_PATH),{
-      method:'PUT',headers:headers,
-      body:JSON.stringify({message:'更新产品数据',content:btoa(unescape(encodeURIComponent(JSON.stringify(siteData,null,2)))),branch:GH_BRANCH,sha:curSha})
-    });
-    if(!r||!r.ok)throw new Error('保存失败('+(r?r.status:'网络错误')+')');
-    try{localStorage.setItem('yxf_local_site',JSON.stringify(siteData))}catch(e){}
-  }
-
-  var insertAtIdx=-1; // -1 表示加在最前面
-
-  function renderGallery(images){
-    galleryGrid.innerHTML='';
-    if(!images||!images.length){
-      if(isLoggedIn()){
-        galleryGrid.innerHTML='<div class="gallery-add" id="galleryAddFirst"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>添加第一张图片</span></div>';
-        document.getElementById('galleryAddFirst').addEventListener('click',function(){insertAtIdx=0;galleryFileInput.click()});
-      }else{
-        galleryGrid.innerHTML='<div class="gallery-empty"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="6" y="10" width="36" height="28" rx="3" stroke="currentColor" stroke-width="2.5"/><circle cx="18" cy="22" r="4" stroke="currentColor" stroke-width="2"/><path d="M6 34l10-10 8 8 6-6 12 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><p>暂无图片，敬请期待</p></div>';
-      }
-      return;
-    }
-    images.forEach(function(img,idx){
-      // 管理员：图片前面加「+」插入按钮
-      if(isLoggedIn()){
-        var insertBtn=document.createElement('div');
-        insertBtn.className='gallery-insert';
-        insertBtn.innerHTML='+';
-        insertBtn.addEventListener('click',function(e){
-          e.stopPropagation();
-          insertAtIdx=idx;
-          galleryFileInput.click();
-        });
-        galleryGrid.appendChild(insertBtn);
-      }
-      // 图片本身
-      var d=document.createElement('div');
-      d.className='gallery-item'+(isLoggedIn()?' admin-edit':'');
-      d.innerHTML='<img src="'+img.url+'" alt="门店图片" loading="lazy">';
-      if(isLoggedIn()){
-        // 管理员：点击直接替换，长按显示菜单
-        var pressTimer=null;
-        var didLongPress=false;
-        d.addEventListener('touchstart',function(){
-          didLongPress=false;
-          pressTimer=setTimeout(function(){
-            didLongPress=true;
-            showAction(img,idx);
-          },500);
-        },{passive:true});
-        d.addEventListener('touchend',function(){clearTimeout(pressTimer)},{passive:true});
-        d.addEventListener('touchmove',function(){clearTimeout(pressTimer)},{passive:true});
-        d.addEventListener('click',function(e){
-          if(didLongPress){didLongPress=false;return}
-          e.preventDefault();
-          var inp=document.createElement('input');inp.type='file';inp.accept='image/*';
-          inp.addEventListener('change',async function(){
-            if(!inp.files.length)return;
-            var file=inp.files[0];
-            if(file.size>20*1024*1024){showToast('文件太大');return}
-            showToast('正在压缩并替换...');
-            try{file=await compressImage(file);await uploadImage(file,img.name);showToast('替换成功')}catch(err){showToast('替换失败: '+err.message)}
-            await loadImages();
-          });
-          inp.click();
-        });
-      }else{
-        d.addEventListener('click',function(){openLightbox(img.url)});
-      }
-      galleryGrid.appendChild(d);
-    });
-    // 管理员：最后加一个「+」按钮
-    if(isLoggedIn()){
-      var addBtn=document.createElement('div');
-      addBtn.className='gallery-insert';
-      addBtn.innerHTML='+';
-      addBtn.addEventListener('click',function(){insertAtIdx=lastImages.length;galleryFileInput.click()});
-      galleryGrid.appendChild(addBtn);
-    }
-  }
-
-  // 添加新图片到指定位置
-  galleryFileInput.addEventListener('change',async function(){
-    if(!galleryFileInput.files.length)return;
-    var file=galleryFileInput.files[0];
-    if(file.size>20*1024*1024){showToast('文件太大（超过20MB）');galleryFileInput.value='';return}
-    showToast('正在压缩并上传...');
-    try{
-      file=await compressImage(file);
-      var ext='jpg';
-      var fname='img_'+Date.now()+'_'+Math.random().toString(36).slice(2,8)+'.'+ext;
-      var dataURL=await readAsDataURL(file);
-      var base64=dataURL.split(',')[1];
-      var token=localStorage.getItem('yxf_gh_token');
-      var headers={Authorization:'token '+token,'Content-Type':'application/json'};
-
-      // 上传图片文件到 GitHub
-      var r1=await fetch(apiURL(IMAGES_DIR+'/'+fname),{
-        method:'PUT',headers:headers,
-        body:JSON.stringify({message:'添加图片: '+fname,content:base64,branch:GH_BRANCH})
-      });
-      if(!r1.ok)throw new Error('上传失败('+r1.status+')');
-      var d1=await r1.json();
-
-      // 加载当前图片列表（API优先，避免CDN缓存）
-      var images=await fetchRepoJSON(IMAGES_JSON_PATH)||[];
-
-      // 插入到指定位置
-      var newImg={name:fname,url:rawURL(IMAGES_DIR+'/'+fname),sha:d1.content.sha,time:new Date().toISOString()};
-      var pos=Math.max(0,Math.min(insertAtIdx,images.length));
-      images.splice(pos,0,newImg);
-
-      // 保存列表
-      var curSha=null;
-      try{var rc=await fetch(apiURL(IMAGES_JSON_PATH)+'?ref='+GH_BRANCH,{headers:headers});if(rc.ok){var cd=await rc.json();curSha=cd.sha}}catch(e){}
-      var r2=await fetch(apiURL(IMAGES_JSON_PATH),{
-        method:'PUT',headers:headers,
-        body:JSON.stringify({message:'添加图片到位置'+pos,content:btoa(unescape(encodeURIComponent(JSON.stringify(images,null,2)))),branch:GH_BRANCH,sha:curSha})
-      });
-      if(!r2.ok)throw new Error('保存失败('+r2.status+')');
-
-      lastImages=images;
-      try{localStorage.setItem('yxf_local_images',JSON.stringify(lastImages))}catch(e){}
-      showToast('上传成功');
-    }catch(e){showToast('上传失败: '+e.message)}
-    galleryFileInput.value='';
-    renderGallery(lastImages);
-  });
-
-  // ── 灯箱 ──
-  var lightbox=document.getElementById('lightbox');
-  var lightboxImg=document.getElementById('lightboxImg');
-  var lightboxClose=document.getElementById('lightboxClose');
-
-  function openLightbox(url){lightboxImg.src=url;lightbox.classList.add('active');document.body.style.overflow='hidden'}
-  function closeLightboxFn(){lightbox.classList.remove('active');lightboxImg.src='';document.body.style.overflow=''}
-  lightbox.addEventListener('click',function(e){if(e.target===lightbox||e.target===lightboxImg)closeLightboxFn()});
-  lightboxClose.addEventListener('click',closeLightboxFn);
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'){
-    if(lightbox.classList.contains('active'))closeLightboxFn();
-    if(actionSheet.classList.contains('active'))hideAction();
-    if(loginModal.classList.contains('active'))hideLogin();
-  }});
-
-  // ── 产品详情弹窗 ──
-  var detailModal=document.getElementById('detailModal');
-  var detailClose=document.getElementById('detailClose');
-  var detailImg=document.getElementById('detailImg');
-  var detailBrand=document.getElementById('detailBrand');
-  var detailName=document.getElementById('detailName');
-  var detailDesc=document.getElementById('detailDesc');
-
-  function showDetail(idx){
-    // 从 siteData 或 HTML 获取产品信息
-    var data=siteData&&siteData.products&&siteData.products[idx]?siteData.products[idx]:null;
-    var card=document.querySelectorAll('.product-card')[idx];
-    if(!card)return;
-    var brand=data&&data.brand?data.brand:(card.querySelector('.product-brand')?card.querySelector('.product-brand').textContent:'');
-    var name=data&&data.name?data.name:(card.querySelector('.product-name')?card.querySelector('.product-name').textContent:'');
-    var desc=data&&data.desc?data.desc:(card.querySelector('.product-desc')?card.querySelector('.product-desc').textContent:'');
-    var img=data&&data.image?data.image:'';
-
-    detailBrand.textContent=brand;
-    detailName.textContent=name;
-    detailDesc.textContent=desc;
-    if(img){detailImg.src=img;detailImg.style.background='none'}
-    else{detailImg.src='';detailImg.style.background='linear-gradient(135deg,#f0e6d8,#dcc9b3)'}
-    detailModal.classList.add('active');
-    document.body.style.overflow='hidden';
-  }
-  function hideDetail(){detailModal.classList.remove('active');document.body.style.overflow=''}
-  detailClose.addEventListener('click',hideDetail);
-  detailModal.addEventListener('click',function(e){if(e.target===detailModal)hideDetail()});
-
-  // 给产品卡覆盖层绑定点击事件
-  document.querySelectorAll('.product-card').forEach(function(card,idx){
-    var overlay=card.querySelector('.product-overlay');
-    if(overlay){
-      overlay.addEventListener('click',function(e){
-        if(isLoggedIn())return; // 管理员不打开详情
-        e.stopPropagation();
-        showDetail(idx);
-      });
-    }
-    // 整卡点击也打开详情（移动端）
-    card.addEventListener('click',function(){
-      if(isLoggedIn())return;
-      showDetail(idx);
-    });
-  });
-
-  // ── 品类卡点击跳转图片展厅 ──
-  document.querySelectorAll('.category-card').forEach(function(card){
-    card.style.cursor='pointer';
-    card.addEventListener('click',function(){
-      var target=document.getElementById('gallery');
-      if(target)target.scrollIntoView({behavior:'smooth'});
-    });
-  });
-
-  // ── 字体加载优化：页面加载完成后才加载字体 ──
-  if('fonts'in document){
-    document.fonts.ready.then(function(){document.body.classList.add('fonts-loaded')});
-  }
-
-  // ── 品类筛选功能 ──
-  var allProductsData = [];
-  var currentFilter = 'all';
-  
-  // 加载产品数据（只显示上架产品）
-  async function loadProductsForFilter(){
-    try{
-      var r = await fetch('images/products.json?t=' + Date.now());
-      if(r.ok){
-        var data = await r.json();
-        // 只保留上架的产品（status !== 'off'）
-        allProductsData = (data.products || []).filter(function(p){return p.status !== 'off'});
-        renderFilteredProducts();
-      }
-    }catch(e){}
-  }
-  
-  // 渲染筛选后的产品
-  function renderFilteredProducts(){
-    var grid = document.getElementById('productsGrid');
-    var title = document.getElementById('productsTitle');
-    var desc = document.getElementById('productsDesc');
-    if(!grid) return;
-    
-    var filtered = currentFilter === 'all' 
-      ? allProductsData 
-      : allProductsData.filter(function(p){return p.category === currentFilter});
-    
-    // 更新标题
-    var categoryNames = {
-      all: '热门推荐',
-      sofa: '沙发系列',
-      mattress: '床垫系列',
-      bed: '床系列',
-      dining: '餐桌系列',
-      wardrobe: '衣柜系列'
-    };
-    if(title) title.textContent = categoryNames[currentFilter] || '热门推荐';
-    if(desc) desc.textContent = currentFilter === 'all' 
-      ? '以下为部分代表性产品，更多产品请到店咨询。'
-      : '共 ' + filtered.length + ' 款产品';
-    
-    if(filtered.length === 0){
-      grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:48px;color:var(--c-text-muted)"><p>该品类暂无产品</p></div>';
-      return;
-    }
-    
-    grid.innerHTML = filtered.map(function(p, i){
-      var isFeature = i === 0 && currentFilter === 'all';
-      var isXilinmen = p.brand === '喜临门';
-      var tagHtml = p.tag ? '<span class="product-tag' + (p.tagType === 'new' ? ' new' : '') + '">' + p.tag + '</span>' : '';
-      var imgHtml = p.image 
-        ? '<img src="' + p.image + '" alt="' + p.name + '" loading="lazy">'
-        : '<svg viewBox="0 0 64 64" fill="none" aria-hidden="true" style="width:48px;height:48px;opacity:.35"><rect x="8" y="22" width="48" height="16" rx="4" stroke="currentColor" stroke-width="2.5"/><path d="M8 32h48" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/></svg>';
-      
-      return '<div class="product-card' + (isFeature ? ' feature' : '') + (isXilinmen ? ' xilinmen' : '') + '" data-category="' + p.category + '">' +
-        '<div class="product-img placeholder-img" style="background:linear-gradient(135deg,#f0e6d8,#dcc9b3)">' +
-          imgHtml + tagHtml +
-          '<div class="product-overlay"><span>查看详情</span></div>' +
-        '</div>' +
-        '<div class="product-body">' +
-          '<div class="product-brand">' + (p.brand || '') + '</div>' +
-          '<h3 class="product-name">' + (p.name || '') + '</h3>' +
-          '<p class="product-desc">' + (p.desc || '') + '</p>' +
-          '<a href="tel:18177310007" class="product-action">' +
-            '<span>' + (p.action || '咨询价格') + '</span>' +
-            '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true" style="width:16px;height:16px;"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-          '</a>' +
-        '</div>' +
-      '</div>';
-    }).join('');
-  }
-  
-  // 品类卡片点击筛选
-  document.querySelectorAll('.category-card[data-filter]').forEach(function(card){
-    card.style.cursor = 'pointer';
-    card.addEventListener('click', function(){
-      var filter = this.dataset.filter;
-      currentFilter = filter;
-      
-      // 更新品类卡片高亮
-      document.querySelectorAll('.category-card[data-filter]').forEach(function(c){
-        c.classList.toggle('active', c.dataset.filter === filter);
-      });
-      
-      // 更新筛选标签高亮
-      document.querySelectorAll('.filter-tab').forEach(function(tab){
-        tab.classList.toggle('active', tab.dataset.filter === filter);
-      });
-      
-      // 渲染产品
-      renderFilteredProducts();
-      
-      // 滚动到产品区域
-      var target = document.getElementById('products');
-      if(target) target.scrollIntoView({behavior:'smooth'});
-    });
-  });
-  
-  // 筛选标签点击
-  document.querySelectorAll('.filter-tab').forEach(function(tab){
-    tab.addEventListener('click', function(){
-      var filter = this.dataset.filter;
-      currentFilter = filter;
-      
-      // 更新筛选标签高亮
-      document.querySelectorAll('.filter-tab').forEach(function(t){
-        t.classList.toggle('active', t.dataset.filter === filter);
-      });
-      
-      // 更新品类卡片高亮
-      document.querySelectorAll('.category-card[data-filter]').forEach(function(c){
-        c.classList.toggle('active', c.dataset.filter === filter);
-      });
-      
-      // 渲染产品
-      renderFilteredProducts();
-    });
-  });
-  
-  // 加载产品
-  loadProductsForFilter();
-
-  // ── 初始化 ──
-  loadImages();
-  loadSiteData().then(function(){
-    enableAdminImageEdit();
-    enableAdminTextEdit();
-  });
-  if(isLoggedIn())onAdminLogin();
-
-  // 隐藏加载动画
-  function hideLoading(){
-    var loadingScreen = document.getElementById('loadingScreen');
-    if(loadingScreen){
-      loadingScreen.classList.add('hide');
-      setTimeout(function(){loadingScreen.remove()}, 500);
-    }
-  }
-  
-  // 页面加载完成后隐藏
-  if(document.readyState === 'complete'){
-    hideLoading();
-  } else {
-    window.addEventListener('load', hideLoading);
-  }
-  // 最多显示3秒
-  setTimeout(hideLoading, 3000);
-
-})();
-</script>
-
+<script src="js/config.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/qrcode.js"></script>
+<script src="js/pwa.js"></script>
+<script src="js/store.js"></script>
 </body>
 </html>
