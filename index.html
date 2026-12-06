@@ -182,6 +182,7 @@
           </div>
           <div class="store-cta-actions">
             <a id="amapNavLink" href="https://uri.amap.com/marker?position=110.8295,24.8336&name=云祥家具城&src=web" target="_blank" rel="noopener" class="btn btn-light">高德地图导航</a>
+            <button type="button" class="btn btn-outline-light" data-open-visit>预约到店 / 免费量尺</button>
             <button type="button" class="btn btn-outline-light" data-open-wechat>微信扫码咨询</button>
             <button type="button" class="btn btn-outline-light" data-open-share>门店二维码 / 装App</button>
           </div>
@@ -237,6 +238,10 @@
     <div class="detail-price-row">
       <span class="detail-price" id="detailPrice"></span>
       <span class="detail-stock" id="detailStock"></span>
+    </div>
+    <div class="variants-wrap" id="detailVariantsWrap" hidden>
+      <div class="variants-label">选择规格 / 款式</div>
+      <div class="variants-list" id="detailVariants"></div>
     </div>
     <div class="specs-table" id="detailSpecs"></div>
     <p class="detail-desc" id="detailDesc"></p>
@@ -300,6 +305,59 @@
     <div class="qr-preview-wrap">
       <canvas id="productPosterCanvas" width="900" height="1280" style="max-height:60vh;width:auto"></canvas>
       <button type="button" class="btn btn-primary" id="downloadProductPosterBtn">保存价签图片</button>
+    </div>
+  </div>
+</div>
+
+<!-- 预约到店 / 免费量尺弹窗 -->
+<div class="modal-backdrop" id="visitModal" role="dialog" aria-modal="true" aria-labelledby="visitTitle">
+  <div class="modal-sheet compact">
+    <button type="button" class="modal-close" data-close-modal="visitModal" aria-label="关闭">&times;</button>
+    <h2 class="detail-title" id="visitTitle">预约到店 / 免费量尺</h2>
+    <p class="section-lead">填好预约信息后将自动复制预约单，方便通过微信或电话快速确认时间。</p>
+    <form class="visit-form" id="visitForm">
+      <div class="visit-field">
+        <label for="visitType">预约服务</label>
+        <select id="visitType" class="select-ctrl" style="width:100%">
+          <option value="预约到店试坐试躺">预约到店试坐试躺</option>
+          <option value="预约免费上门量尺（定制衣柜/沙发尺寸）">预约免费上门量尺（衣柜/沙发）</option>
+        </select>
+      </div>
+      <div class="visit-grid-2">
+        <div class="visit-field">
+          <label for="visitDate">预约日期</label>
+          <input type="date" id="visitDate" class="visit-input">
+        </div>
+        <div class="visit-field">
+          <label for="visitSlot">方便时段</label>
+          <select id="visitSlot" class="select-ctrl" style="width:100%">
+            <option value="上午 10:00 - 12:00">上午 10:00 - 12:00</option>
+            <option value="下午 14:00 - 18:00">下午 14:00 - 18:00</option>
+          </select>
+        </div>
+      </div>
+      <div class="visit-grid-2">
+        <div class="visit-field">
+          <label for="visitName">您的称呼 *</label>
+          <input type="text" id="visitName" class="visit-input" placeholder="如：陈先生 / 李女士" required>
+        </div>
+        <div class="visit-field">
+          <label for="visitPhone">联系电话 *</label>
+          <input type="tel" id="visitPhone" class="visit-input" placeholder="方便师傅/导购联系您" required>
+        </div>
+      </div>
+      <div class="visit-field">
+        <label for="visitNote">备注（小区地址或想看款式）</label>
+        <textarea id="visitNote" class="visit-input" rows="2" placeholder="如：想看喜临门1.8米床垫和三人位沙发" style="height:auto;padding:8px 12px"></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" id="visitSubmitBtn" style="width:100%">生成预约单并复制发微信</button>
+    </form>
+    <div id="visitResultBox" class="guide-steps" hidden>
+      <div id="visitSummaryText" style="white-space:pre-line;margin-bottom:10px"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn btn-accent btn-sm" id="visitOpenWechatBtn">打开微信二维码粘贴</button>
+        <a href="tel:18177310007" class="btn btn-primary btn-sm" data-primary-tel>直接电话预约</a>
+      </div>
     </div>
   </div>
 </div>

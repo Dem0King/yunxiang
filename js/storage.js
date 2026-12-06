@@ -34,15 +34,17 @@
     });
   }
 
-  // 智能图片压缩：支持 EXIF 方向矫正（createImageBitmap）并返回体积信息
+  // 智能图片压缩：支持 EXIF 方向矫正、可选提亮增艳与防盗水印
   function compressImage(file, opts) {
     opts = opts || {};
     var maxW = opts.maxW || 1400;
     var quality = opts.quality || 0.82;
+    var brighten = Boolean(opts.brighten);
+    var watermarkText = opts.watermarkText ? String(opts.watermarkText).trim() : '';
     var originalSize = file.size || 0;
 
     return new Promise(function (resolve) {
-      if (originalSize > 0 && originalSize < 220 * 1024 && file.type === 'image/jpeg') {
+      if (!brighten && !watermarkText && originalSize > 0 && originalSize < 220 * 1024 && file.type === 'image/jpeg') {
         readAsDataURL(file).then(function (dataUrl) {
           resolve({ file: file, dataUrl: dataUrl, originalSize: originalSize, compressedSize: originalSize });
         });
@@ -62,8 +64,26 @@
         var ctx = canvas.getContext('2d');
         ctx.fillStyle = '#FFFFFF';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        if (brighten && typeof ctx.filter === 'string') {
+          ctx.filter = 'brightness(1.08) contrast(1.05) saturate(1.04)';
+        }
         ctx.drawImage(imgSource, 0, 0, canvas.width, canvas.height);
+        if (typeof ctx.filter === 'string') ctx.filter = 'none';
         if (cleanup) cleanup();
+
+        if (watermarkText) {
+          var fontSize = Math.max(16, Math.round(canvas.width * 0.026));
+          ctx.save();
+          ctx.font = '600 ' + fontSize + 'px "PingFang SC","Microsoft YaHei UI",sans-serif';
+          ctx.textAlign = 'right';
+          ctx.textBaseline = 'bottom';
+          ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
+          ctx.shadowBlur = 6;
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.82)';
+          ctx.fillText(watermarkText, canvas.width - Math.round(fontSize * 0.9), canvas.height - Math.round(fontSize * 0.75));
+          ctx.restore();
+        }
         canvas.toBlob(function (blob) {
           if (!blob) {
             readAsDataURL(file).then(function (dataUrl) {
@@ -439,8 +459,14 @@
   }
 
   // 上传图片：GitHub 模式直接上传文件返回仓库路径，草稿模式返回压缩后的 DataURL
-  async function uploadImageAsset(file, prefix) {
-    var compressed = await compressImage(file, { maxW: 1400, quality: 0.82 });
+  async function uploadImageAsset(file, prefix, opts) {
+    opts = opts || {};
+    var compressed = await compressImage(file, {
+      maxW: 1400,
+      quality: 0.82,
+      brighten: Boolean(opts.brighten),
+      watermarkText: opts.watermarkText || ''
+    });
     var mode = getWorkMode();
     var token = getToken();
 
@@ -534,8 +560,17 @@
     }
   }
 
+  function getEffectivePwdSha(siteData) {
+    var custom = siteData && siteData.store && siteData.store.adminPwdSha;
+    if (typeof custom === 'string' && /^[0-9a-f]{64}$/i.test(custom.trim())) {
+      return custom.trim().toLowerCase();
+    }
+    return C.ADMIN_PWD_SHA;
+  }
+
   YX.Storage = {
     sha256hex: sha256hex,
+    getEffectivePwdSha: getEffectivePwdSha,
     compressImage: compressImage,
     getToken: getToken,
     setToken: setToken,

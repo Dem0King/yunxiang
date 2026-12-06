@@ -34,7 +34,11 @@
         { id: 'fabric', name: '布艺沙发' },
         { id: 'recliner', name: '多功能沙发' }
       ],
-      sizePresets: ['2.8m 三人位', '3.2m 四人位', '3.6m 转角贵妃位', '单人功能位']
+      sizePresets: ['2.8m 三人位', '3.2m 四人位', '3.6m 转角贵妃位', '单人功能位'],
+      variantPresets: [
+        { label: '三人位 2.8m', size: '2.8 × 0.98 m', priceMode: 'consult', price: '' },
+        { label: '四人位+贵妃位 3.4m', size: '3.4 × 1.65 m', priceMode: 'consult', price: '' }
+      ]
     },
     mattress: {
       id: 'mattress',
@@ -46,7 +50,11 @@
         { id: 'spine', name: '护脊偏硬' },
         { id: 'kids', name: '青少年款' }
       ],
-      sizePresets: ['1.8 × 2.0 m', '1.5 × 2.0 m', '1.2 × 2.0 m', '1.8 × 2.0 m / 1.5 × 2.0 m']
+      sizePresets: ['1.8 × 2.0 m', '1.5 × 2.0 m', '1.2 × 2.0 m', '1.8 × 2.0 m / 1.5 × 2.0 m'],
+      variantPresets: [
+        { label: '1.5 × 2.0 m 标准双人', size: '1.5 × 2.0 m', priceMode: 'consult', price: '' },
+        { label: '1.8 × 2.0 m 豪华大床', size: '1.8 × 2.0 m', priceMode: 'consult', price: '' }
+      ]
     },
     bed: {
       id: 'bed',
@@ -57,7 +65,11 @@
         { id: 'soft', name: '软包床' },
         { id: 'storage', name: '高箱储物床' }
       ],
-      sizePresets: ['1.8 × 2.0 m', '1.5 × 2.0 m', '1.2 × 2.0 m']
+      sizePresets: ['1.8 × 2.0 m', '1.5 × 2.0 m', '1.2 × 2.0 m'],
+      variantPresets: [
+        { label: '1.5 × 2.0 m', size: '1.5 × 2.0 m', priceMode: 'consult', price: '' },
+        { label: '1.8 × 2.0 m', size: '1.8 × 2.0 m', priceMode: 'consult', price: '' }
+      ]
     },
     dining: {
       id: 'dining',
@@ -68,7 +80,11 @@
         { id: 'wood', name: '实木餐桌' },
         { id: 'round', name: '圆桌/伸缩桌' }
       ],
-      sizePresets: ['1.4 × 0.8 m 一桌四椅', '1.6 × 0.9 m 一桌六椅', '1.35 m 可变圆桌']
+      sizePresets: ['1.4 × 0.8 m 一桌四椅', '1.6 × 0.9 m 一桌六椅', '1.35 m 可变圆桌'],
+      variantPresets: [
+        { label: '1.4m 一桌四椅', size: '1.4 × 0.8 m', priceMode: 'consult', price: '' },
+        { label: '1.6m 一桌六椅', size: '1.6 × 0.9 m', priceMode: 'consult', price: '' }
+      ]
     },
     wardrobe: {
       id: 'wardrobe',
@@ -79,7 +95,11 @@
         { id: 'hinged', name: '平开门衣柜' },
         { id: 'custom', name: '组合衣柜' }
       ],
-      sizePresets: ['1.6 m 四门', '2.0 m 五门', '2.4 m 组合款']
+      sizePresets: ['1.6 m 四门', '2.0 m 五门', '2.4 m 组合款'],
+      variantPresets: [
+        { label: '1.6m 四门标准款', size: '1.6 × 0.6 × 2.2 m', priceMode: 'consult', price: '' },
+        { label: '2.0m 五门大容量', size: '2.0 × 0.6 × 2.2 m', priceMode: 'consult', price: '' }
+      ]
     },
     other: {
       id: 'other',
@@ -90,7 +110,11 @@
         { id: 'tv', name: '电视柜' },
         { id: 'desk', name: '书桌/梳妆台' }
       ],
-      sizePresets: ['1.3 × 0.7 m', '2.0 m 电视柜', '1.2 m 书桌']
+      sizePresets: ['1.3 × 0.7 m', '2.0 m 电视柜', '1.2 m 书桌'],
+      variantPresets: [
+        { label: '标准单品', size: '标准尺寸', priceMode: 'consult', price: '' },
+        { label: '客厅组合套餐', size: '茶几 + 电视柜', priceMode: 'consult', price: '' }
+      ]
     }
   };
 
@@ -108,6 +132,7 @@
     backupPhones: ['13457337032', '18978398756'],
     wechatSameAsPhone: true,
     wechatQr: '',
+    adminPwdSha: '',
     amap: { lng: 110.8295, lat: 24.8336, name: '云祥家具城' }
   };
 
@@ -179,6 +204,17 @@
     return '到店咨询';
   }
 
+  function formatVariantPrice(variant, product) {
+    if (!variant) return formatPrice(product);
+    var mode = variant.priceMode || (variant.price ? 'fixed' : 'consult');
+    var val = variant.price !== undefined && variant.price !== null ? String(variant.price).trim() : '';
+    var unit = (product && product.priceUnit) ? String(product.priceUnit).trim() : '';
+    if (mode === 'fixed' && val) return '¥' + val + (unit ? ' ' + unit : '');
+    if (mode === 'from' && val) return '¥' + val + ' 起';
+    if (mode === 'consult') return '到店咨询';
+    return formatPrice(product);
+  }
+
   function normalizeProduct(p, idx) {
     var item = p && typeof p === 'object' ? Object.assign({}, p) : {};
     item.id = item.id || ('p' + (idx + 1));
@@ -196,6 +232,16 @@
     item.inStock = item.inStock !== false;
     item.status = item.status === 'off' ? 'off' : 'on';
     item.specs = Object.assign({ size: '', material: '', color: '', warranty: '' }, item.specs || {});
+    item.variants = Array.isArray(item.variants) ? item.variants.filter(function (v) {
+      return v && typeof v === 'object' && (v.label || v.size);
+    }).map(function (v) {
+      return {
+        label: String(v.label || v.size || '').trim(),
+        size: String(v.size || v.label || '').trim(),
+        priceMode: v.priceMode || (v.price ? 'fixed' : 'consult'),
+        price: v.price !== undefined && v.price !== null ? String(v.price).trim() : ''
+      };
+    }) : [];
     var imgs = Array.isArray(item.images) ? item.images.filter(Boolean) : [];
     if (imgs.length === 0 && item.image) imgs = [item.image];
     item.images = imgs.map(resolveImageUrl);
@@ -222,6 +268,7 @@
     store.backupPhones = Array.isArray(store.backupPhones) ? store.backupPhones.filter(Boolean) : DEFAULT_STORE.backupPhones.slice();
     store.amap = Object.assign({}, DEFAULT_STORE.amap, store.amap || {});
     store.wechatQr = resolveImageUrl(store.wechatQr || '');
+    store.adminPwdSha = typeof store.adminPwdSha === 'string' ? store.adminPwdSha.trim().toLowerCase() : '';
 
     var products = Array.isArray(data.products) ? data.products.map(normalizeProduct) : [];
     var brands = Array.isArray(data.brands) ? data.brands.map(normalizeBrand) : [];
@@ -241,6 +288,18 @@
       obj.url = resolveImageUrl(obj.url || (obj.name ? CONFIG.IMAGES_DIR + '/' + obj.name : ''));
       obj.caption = obj.caption || '';
       obj.time = obj.time || '';
+      obj.hotspots = Array.isArray(obj.hotspots) ? obj.hotspots.filter(function (h) {
+        return h && typeof h === 'object' && h.productId;
+      }).map(function (h) {
+        var x = Math.max(5, Math.min(95, Number(h.x) || 50));
+        var y = Math.max(5, Math.min(95, Number(h.y) || 50));
+        return {
+          x: Math.round(x * 10) / 10,
+          y: Math.round(y * 10) / 10,
+          productId: String(h.productId),
+          label: String(h.label || '').trim()
+        };
+      }) : [];
       return obj;
     });
   }
@@ -326,6 +385,7 @@
     getCategoryName: getCategoryName,
     getSubName: getSubName,
     formatPrice: formatPrice,
+    formatVariantPrice: formatVariantPrice,
     normalizeProduct: normalizeProduct,
     normalizeSiteData: normalizeSiteData,
     normalizeGallery: normalizeGallery,

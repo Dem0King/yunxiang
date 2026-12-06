@@ -43,6 +43,10 @@
         "color": "经典米白",
         "warranty": "质保10年"
       },
+      "variants": [
+        { "label": "1.5 × 2.0 m 标准双人", "size": "1.5 × 2.0 m", "priceMode": "consult", "price": "" },
+        { "label": "1.8 × 2.0 m 豪华大床", "size": "1.8 × 2.0 m", "priceMode": "consult", "price": "" }
+      ],
       "image": "images/product_1_1788553492634.jpg",
       "images": [
         "images/product_1_1788553492634.jpg"
@@ -71,6 +75,10 @@
         "color": "暖咖色",
         "warranty": "质保3年"
       },
+      "variants": [
+        { "label": "三人位电动款", "size": "2.8 × 0.98 m", "priceMode": "consult", "price": "" },
+        { "label": "四人位+贵妃位", "size": "3.4 × 1.65 m", "priceMode": "consult", "price": "" }
+      ],
       "image": "images/product_2_1788553508127.jpg",
       "images": [
         "images/product_2_1788553508127.jpg"
@@ -99,6 +107,10 @@
         "color": "云朵白",
         "warranty": "质保10年"
       },
+      "variants": [
+        { "label": "1.5 × 2.0 m", "size": "1.5 × 2.0 m", "priceMode": "consult", "price": "" },
+        { "label": "1.8 × 2.0 m", "size": "1.8 × 2.0 m", "priceMode": "consult", "price": "" }
+      ],
       "image": "images/product_3_1788553604128.jpg",
       "images": [
         "images/product_3_1788553604128.jpg"

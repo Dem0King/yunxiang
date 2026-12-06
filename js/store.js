@@ -15,6 +15,7 @@
     query: '',
     wishlist: loadWishlist(),
     activeProduct: null,
+    activeVariantIdx: 0,
     activeImgIdx: 0,
     lightboxList: [],
     lightboxIdx: 0
@@ -215,21 +216,49 @@
     return list;
   }
 
+  function isMerchantSession() {
+    try {
+      return Boolean(YX.Storage.getToken() || sessionStorage.getItem('yx_admin_authed') === '1');
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function buildAdminActionUrl(action) {
+    var params = new URLSearchParams();
+    params.set('action', action || 'add');
+    if (state.category && state.category !== 'all') params.set('category', state.category);
+    if (state.category && state.category !== 'all' && state.sub && state.sub !== 'all') params.set('sub', state.sub);
+    return 'admin.html?' + params.toString();
+  }
+
   function renderProducts() {
     var grid = document.getElementById('productGrid');
     var countEl = document.getElementById('resultCount');
     if (!grid) return;
 
     var items = getFilteredProducts();
+    var catName = state.category === 'all' ? '全店商品' : YX.getCategoryName(state.category);
+    var merchantMode = isMerchantSession();
+
     if (countEl) {
-      var catName = state.category === 'all' ? '全店商品' : YX.getCategoryName(state.category);
-      countEl.textContent = catName + ' · 共 ' + items.length + ' 款在售';
+      var quickLink = merchantMode
+        ? ' <a href="' + esc(buildAdminActionUrl('add')) + '" style="margin-left:8px;color:var(--brand-accent);font-weight:600;text-decoration:underline">+ 为「' + esc(catName) + '」加图</a>'
+        : '';
+      countEl.innerHTML = esc(catName + ' · 共 ' + items.length + ' 款在售') + quickLink;
     }
 
     if (items.length === 0) {
+      var merchantBtns = merchantMode
+        ? '<div style="margin-top:14px;display:inline-flex;gap:10px;flex-wrap:wrap;justify-content:center">' +
+            '<a href="' + esc(buildAdminActionUrl('batch')) + '" class="btn btn-primary btn-sm">批量拍图直传「' + esc(catName) + '」</a>' +
+            '<a href="' + esc(buildAdminActionUrl('add')) + '" class="btn btn-outline btn-sm">+ 添加单款商品</a>' +
+          '</div>'
+        : '';
       grid.innerHTML = '<div class="empty-box" style="grid-column:1/-1">' +
         '<h3>未找到匹配商品</h3>' +
         '<p>可以尝试清空搜索词或切换其他品类，也可以直接拨打电话咨询门店现货。</p>' +
+        merchantBtns +
         '</div>';
       return;
     }
@@ -294,11 +323,72 @@
       grid.innerHTML = '<div class="empty-box" style="grid-column:1/-1"><h3>展厅实拍整理中</h3><p>欢迎直接到恭城燕新路展厅现场体验。</p></div>';
       return;
     }
+    var activeProducts = {};
+    state.siteData.products.forEach(function (p) {
+      if (p.status !== 'off') activeProducts[p.id] = p;
+    });
+
     grid.innerHTML = state.gallery.map(function (item, idx) {
+      var hotspotsHtml = (item.hotspots || []).filter(function (h) {
+        return Boolean(activeProducts[h.productId]);
+      }).map(function (h) {
+        var prod = activeProducts[h.productId];
+        var label = h.label || prod.name;
+        return '<button type="button" class="hotspot-pin" style="left:' + h.x + '%;top:' + h.y + '%" data-hotspot-pid="' + esc(h.productId) + '">' +
+          '<span class="hotspot-dot" aria-hidden="true"></span>' +
+          '<span class="hotspot-label">' + esc(label) + '</span>' +
+        '</button>';
+      }).join('');
+
       return '<div class="gallery-card" data-gallery-idx="' + idx + '">' +
         imgTagHtml(item.url, item.caption || '云祥家具城展厅实拍') +
+        hotspotsHtml +
         (item.caption ? '<div class="gallery-caption">' + esc(item.caption) + '</div>' : '') +
       '</div>';
+    }).join('');
+  }
+
+  function getActiveVariant() {
+    var p = state.activeProduct;
+    if (!p || !Array.isArray(p.variants) || p.variants.length === 0) return null;
+    return p.variants[state.activeVariantIdx] || p.variants[0];
+  }
+
+  function renderDetailVariantsAndSpecs() {
+    var product = state.activeProduct;
+    if (!product) return;
+
+    var variantsWrap = document.getElementById('detailVariantsWrap');
+    var variantsEl = document.getElementById('detailVariants');
+    var variants = Array.isArray(product.variants) ? product.variants : [];
+
+    if (variants.length > 0) {
+      variantsWrap.hidden = false;
+      if (state.activeVariantIdx >= variants.length) state.activeVariantIdx = 0;
+      variantsEl.innerHTML = variants.map(function (v, idx) {
+        var active = idx === state.activeVariantIdx ? ' active' : '';
+        return '<button type="button" class="variant-btn' + active + '" data-variant-idx="' + idx + '">' + esc(v.label || v.size) + '</button>';
+      }).join('');
+    } else {
+      variantsWrap.hidden = true;
+      variantsEl.innerHTML = '';
+    }
+
+    var activeVar = getActiveVariant();
+    var priceText = activeVar ? YX.formatVariantPrice(activeVar, product) : YX.formatPrice(product);
+    setText('detailPrice', priceText);
+
+    var specs = product.specs || {};
+    var sizeText = (activeVar && activeVar.size) ? activeVar.size : (specs.size || '多尺寸可选 / 详情到店咨询');
+    var specRows = [
+      ['所属品类', YX.getCategoryName(product.category) + (product.sub ? ' / ' + YX.getSubName(product.category, product.sub) : '')],
+      ['参考尺寸', sizeText],
+      ['主要材质', specs.material || '环保实木/亲肤面料（到店可看实物小样）'],
+      ['可选颜色', specs.color || '展厅实拍色 / 支持定制'],
+      ['质保服务', specs.warranty || '门店官方售后保障']
+    ];
+    document.getElementById('detailSpecs').innerHTML = specRows.map(function (row) {
+      return '<div class="spec-row"><span>' + esc(row[0]) + '</span><span>' + esc(row[1]) + '</span></div>';
     }).join('');
   }
 
@@ -314,11 +404,11 @@
     if (!product) return;
 
     state.activeProduct = product;
+    state.activeVariantIdx = 0;
     state.activeImgIdx = 0;
 
     setText('detailBrand', product.brand + (product.model ? ' · 型号 ' + product.model : ''));
     setText('detailTitle', product.name);
-    setText('detailPrice', YX.formatPrice(product));
 
     var stockEl = document.getElementById('detailStock');
     if (stockEl) {
@@ -327,18 +417,7 @@
       stockEl.className = 'detail-stock' + (inStock ? '' : ' order');
     }
 
-    var specs = product.specs || {};
-    var specRows = [
-      ['所属品类', YX.getCategoryName(product.category) + (product.sub ? ' / ' + YX.getSubName(product.category, product.sub) : '')],
-      ['参考尺寸', specs.size || '多尺寸可选 / 详情到店咨询'],
-      ['主要材质', specs.material || '环保实木/亲肤面料（到店可看实物小样）'],
-      ['可选颜色', specs.color || '展厅实拍色 / 支持定制'],
-      ['质保服务', specs.warranty || '门店官方售后保障']
-    ];
-    document.getElementById('detailSpecs').innerHTML = specRows.map(function (row) {
-      return '<div class="spec-row"><span>' + esc(row[0]) + '</span><span>' + esc(row[1]) + '</span></div>';
-    }).join('');
-
+    renderDetailVariantsAndSpecs();
     setText('detailDesc', product.desc || '恭城燕新路实体展厅精选款式，支持全城送货上门与免费安装。');
     renderDetailGallery();
     updateDetailWishBtn();
@@ -488,6 +567,7 @@
   async function openProductPosterShare() {
     if (!state.activeProduct) return;
     var p = state.activeProduct;
+    var v = getActiveVariant();
     var canvas = document.getElementById('productPosterCanvas');
     var baseUrl = global.location.origin + global.location.pathname;
     var productUrl = baseUrl + '?product=' + encodeURIComponent(p.id);
@@ -495,7 +575,10 @@
     await YX.QR.renderProductTagPoster(canvas, {
       product: p,
       store: state.siteData.store,
-      url: productUrl
+      url: productUrl,
+      variantLabel: v ? v.label : '',
+      sizeText: v && v.size ? v.size : '',
+      priceText: v ? YX.formatVariantPrice(v, p) : ''
     });
   }
 
@@ -647,14 +730,26 @@
       if (sec) sec.scrollIntoView({ behavior: 'smooth' });
     });
 
-    // 展厅实拍点击放大
+    // 展厅实拍点击（优先热点锚点，其次灯箱放大）
     document.getElementById('galleryGrid').addEventListener('click', function (e) {
+      var pin = e.target.closest('[data-hotspot-pid]');
+      if (pin) {
+        e.stopPropagation();
+        openProductDetail(pin.dataset.hotspotPid);
+        return;
+      }
       var card = e.target.closest('[data-gallery-idx]');
       if (!card) return;
       openLightbox(state.gallery, parseInt(card.dataset.galleryIdx, 10) || 0);
     });
 
-    // 详情弹窗内交互
+    // 详情弹窗多规格切换与交互
+    document.getElementById('detailVariants').addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-variant-idx]');
+      if (!btn) return;
+      state.activeVariantIdx = parseInt(btn.dataset.variantIdx, 10) || 0;
+      renderDetailVariantsAndSpecs();
+    });
     document.getElementById('detailImgPrev').addEventListener('click', function () {
       state.activeImgIdx--;
       renderDetailGallery();
@@ -681,9 +776,50 @@
     document.getElementById('detailWechatBtn').addEventListener('click', function () {
       if (!state.activeProduct) return;
       var p = state.activeProduct;
-      var msg = '您好，我想咨询【' + p.brand + ' ' + p.name + (p.model ? '（' + p.model + '）' : '') + '】的价格和展厅现货情况。';
+      var v = getActiveVariant();
+      var specTxt = v ? ('，规格：' + (v.label || v.size)) : '';
+      var msg = '您好，我想咨询【' + p.brand + ' ' + p.name + (p.model ? '（' + p.model + '）' : '') + specTxt + '】的价格和展厅现货情况。';
       YX.copyText(msg, '已复制商品咨询语，请扫码添加微信粘贴发送');
       closeModal('detailModal');
+      openWechatModal();
+    });
+
+    // 预约到店 / 免费量尺
+    document.querySelectorAll('[data-open-visit]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var dateEl = document.getElementById('visitDate');
+        if (dateEl && !dateEl.value) {
+          var d = new Date();
+          dateEl.value = d.toISOString().slice(0, 10);
+        }
+        document.getElementById('visitResultBox').hidden = true;
+        openModal('visitModal');
+      });
+    });
+    document.getElementById('visitForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = document.getElementById('visitName').value.trim();
+      var phone = document.getElementById('visitPhone').value.trim();
+      if (!name || !phone) {
+        YX.showToast('请填写称呼与联系电话', 'error');
+        return;
+      }
+      var summary = [
+        '【云祥家具城预约单】',
+        '服务类型：' + document.getElementById('visitType').value,
+        '预约时间：' + (document.getElementById('visitDate').value || '近期') + ' ' + document.getElementById('visitSlot').value,
+        '客户姓名：' + name,
+        '联系电话：' + phone
+      ];
+      var note = document.getElementById('visitNote').value.trim();
+      if (note) summary.push('需求备注：' + note);
+      var text = summary.join('\n');
+      document.getElementById('visitSummaryText').textContent = text;
+      document.getElementById('visitResultBox').hidden = false;
+      YX.copyText(text, '预约单已生成并复制到剪贴板');
+    });
+    document.getElementById('visitOpenWechatBtn').addEventListener('click', function () {
+      closeModal('visitModal');
       openWechatModal();
     });
 

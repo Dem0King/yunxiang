@@ -100,9 +100,12 @@
       <div class="view-head">
         <div>
           <h1 class="view-title">商品管理</h1>
-          <p class="view-sub">支持拖拽与上下键排序、一键复制相似款、手机多图压缩上传</p>
+          <p class="view-sub">点选品类后直接拍照加图或批量建款，支持拖拽与上下键排序</p>
         </div>
-        <button type="button" class="btn btn-primary" data-open-new-product>+ 极速上新</button>
+        <div class="row-actions">
+          <button type="button" class="btn btn-outline" id="catBatchPhotoBtn">批量拍图建款</button>
+          <button type="button" class="btn btn-primary" id="catAddSingleBtn">+ 极速上新</button>
+        </div>
       </div>
 
       <div class="kpi-grid">
@@ -112,9 +115,13 @@
         <div class="kpi-card"><div class="kpi-label">展厅实拍</div><div class="kpi-value" id="kpiGallery">0</div></div>
       </div>
 
+      <div class="cat-bar" id="adminCatBar">
+        <div class="cat-pills" id="adminCatPills"></div>
+        <div class="sub-pills" id="adminSubPills" hidden></div>
+      </div>
+
       <div class="toolbar">
         <input type="search" id="adminSearch" class="input" placeholder="搜索品名、品牌、型号或标签...">
-        <select id="adminCatFilter" class="select" aria-label="品类筛选"></select>
         <select id="adminStatusFilter" class="select" aria-label="状态筛选">
           <option value="all">全部状态</option>
           <option value="on">仅看在售</option>
@@ -164,6 +171,7 @@
               <button type="button" class="active" data-poster-type="store">门店总览码</button>
               <button type="button" data-poster-type="product">单品价签</button>
               <button type="button" data-poster-type="category">品类专区码</button>
+              <button type="button" data-poster-type="collage">朋友圈拼图</button>
             </div>
           </div>
 
@@ -175,6 +183,17 @@
           <div class="field" id="posterCatWrap" style="display:none">
             <label for="posterCatSelect">选择家具品类</label>
             <select id="posterCatSelect" class="select"></select>
+          </div>
+
+          <div id="posterCollageWrap" style="display:none">
+            <div class="field">
+              <label for="posterCollageTitle">拼图主标题</label>
+              <input type="text" id="posterCollageTitle" class="input" value="展厅热销款式精选" placeholder="如：周末特惠 · 热销家具合集">
+            </div>
+            <div class="field">
+              <label>选择拼图商品（最多 6 款）</label>
+              <div id="posterCollageProducts" class="collage-pick-list"></div>
+            </div>
           </div>
 
           <div class="field">
@@ -279,6 +298,16 @@
           <button type="button" class="btn btn-primary" id="saveStoreBtn">保存门店配置</button>
 
           <hr style="border:none;border-top:1px solid var(--border-subtle);margin:20px 0">
+          <h3 style="font-size:16px;color:var(--brand-primary);margin-bottom:10px">修改后台登录密码</h3>
+          <div class="field"><label for="pwdOld">原管理密码</label><input type="password" id="pwdOld" class="input" placeholder="请输入当前管理密码" autocomplete="current-password"></div>
+          <div class="form-grid-2">
+            <div class="field"><label for="pwdNew">新密码（至少 6 位）</label><input type="password" id="pwdNew" class="input" placeholder="建议字母加数字组合" autocomplete="new-password"></div>
+            <div class="field"><label for="pwdConfirm">确认新密码</label><input type="password" id="pwdConfirm" class="input" placeholder="再次输入新密码" autocomplete="new-password"></div>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="savePwdBtn">更新登录密码</button>
+          <p class="field-hint">修改后将随数据同步保存，之后在任意设备登录均使用新密码。</p>
+
+          <hr style="border:none;border-top:1px solid var(--border-subtle);margin:20px 0">
           <h3 style="font-size:16px;color:var(--brand-primary);margin-bottom:10px">GitHub 线上同步与数据备份</h3>
           <div class="field">
             <label for="sTokenInput">GitHub Personal Access Token</label>
@@ -325,6 +354,11 @@
 
     <div class="form-section">
       <h3>1. 拍照 / 多图上传（首张自动作为封面）</h3>
+      <div class="enhance-bar">
+        <label><input type="checkbox" id="optBrighten"> 智能提亮暗光图</label>
+        <label><input type="checkbox" id="optWatermark"> 加门店防盗水印</label>
+        <button type="button" class="btn btn-outline btn-sm" id="openMediaLibBtn">从图片库选图</button>
+      </div>
       <input type="file" id="productFilesInput" accept="image/*" multiple style="display:none">
       <div class="upload-zone" id="productUploadZone">
         <strong>点击拍照或选择多张商品实拍图</strong>
@@ -399,6 +433,16 @@
         <input type="text" id="fSize" class="input" placeholder="点击下方常用尺寸快填或手动输入">
         <div class="quick-picks" id="sizeQuickPicks"></div>
       </div>
+      <div class="field">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px">
+          <label style="margin:0">多规格 SKU（如 1.5m / 1.8m 不同报价，可选）</label>
+          <div style="display:flex;gap:6px">
+            <button type="button" class="btn btn-outline btn-sm" id="fillPresetVariantsBtn">填入常用规格</button>
+            <button type="button" class="btn btn-outline btn-sm" id="addVariantRowBtn">+ 新增规格</button>
+          </div>
+        </div>
+        <div id="variantsEditorList" class="variants-editor"></div>
+      </div>
       <div class="form-grid-2">
         <div class="field"><label for="fMaterial">主要材质</label><input type="text" id="fMaterial" class="input" placeholder="如：独立袋装弹簧 + 天然乳胶"></div>
         <div class="field"><label for="fColor">颜色 / 面料</label><input type="text" id="fColor" class="input" placeholder="如：暖咖科技布 / 米白"></div>
@@ -415,6 +459,89 @@
     <div style="display:flex;gap:10px;justify-content:flex-end">
       <button type="button" class="btn btn-outline" id="cancelDrawerBtn">取消</button>
       <button type="button" class="btn btn-primary" id="saveProductBtn">保存并发布</button>
+    </div>
+  </div>
+</div>
+
+<!-- 批量拍图建款弹窗 -->
+<div class="modal-backdrop" id="batchPhotoModal" role="dialog" aria-modal="true" aria-labelledby="batchModalTitle">
+  <div class="modal-card">
+    <div class="drawer-head" style="position:static;padding-top:0">
+      <h2 id="batchModalTitle">按分类批量拍图建款</h2>
+      <button type="button" class="btn btn-outline btn-sm" id="batchPhotoCloseBtn">关闭</button>
+    </div>
+
+    <div class="form-grid-2">
+      <div class="field">
+        <label for="batchTargetCat">归属品类</label>
+        <select id="batchTargetCat" class="select"></select>
+      </div>
+      <div class="field">
+        <label for="batchTargetSub">细分款式</label>
+        <select id="batchTargetSub" class="select"></select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>建款方式</label>
+      <div class="segmented" id="batchModeSeg">
+        <button type="button" class="active" data-batch-mode="single">每张图建 1 款商品</button>
+        <button type="button" data-batch-mode="multi">合并为 1 款多图商品</button>
+      </div>
+      <p class="field-hint">一次拍了多件衣柜或沙发可选“每张图建 1 款”；同款多角度拍图可选“合并为 1 款多图”。</p>
+    </div>
+
+    <div class="enhance-bar">
+      <label><input type="checkbox" id="batchOptBrighten"> 智能提亮暗光图</label>
+      <label><input type="checkbox" id="batchOptWatermark"> 加门店防盗水印</label>
+    </div>
+
+    <input type="file" id="batchPhotoInput" accept="image/*" multiple style="display:none">
+    <div class="upload-zone" id="batchPhotoUploadZone">
+      <strong>点击一次性选择或拍摄多张图片</strong>
+      <div style="font-size:13px;color:var(--text-secondary);margin-top:4px">自动压缩上传并生成待发布列表</div>
+    </div>
+    <div id="batchUploadStat" class="field-hint"></div>
+
+    <div class="batch-photo-list" id="batchPhotoList"></div>
+
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px">
+      <button type="button" class="btn btn-outline" id="batchPhotoCancelBtn">取消</button>
+      <button type="button" class="btn btn-primary" id="batchPhotoSubmitBtn">一键批量上架</button>
+    </div>
+  </div>
+</div>
+
+<!-- 共享图片库弹窗 -->
+<div class="modal-backdrop" id="mediaLibModal" role="dialog" aria-modal="true" aria-labelledby="mediaLibTitle">
+  <div class="modal-card">
+    <div class="drawer-head" style="position:static;padding-top:0">
+      <h2 id="mediaLibTitle">从已有图片库选图</h2>
+      <button type="button" class="btn btn-outline btn-sm" id="mediaLibCloseBtn">关闭</button>
+    </div>
+    <p class="field-hint" style="margin-bottom:12px">点击任意已上传过的实拍图，可直接添加到当前商品，无需重复上传。</p>
+    <div id="mediaLibGrid" class="media-lib-grid"></div>
+  </div>
+</div>
+
+<!-- 展厅实拍热点标记弹窗 -->
+<div class="modal-backdrop" id="hotspotModal" role="dialog" aria-modal="true" aria-labelledby="hotspotModalTitle">
+  <div class="modal-card">
+    <div class="drawer-head" style="position:static;padding-top:0">
+      <h2 id="hotspotModalTitle">标记实拍图关联商品</h2>
+      <button type="button" class="btn btn-outline btn-sm" id="hotspotCloseBtn">关闭</button>
+    </div>
+    <div class="field">
+      <label for="hotspotProductSel">1. 先选择要关联的商品，再点击下方图片落点</label>
+      <select id="hotspotProductSel" class="select"></select>
+    </div>
+    <div class="hotspot-stage" id="hotspotStage">
+      <img id="hotspotStageImg" src="" alt="展厅实拍标点">
+      <div id="hotspotPinsLayer"></div>
+    </div>
+    <div id="hotspotList" class="batch-photo-list" style="margin-top:12px"></div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px">
+      <button type="button" class="btn btn-primary" id="hotspotSaveBtn">保存实景标记</button>
     </div>
   </div>
 </div>

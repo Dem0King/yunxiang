@@ -3,6 +3,9 @@
     "name": "img_1788608925448_j2gxwd.jpg",
     "url": "images/img_1788608925448_j2gxwd.jpg",
     "caption": "门店实景展厅",
+    "hotspots": [
+      { "x": 52, "y": 58, "productId": "p2", "label": "琪辉电动功能沙发" }
+    ],
     "sha": "ba1c0457bce36a84ab702f7cf4279ca5f34afe98",
     "time": "2026-09-05T11:48:48.448Z"
   },
@@ -10,6 +13,9 @@
     "name": "img_1788608864084_z3v48e.jpg",
     "url": "images/img_1788608864084_z3v48e.jpg",
     "caption": "品牌陈列区",
+    "hotspots": [
+      { "x": 48, "y": 62, "productId": "p1", "label": "喜临门欢乐颂床垫" }
+    ],
     "sha": "c63160e0aeef8de326e5fcc1316e921c0d914816",
     "time": "2026-09-05T11:47:47.101Z"
   },
