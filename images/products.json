@@ -43,9 +43,10 @@
         "color": "经典米白",
         "warranty": "质保10年"
       },
+      "sleepTags": ["anti-disturb", "medium", "side"],
       "variants": [
-        { "label": "1.5 × 2.0 m 标准双人", "size": "1.5 × 2.0 m", "priceMode": "consult", "price": "" },
-        { "label": "1.8 × 2.0 m 豪华大床", "size": "1.8 × 2.0 m", "priceMode": "consult", "price": "" }
+        { "label": "1.5 × 2.0 m 标准双人", "size": "1.5 × 2.0 m", "priceMode": "consult", "price": "", "swatchColor": "#EDE7DD" },
+        { "label": "1.8 × 2.0 m 豪华大床", "size": "1.8 × 2.0 m", "priceMode": "consult", "price": "", "swatchColor": "#D7C9B4" }
       ],
       "image": "images/product_1_1788553492634.jpg",
       "images": [
@@ -76,8 +77,9 @@
         "warranty": "质保3年"
       },
       "variants": [
-        { "label": "三人位电动款", "size": "2.8 × 0.98 m", "priceMode": "consult", "price": "" },
-        { "label": "四人位+贵妃位", "size": "3.4 × 1.65 m", "priceMode": "consult", "price": "" }
+        { "label": "110° 会客坐姿 · 暖咖", "size": "2.8 × 0.98 m（三人位）", "priceMode": "consult", "price": "", "swatchColor": "#A58A73", "image": "images/product_2_1788553508127.jpg" },
+        { "label": "135° 观影半躺 · 暖咖", "size": "2.8 × 1.35 m（展开腿托）", "priceMode": "consult", "price": "", "swatchColor": "#8C6F56", "image": "images/img_1788608532067_mv3hoc.jpg" },
+        { "label": "160° 零重力全躺 · 贵妃组", "size": "3.4 × 1.65 m（四人位）", "priceMode": "consult", "price": "", "swatchColor": "#C4BDB3", "image": "images/img_1788608925448_j2gxwd.jpg" }
       ],
       "image": "images/product_2_1788553508127.jpg",
       "images": [
@@ -107,6 +109,7 @@
         "color": "云朵白",
         "warranty": "质保10年"
       },
+      "sleepTags": ["breathable", "medium", "kids"],
       "variants": [
         { "label": "1.5 × 2.0 m", "size": "1.5 × 2.0 m", "priceMode": "consult", "price": "" },
         { "label": "1.8 × 2.0 m", "size": "1.8 × 2.0 m", "priceMode": "consult", "price": "" }

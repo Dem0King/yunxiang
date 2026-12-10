@@ -18,6 +18,7 @@
     editingProductId: null,
     draftImages: [],
     draftVariants: [],
+    draftSleepTags: [],
     draftPriceMode: 'consult',
     editingBrandId: null,
     posterType: 'store',
@@ -26,7 +27,10 @@
     batchItems: [],
     editingHotspotIdx: -1,
     draftHotspots: [],
-    pendingIntent: null
+    pendingIntent: null,
+    lastPairCode: '',
+    lastPairUrl: '',
+    unusedFiles: []
   };
 
   function resolveThumb(src) {
@@ -42,10 +46,12 @@
     return '<img class="' + (cls || 'prod-thumb') + '" src="' + esc(info.primary) + '" alt="' + esc(alt) + '" onerror="' + onErr + '">';
   }
 
-  // ── 登录与鉴权（支持自定义密码） ──
+  // ── 登录与鉴权（支持自定义密码与加密配对码） ──
   async function verifyAndEnter(mode) {
     var pwd = document.getElementById('loginPassword').value.trim();
     var tokenInput = document.getElementById('loginToken').value.trim();
+    var pairEl = document.getElementById('loginPairCode');
+    var pairInput = pairEl ? pairEl.value.trim() : '';
     var errEl = document.getElementById('loginError');
     errEl.style.display = 'none';
 
@@ -68,9 +74,17 @@
 
     if (mode === 'github') {
       var token = tokenCandidate;
+      if (!token && pairInput) {
+        try {
+          token = await YX.Storage.decryptPairingCode(pairInput, pwd);
+        } catch (err) {
+          showLoginErr(err.message || '配对密文无效，请确认配对码完整且与管理密码一致');
+          return;
+        }
+      }
       if (!token) {
         document.getElementById('tokenFieldGroup').hidden = false;
-        showLoginErr('首次连接 GitHub 线上同步请填入令牌，或点击下方「进入本地草稿模式」体验');
+        showLoginErr('首次连接 GitHub 线上同步请填入令牌或粘贴配对密文，也可点下方进入本地草稿模式');
         return;
       }
       if (!token.startsWith('ghp_') && !token.startsWith('github_pat_')) {
@@ -399,6 +413,7 @@
 
     state.draftImages = (p.images && p.images.length) ? p.images.slice() : (p.image ? [p.image] : []);
     state.draftVariants = Array.isArray(p.variants) ? p.variants.map(function (v) { return Object.assign({}, v); }) : [];
+    state.draftSleepTags = Array.isArray(p.sleepTags) ? p.sleepTags.slice() : [];
     state.draftPriceMode = p.priceMode || 'consult';
 
     document.getElementById('fName').value = p.name;
@@ -413,6 +428,10 @@
     document.getElementById('fColor').value = (p.specs && p.specs.color) || '';
     document.getElementById('fWarranty').value = (p.specs && p.specs.warranty) || '';
     document.getElementById('fDesc').value = p.desc || '';
+    var usdzEl = document.getElementById('fArUsdz');
+    var glbEl = document.getElementById('fArGlb');
+    if (usdzEl) usdzEl.value = p.arUsdz || '';
+    if (glbEl) glbEl.value = p.arGlb || '';
     document.getElementById('uploadStat').textContent = '';
 
     // 填充品类下拉
@@ -422,6 +441,7 @@
     }).join('');
     catSel.value = p.category;
     syncFormSubAndSizePresets(p.sub);
+    renderSleepTagsField();
     syncFormBrandPicks();
     syncPriceModeUI();
     renderDraftThumbs();
@@ -454,6 +474,24 @@
     sizePicks.innerHTML = presets.map(function (sz) {
       return '<button type="button" class="pick-opt" data-fill-target="fSize" data-fill-val="' + esc(sz) + '">' + esc(sz) + '</button>';
     }).join('');
+
+    var sleepField = document.getElementById('sleepTagsField');
+    if (sleepField) sleepField.hidden = (catId !== 'mattress');
+  }
+
+  function renderSleepTagsField() {
+    var grid = document.getElementById('sleepTagsGrid');
+    var wrap = document.getElementById('sleepTagsField');
+    if (!grid || !wrap) return;
+    var catId = document.getElementById('fCategory').value;
+    wrap.hidden = (catId !== 'mattress');
+    grid.innerHTML = (YX.SLEEP_TAG_OPTIONS || []).map(function (opt) {
+      var chk = state.draftSleepTags.indexOf(opt.id) !== -1 ? ' checked' : '';
+      return '<label class="sleep-tag-opt">' +
+        '<input type="checkbox" data-sleep-tag="' + esc(opt.id) + '"' + chk + '>' +
+        '<span>' + esc(opt.label) + '</span>' +
+      '</label>';
+    }).join('');
   }
 
   function syncFormBrandPicks() {
@@ -477,6 +515,7 @@
     var wrap = document.getElementById('draftThumbGrid');
     if (state.draftImages.length === 0) {
       wrap.innerHTML = '';
+      renderVariantsEditor();
       return;
     }
     wrap.innerHTML = state.draftImages.map(function (url, idx) {
@@ -491,6 +530,7 @@
         '</div>' +
       '</div>';
     }).join('');
+    renderVariantsEditor();
   }
 
   function collectDrawerProduct() {
@@ -508,6 +548,8 @@
     var color = document.getElementById('fColor').value.trim();
     var warranty = document.getElementById('fWarranty').value.trim();
     var desc = document.getElementById('fDesc').value.trim();
+    var usdzEl = document.getElementById('fArUsdz');
+    var glbEl = document.getElementById('fArGlb');
 
     return YX.normalizeProduct({
       id: state.editingProductId || ('p' + Date.now()),
@@ -527,6 +569,9 @@
       status: 'on',
       specs: { size: size, material: material, color: color, warranty: warranty },
       variants: state.draftVariants.slice(),
+      sleepTags: category === 'mattress' ? state.draftSleepTags.slice() : [],
+      arUsdz: usdzEl ? usdzEl.value.trim() : '',
+      arGlb: glbEl ? glbEl.value.trim() : '',
       images: state.draftImages.slice(),
       image: state.draftImages[0] || '',
       updatedAt: new Date().toISOString()
@@ -542,8 +587,13 @@
     }
     wrap.innerHTML = state.draftVariants.map(function (v, idx) {
       var pm = v.priceMode || 'consult';
+      var imgOpts = '<option value="">不绑定切换图</option>' +
+        state.draftImages.map(function (u, imgIdx) {
+          var sel = v.image === u ? ' selected' : '';
+          return '<option value="' + esc(u) + '"' + sel + '>绑定第 ' + (imgIdx + 1) + ' 张实拍</option>';
+        }).join('');
       return '<div class="variant-row">' +
-        '<input type="text" class="input" data-var-field="label" data-var-idx="' + idx + '" value="' + esc(v.label || '') + '" placeholder="规格名(如 1.8m)">' +
+        '<input type="text" class="input" data-var-field="label" data-var-idx="' + idx + '" value="' + esc(v.label || '') + '" placeholder="规格/配色名">' +
         '<input type="text" class="input" data-var-field="size" data-var-idx="' + idx + '" value="' + esc(v.size || '') + '" placeholder="详细尺寸">' +
         '<select class="select" data-var-field="priceMode" data-var-idx="' + idx + '">' +
           '<option value="consult"' + (pm === 'consult' ? ' selected' : '') + '>到店咨询</option>' +
@@ -551,6 +601,11 @@
           '<option value="from"' + (pm === 'from' ? ' selected' : '') + '>起售价</option>' +
         '</select>' +
         '<input type="number" class="input" data-var-field="price" data-var-idx="' + idx + '" value="' + esc(v.price || '') + '" placeholder="价格(元)">' +
+        '<div style="display:flex;align-items:center;gap:4px">' +
+          '<input type="color" title="色卡圆点颜色" data-var-field="swatchColor" data-var-idx="' + idx + '" value="' + esc(v.swatchColor || '#8A5A3B') + '" style="width:36px;height:36px;padding:2px;border:1px solid var(--border-strong);border-radius:6px;background:#fff;cursor:pointer">' +
+          (v.swatchColor ? '<button type="button" class="btn btn-outline btn-sm" style="padding:2px 6px" title="清除色点" data-var-clearcolor="' + idx + '">&times;</button>' : '') +
+        '</div>' +
+        '<select class="select" data-var-field="image" data-var-idx="' + idx + '">' + imgOpts + '</select>' +
         '<button type="button" class="btn btn-danger btn-sm" data-var-del="' + idx + '">删</button>' +
       '</div>';
     }).join('');
@@ -1299,7 +1354,7 @@
 
     // 多规格 SKU 编辑与图片库复用
     document.getElementById('addVariantRowBtn').addEventListener('click', function () {
-      state.draftVariants.push({ label: '', size: '', priceMode: 'consult', price: '' });
+      state.draftVariants.push({ label: '', size: '', priceMode: 'consult', price: '', swatchColor: '', image: '' });
       renderVariantsEditor();
     });
     document.getElementById('fillPresetVariantsBtn').addEventListener('click', function () {
@@ -1313,7 +1368,10 @@
       var inp = e.target.closest('[data-var-field]');
       if (!inp) return;
       var idx = parseInt(inp.dataset.varIdx, 10);
-      if (state.draftVariants[idx]) state.draftVariants[idx][inp.dataset.varField] = inp.value;
+      if (state.draftVariants[idx]) {
+        state.draftVariants[idx][inp.dataset.varField] = inp.value;
+        if (inp.type === 'color') renderVariantsEditor();
+      }
     });
     document.getElementById('variantsEditorList').addEventListener('change', function (e) {
       var sel = e.target.closest('select[data-var-field]');
@@ -1322,11 +1380,32 @@
       if (state.draftVariants[idx]) state.draftVariants[idx][sel.dataset.varField] = sel.value;
     });
     document.getElementById('variantsEditorList').addEventListener('click', function (e) {
+      var clr = e.target.closest('[data-var-clearcolor]');
+      if (clr) {
+        var ci = parseInt(clr.dataset.varClearcolor, 10);
+        if (state.draftVariants[ci]) state.draftVariants[ci].swatchColor = '';
+        renderVariantsEditor();
+        return;
+      }
       var del = e.target.closest('[data-var-del]');
       if (!del) return;
       state.draftVariants.splice(parseInt(del.dataset.varDel, 10), 1);
       renderVariantsEditor();
     });
+
+    var sleepGrid = document.getElementById('sleepTagsGrid');
+    if (sleepGrid) {
+      sleepGrid.addEventListener('change', function (e) {
+        var chk = e.target.closest('[data-sleep-tag]');
+        if (!chk) return;
+        var tid = chk.dataset.sleepTag;
+        if (chk.checked) {
+          if (state.draftSleepTags.indexOf(tid) === -1) state.draftSleepTags.push(tid);
+        } else {
+          state.draftSleepTags = state.draftSleepTags.filter(function (x) { return x !== tid; });
+        }
+      });
+    }
 
     document.getElementById('openMediaLibBtn').addEventListener('click', openMediaLibModal);
     document.getElementById('mediaLibCloseBtn').addEventListener('click', closeMediaLibModal);
@@ -1615,6 +1694,106 @@
       a.download = 'yunxiang-products-backup.json';
       a.click();
     });
+
+    // 换手机免手输令牌配对弹窗
+    var pairModal = document.getElementById('devicePairModal');
+    var pairBtn = document.getElementById('devicePairBtn');
+    if (pairBtn && pairModal) {
+      pairBtn.addEventListener('click', function () {
+        if (!YX.Storage.getToken()) {
+          YX.showToast('当前未连接 GitHub 令牌，请先填写并测试连接令牌', 'error');
+          return;
+        }
+        document.getElementById('pairPwdInput').value = '';
+        document.getElementById('pairResultBox').hidden = true;
+        pairModal.classList.add('active');
+      });
+      document.getElementById('devicePairCloseBtn').addEventListener('click', function () {
+        pairModal.classList.remove('active');
+      });
+      document.getElementById('generatePairBtn').addEventListener('click', async function () {
+        var pwd = document.getElementById('pairPwdInput').value.trim();
+        var hash = await YX.Storage.sha256hex(pwd);
+        if (hash !== YX.Storage.getEffectivePwdSha(state.siteData)) {
+          YX.showToast('管理密码不正确', 'error');
+          return;
+        }
+        try {
+          var code = await YX.Storage.encryptPairingCode(YX.Storage.getToken(), pwd);
+          var url = global.location.origin + global.location.pathname + '?pair=' + encodeURIComponent(code);
+          state.lastPairCode = code;
+          state.lastPairUrl = url;
+          YX.QR.drawQRCanvas(document.getElementById('pairQrCanvas'), url, 180);
+          document.getElementById('pairUrlPreview').textContent = '配对密文：' + code;
+          document.getElementById('pairResultBox').hidden = false;
+          YX.showToast('已生成加密配对码，可直接让新手机扫码', 'success');
+        } catch (err) {
+          YX.showToast(err.message || '生成配对码失败', 'error');
+        }
+      });
+      document.getElementById('copyPairUrlBtn').addEventListener('click', function () {
+        if (state.lastPairUrl) YX.copyText(state.lastPairUrl, '已复制新手机免令牌直连链接');
+      });
+      document.getElementById('copyPairCodeBtn').addEventListener('click', function () {
+        if (state.lastPairCode) YX.copyText(state.lastPairCode, '已复制配对密文');
+      });
+    }
+
+    // 扫描清理仓库未引用图片
+    var scanBtn = document.getElementById('scanUnusedBtn');
+    var unusedBox = document.getElementById('unusedImgsBox');
+    if (scanBtn && unusedBox) {
+      scanBtn.addEventListener('click', async function () {
+        if (!YX.Storage.getToken()) {
+          YX.showToast('请先连接 GitHub 线上仓库后再扫描冗余图片', 'error');
+          return;
+        }
+        scanBtn.disabled = true;
+        scanBtn.textContent = '扫描中...';
+        try {
+          var unused = await YX.Storage.listUnusedRepoImages(state.siteData, state.gallery);
+          state.unusedFiles = unused;
+          unusedBox.hidden = false;
+          if (unused.length === 0) {
+            unusedBox.innerHTML = '<div class="field-hint">仓库非常干净，当前没有未被商品/展厅引用的多余图片。</div>';
+          } else {
+            var totalKb = Math.round(unused.reduce(function (sum, x) { return sum + (x.size || 0); }, 0) / 1024);
+            unusedBox.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">' +
+              '<strong style="font-size:13px">发现 ' + unused.length + ' 个未引用图片（约 ' + totalKb + ' KB）</strong>' +
+              '<button type="button" class="btn btn-danger btn-sm" id="deleteUnusedBtn">一键清理全部</button>' +
+            '</div>' +
+            '<div class="unused-list">' +
+            unused.map(function (f) {
+              return '<div class="unused-row"><span>' + esc(f.name) + '</span><span>' + Math.round((f.size || 0) / 1024) + ' KB</span></div>';
+            }).join('') +
+            '</div>';
+          }
+        } catch (err) {
+          YX.showToast(err.message || '扫描仓库图片失败', 'error');
+        } finally {
+          scanBtn.disabled = false;
+          scanBtn.textContent = '扫描仓库冗余图片';
+        }
+      });
+
+      unusedBox.addEventListener('click', async function (e) {
+        var delBtn = e.target.closest('#deleteUnusedBtn');
+        if (!delBtn || state.unusedFiles.length === 0) return;
+        if (!confirm('确定从 GitHub 仓库永久删除这 ' + state.unusedFiles.length + ' 张未被引用的图片？')) return;
+        delBtn.disabled = true;
+        delBtn.textContent = '清理中...';
+        try {
+          var count = await YX.Storage.deleteRepoImages(state.unusedFiles);
+          state.unusedFiles = [];
+          unusedBox.innerHTML = '<div class="field-hint">已清理 ' + count + ' 张仓库冗余图片。</div>';
+          YX.showToast('成功清理 ' + count + ' 张多余图片', 'success');
+        } catch (err) {
+          YX.showToast(err.message || '清理失败', 'error');
+          delBtn.disabled = false;
+          delBtn.textContent = '一键清理全部';
+        }
+      });
+    }
   }
 
   function init() {
@@ -1622,8 +1801,19 @@
     var action = params.get('action');
     var cat = params.get('category');
     var sub = params.get('sub');
+    var pair = params.get('pair');
     if (action || cat) {
       state.pendingIntent = { action: action, category: cat, sub: sub };
+    }
+    if (pair) {
+      var pairInput = document.getElementById('loginPairCode');
+      var pairDetails = document.getElementById('loginPairDetails');
+      if (pairInput) pairInput.value = pair;
+      if (pairDetails) pairDetails.open = true;
+      document.getElementById('tokenFieldGroup').hidden = false;
+      if (global.history && global.history.replaceState) {
+        global.history.replaceState(null, '', global.location.pathname);
+      }
     }
 
     bindEvents();

@@ -34,6 +34,14 @@
       <label for="loginToken">GitHub 令牌（线上同步必填，草稿体验可留空）</label>
       <input type="text" id="loginToken" class="input" placeholder="ghp_ 或 github_pat_ 开头" autocomplete="off">
       <p class="field-hint">用于把新增商品和图片提交到 GitHub 仓库上线；本地测试可直接点下方草稿模式。</p>
+      <details id="loginPairDetails" style="margin-top:8px">
+        <summary style="font-size:13px;color:var(--brand-accent);cursor:pointer;font-weight:600">换新手机登录？用加密配对码/扫码免背令牌</summary>
+        <div class="field" style="margin-top:8px;margin-bottom:0">
+          <label for="loginPairCode">设备配对密文（扫旧手机配对二维码可自动带入）</label>
+          <input type="text" id="loginPairCode" class="input" placeholder="YXP1... 开头的配对密文" autocomplete="off">
+          <p class="field-hint">填入上方「管理密码」并输入配对密文，点登录即可用管理密码解出令牌。</p>
+        </div>
+      </details>
     </div>
 
     <div class="error-text" id="loginError"></div>
@@ -316,7 +324,12 @@
               <button type="button" class="btn btn-outline btn-sm" id="testTokenBtn">测试连接</button>
             </div>
           </div>
-          <button type="button" class="btn btn-outline btn-sm" id="exportBackupBtn">导出 products.json 备份</button>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px">
+            <button type="button" class="btn btn-outline btn-sm" id="exportBackupBtn">导出 products.json 备份</button>
+            <button type="button" class="btn btn-outline btn-sm" id="devicePairBtn">换手机免输令牌配对码</button>
+            <button type="button" class="btn btn-outline btn-sm" id="scanUnusedBtn">扫描仓库冗余图片</button>
+          </div>
+          <div id="unusedImgsBox" hidden style="margin-top:12px"></div>
         </div>
       </div>
     </section>
@@ -447,8 +460,19 @@
         <div class="field"><label for="fMaterial">主要材质</label><input type="text" id="fMaterial" class="input" placeholder="如：独立袋装弹簧 + 天然乳胶"></div>
         <div class="field"><label for="fColor">颜色 / 面料</label><input type="text" id="fColor" class="input" placeholder="如：暖咖科技布 / 米白"></div>
       </div>
+      <div class="field" id="sleepTagsField" hidden>
+        <label>床垫睡眠推荐标签（用于客户端 30 秒智能选床垫向导匹配）</label>
+        <div class="sleep-tags-grid" id="sleepTagsGrid"></div>
+      </div>
       <div class="field"><label for="fWarranty">质保承诺</label><input type="text" id="fWarranty" class="input" placeholder="如：床垫质保10年"></div>
       <div class="field"><label for="fDesc">商品卖点描述</label><textarea id="fDesc" class="textarea" placeholder="简单介绍这款家具的舒适度、做工或适用户型..."></textarea></div>
+      <details style="margin-top:4px">
+        <summary style="font-size:13px;color:var(--text-secondary);cursor:pointer">高级：可选 3D / AR 实景试摆模型路径（留空则不显示）</summary>
+        <div class="form-grid-2" style="margin-top:10px">
+          <div class="field"><label for="fArUsdz">iOS .usdz 路径</label><input type="text" id="fArUsdz" class="input" placeholder="如 models/sofa.usdz"></div>
+          <div class="field"><label for="fArGlb">Android .glb 路径</label><input type="text" id="fArGlb" class="input" placeholder="如 models/sofa.glb"></div>
+        </div>
+      </details>
     </div>
 
     <div class="form-section">
@@ -542,6 +566,32 @@
     <div id="hotspotList" class="batch-photo-list" style="margin-top:12px"></div>
     <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px">
       <button type="button" class="btn btn-primary" id="hotspotSaveBtn">保存实景标记</button>
+    </div>
+  </div>
+</div>
+
+<!-- 换手机免密配对弹窗 -->
+<div class="modal-backdrop" id="devicePairModal" role="dialog" aria-modal="true" aria-labelledby="devicePairTitle">
+  <div class="modal-card">
+    <div class="drawer-head" style="position:static;padding-top:0">
+      <h2 id="devicePairTitle">换新手机 / 免手输令牌配对</h2>
+      <button type="button" class="btn btn-outline btn-sm" id="devicePairCloseBtn">关闭</button>
+    </div>
+    <p class="field-hint">系统会用您当前的「管理密码」通过 AES-GCM 加密 GitHub 令牌。新手机微信扫码或打开配对链接后，只需输入一次管理密码即可自动恢复线上管理权限。</p>
+    <div class="field" style="margin-top:12px">
+      <label for="pairPwdInput">验证当前管理密码（用于加密令牌）</label>
+      <div style="display:flex;gap:8px">
+        <input type="password" id="pairPwdInput" class="input" placeholder="请输入当前管理密码" autocomplete="current-password">
+        <button type="button" class="btn btn-primary btn-sm" id="generatePairBtn">生成配对码</button>
+      </div>
+    </div>
+    <div class="pair-box" id="pairResultBox" hidden>
+      <canvas id="pairQrCanvas" width="180" height="180" style="border-radius:8px"></canvas>
+      <div style="font-size:12px;color:var(--text-secondary);word-break:break-all" id="pairUrlPreview"></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">
+        <button type="button" class="btn btn-accent btn-sm" id="copyPairUrlBtn">复制配对直达链接</button>
+        <button type="button" class="btn btn-outline btn-sm" id="copyPairCodeBtn">仅复制配对密文</button>
+      </div>
     </div>
   </div>
 </div>

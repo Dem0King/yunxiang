@@ -11,12 +11,33 @@
 <meta property="og:title" content="云祥家具城 · 实体展厅数字画册">
 <meta property="og:description" content="恭城燕新路实体展厅，代理喜临门床垫、琪辉功能沙发，到店试坐试躺。">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://dem0king.github.io/yunxiang/images/share-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <title>云祥家具城 · 实体展厅数字画册</title>
 <link rel="icon" href="images/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700&display=swap">
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/store.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FurnitureStore",
+  "name": "云祥家具城",
+  "description": "广西恭城燕新路实体家具展厅，喜临门床垫与琪辉功能沙发官方授权经销，支持到店试坐试躺与免费送货安装。",
+  "telephone": "+86-18177310007",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "恭城瑶族自治县",
+    "addressRegion": "广西桂林",
+    "streetAddress": "燕新路"
+  },
+  "openingHours": "Mo-Su 10:00-18:00"
+}
+</script>
 </head>
 <body>
 
@@ -60,7 +81,10 @@
   <section class="catalog-intro">
     <div class="container intro-row">
       <div>
-        <h1 class="intro-title" id="introTitle">云祥家具城</h1>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:6px">
+          <h1 class="intro-title" id="introTitle" style="margin-bottom:0">云祥家具城</h1>
+          <span class="biz-status open" id="bizStatusHero"><span class="biz-dot"></span><span>营业中</span></span>
+        </div>
         <p class="intro-copy" id="introSlogan">恭城燕新路实体展厅，喜临门与琪辉官方授权</p>
         <p class="intro-notice" id="introNotice"></p>
       </div>
@@ -98,6 +122,14 @@
 
   <section class="catalog-section">
     <div class="container">
+      <div class="recent-strip" id="recentStrip" hidden></div>
+      <div class="quiz-banner" id="mattressQuizBanner">
+        <div>
+          <strong>喜临门 30 秒智能选床垫</strong>
+          <p>按睡姿、偏爱软硬与抗干扰需求，快速匹配展厅可试躺型号</p>
+        </div>
+        <button type="button" class="btn btn-accent btn-sm" id="openMattressQuizBtn">开始 3 步测试</button>
+      </div>
       <div class="result-bar">
         <span id="resultCount">加载展厅商品中...</span>
         <span class="hide-xs">点击商品卡片可看高清多图、规格参数与分享价签</span>
@@ -151,6 +183,7 @@
     <div class="container">
       <h2 class="section-heading">到店指南与联系方式</h2>
       <p class="section-lead">看中款式可加入意向单后微信发送给我们核价或预约到店体验。</p>
+      <div class="biz-status open" id="bizStatusStore" style="margin-bottom:16px"><span class="biz-dot"></span><span>营业状态检测中</span></div>
       <div class="store-layout">
         <div class="store-details">
           <div class="store-row">
@@ -247,6 +280,8 @@
     <p class="detail-desc" id="detailDesc"></p>
     <div class="detail-actions">
       <button type="button" class="btn btn-outline" id="detailWishBtn">加入意向单</button>
+      <button type="button" class="btn btn-outline" id="detailRoomFitBtn">放进我家算尺寸</button>
+      <a class="btn btn-outline" id="detailArBtn" hidden rel="ar">AR 实景摆看</a>
       <button type="button" class="btn btn-outline" id="detailPosterBtn">生成价签图</button>
       <button type="button" class="btn btn-accent" id="detailWechatBtn">微信咨询</button>
       <a href="tel:18177310007" class="btn btn-primary" data-primary-tel>电话咨询</a>
@@ -254,16 +289,74 @@
   </div>
 </div>
 
+<!-- 实景热点浮卡 -->
+<div class="hotspot-popover" id="hotspotPopover" role="dialog" aria-label="展厅热点单品预览"></div>
+
 <!-- 意向单弹窗 -->
 <div class="modal-backdrop" id="wishlistModal" role="dialog" aria-modal="true" aria-labelledby="wishlistTitle">
   <div class="modal-sheet">
     <button type="button" class="modal-close" data-close-modal="wishlistModal" aria-label="关闭">&times;</button>
     <h2 class="detail-title" id="wishlistTitle">我的意向清单</h2>
-    <p class="section-lead">选好款式后可一键复制清单，发送给门店微信获取组合优惠报价。</p>
+    <p class="section-lead">选好款式后可生成微信询价长图、对比参数或一键复制发送给门店客服。</p>
     <div class="wish-list" id="wishList"></div>
-    <div class="store-cta-actions" id="wishActions" style="margin-top:20px">
-      <button type="button" class="btn btn-accent" id="wishSendWechatBtn">一键复制清单并微信咨询</button>
-      <button type="button" class="btn btn-outline" id="wishClearBtn">清空清单</button>
+    <div class="compare-wrap" id="wishCompareWrap" hidden></div>
+    <div id="wishNoteField" style="margin-top:14px">
+      <label for="wishCustomerNote" style="display:block;font-size:13px;font-weight:600;color:var(--text-secondary);margin-bottom:6px">户型 / 尺寸备注（会印在询价单上，选填）</label>
+      <input type="text" id="wishCustomerNote" class="visit-input" placeholder="如：新房客厅开间 3.8 米，主卧预留 1.8 米床">
+    </div>
+    <div class="store-cta-actions" id="wishActions" style="margin-top:16px">
+      <button type="button" class="btn btn-accent" id="wishPosterBtn">生成微信询价长图</button>
+      <button type="button" class="btn btn-outline" id="wishCompareBtn">参数对比</button>
+      <button type="button" class="btn btn-outline" id="wishSendWechatBtn">复制清单文本</button>
+      <button type="button" class="btn btn-outline" id="wishClearBtn">清空</button>
+    </div>
+  </div>
+</div>
+
+<!-- 喜临门 30 秒智能选床垫弹窗 -->
+<div class="modal-backdrop" id="mattressQuizModal" role="dialog" aria-modal="true" aria-labelledby="quizModalTitle">
+  <div class="modal-sheet">
+    <button type="button" class="modal-close" data-close-modal="mattressQuizModal" aria-label="关闭">&times;</button>
+    <h2 class="detail-title" id="quizModalTitle">喜临门 30 秒智能选床垫</h2>
+    <p class="section-lead" id="quizModalLead">回答 3 个睡眠习惯问题，即时推荐适合您到店试躺的型号</p>
+    <div id="quizBody" style="margin-top:16px"></div>
+  </div>
+</div>
+
+<!-- 放进我家算尺寸弹窗 -->
+<div class="modal-backdrop" id="roomFitModal" role="dialog" aria-modal="true" aria-labelledby="roomFitTitle">
+  <div class="modal-sheet">
+    <button type="button" class="modal-close" data-close-modal="roomFitModal" aria-label="关闭">&times;</button>
+    <h2 class="detail-title" id="roomFitTitle">放进我家算尺寸</h2>
+    <p class="section-lead" id="roomFitSubtitle">输入房间净空长宽与电梯/房门宽度，估算摆入余量与搬运通过性</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:14px">
+      <div><label for="roomWidthInput" style="display:block;font-size:12px;font-weight:600;color:var(--text-secondary);margin-bottom:4px">房间宽度（米）</label><input type="number" step="0.1" min="1.5" max="15" id="roomWidthInput" class="visit-input" value="3.8"></div>
+      <div><label for="roomDepthInput" style="display:block;font-size:12px;font-weight:600;color:var(--text-secondary);margin-bottom:4px">房间纵深（米）</label><input type="number" step="0.1" min="1.5" max="15" id="roomDepthInput" class="visit-input" value="4.2"></div>
+      <div><label for="doorWidthInput" style="display:block;font-size:12px;font-weight:600;color:var(--text-secondary);margin-bottom:4px">门/电梯最小宽（cm）</label><input type="number" step="5" min="50" max="200" id="doorWidthInput" class="visit-input" value="85"></div>
+    </div>
+    <div class="room-fit-stage">
+      <canvas id="roomFitCanvas" width="520" height="320" style="width:100%;max-width:520px;height:auto;display:block;margin:0 auto"></canvas>
+    </div>
+    <div class="room-fit-status ok" id="roomFitStatus"></div>
+    <div class="store-cta-actions" style="margin-top:14px">
+      <button type="button" class="btn btn-accent" id="roomFitCopyBtn">复制尺寸带图咨询顾问</button>
+      <button type="button" class="btn btn-outline" data-close-modal="roomFitModal">返回商品</button>
+    </div>
+  </div>
+</div>
+
+<!-- 意向单长图分享弹窗 -->
+<div class="modal-backdrop" id="wishlistPosterModal" role="dialog" aria-modal="true" aria-labelledby="wishlistPosterTitle">
+  <div class="modal-sheet" style="text-align:center">
+    <button type="button" class="modal-close" data-close-modal="wishlistPosterModal" aria-label="关闭">&times;</button>
+    <h2 class="detail-title" id="wishlistPosterTitle">微信询价长图</h2>
+    <p class="section-lead">保存下方清单长图，连同选品与户型备注直接发给门店微信核价。</p>
+    <div class="qr-card" style="padding:12px;margin-top:12px">
+      <canvas id="wishlistPosterCanvas" style="max-width:100%;height:auto;border-radius:10px;display:block;margin:0 auto"></canvas>
+    </div>
+    <div class="store-cta-actions" style="justify-content:center;margin-top:16px">
+      <button type="button" class="btn btn-accent" id="downloadWishlistPosterBtn">保存询价长图到本地</button>
+      <button type="button" class="btn btn-outline" id="wishlistPosterWechatBtn">去微信扫码发送</button>
     </div>
   </div>
 </div>
@@ -363,12 +456,23 @@
 </div>
 
 <!-- 全屏灯箱 -->
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
-  <button type="button" class="lightbox-close" id="lightboxClose" aria-label="关闭">&times;</button>
-  <button type="button" class="lightbox-nav prev" id="lightboxPrev" aria-label="上一张">&#8249;</button>
-  <img id="lightboxImg" src="" alt="">
-  <button type="button" class="lightbox-nav next" id="lightboxNext" aria-label="下一张">&#8250;</button>
-  <div class="lightbox-cap" id="lightboxCap"></div>
+<div class="lightbox" id="lightbox" data-theme="warm" role="dialog" aria-modal="true" aria-label="实拍高清画廊">
+  <div class="lb-topbar">
+    <span class="lb-counter" id="lbCounter">1 / 1</span>
+    <div class="lb-tools">
+      <button type="button" class="lb-tool-btn" id="lbThemeToggle">日光底色</button>
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="关闭">&times;</button>
+    </div>
+  </div>
+  <div class="lb-stage" id="lbStage">
+    <button type="button" class="lightbox-nav prev" id="lightboxPrev" aria-label="上一张">&#8249;</button>
+    <img id="lightboxImg" src="" alt="" draggable="false">
+    <button type="button" class="lightbox-nav next" id="lightboxNext" aria-label="下一张">&#8250;</button>
+  </div>
+  <div class="lb-bottombar">
+    <div class="lightbox-cap" id="lightboxCap"></div>
+    <button type="button" class="btn btn-accent btn-sm" id="lbInquireBtn" hidden>同款微信询价</button>
+  </div>
 </div>
 
 <script src="js/config.js"></script>

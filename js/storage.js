@@ -84,26 +84,39 @@
           ctx.fillText(watermarkText, canvas.width - Math.round(fontSize * 0.9), canvas.height - Math.round(fontSize * 0.75));
           ctx.restore();
         }
-        canvas.toBlob(function (blob) {
-          if (!blob) {
-            readAsDataURL(file).then(function (dataUrl) {
-              resolve({ file: file, dataUrl: dataUrl, originalSize: originalSize, compressedSize: originalSize });
+        var exportAs = function (mime, ext) {
+          canvas.toBlob(function (blob) {
+            if (!blob && mime === 'image/webp') {
+              exportAs('image/jpeg', 'jpg');
+              return;
+            }
+            if (!blob) {
+              readAsDataURL(file).then(function (dataUrl) {
+                resolve({ file: file, dataUrl: dataUrl, ext: 'jpg', originalSize: originalSize, compressedSize: originalSize });
+              });
+              return;
+            }
+            // 若某些浏览器不支持 webp 会回退输出 image/png
+            if (mime === 'image/webp' && blob.type !== 'image/webp') {
+              exportAs('image/jpeg', 'jpg');
+              return;
+            }
+            var outFile = new File([blob], file.name.replace(/\.[^.]+$/, '') + '.' + ext, {
+              type: mime,
+              lastModified: Date.now()
             });
-            return;
-          }
-          var outFile = new File([blob], file.name.replace(/\.[^.]+$/, '') + '.jpg', {
-            type: 'image/jpeg',
-            lastModified: Date.now()
-          });
-          readAsDataURL(outFile).then(function (dataUrl) {
-            resolve({
-              file: outFile,
-              dataUrl: dataUrl,
-              originalSize: originalSize,
-              compressedSize: outFile.size
+            readAsDataURL(outFile).then(function (dataUrl) {
+              resolve({
+                file: outFile,
+                dataUrl: dataUrl,
+                ext: ext,
+                originalSize: originalSize,
+                compressedSize: outFile.size
+              });
             });
-          });
-        }, 'image/jpeg', quality);
+          }, mime, quality);
+        };
+        exportAs(opts.preferWebp !== false ? 'image/webp' : 'image/jpeg', opts.preferWebp !== false ? 'webp' : 'jpg');
       };
 
       if (typeof createImageBitmap === 'function') {
@@ -464,14 +477,16 @@
     var compressed = await compressImage(file, {
       maxW: 1400,
       quality: 0.82,
+      preferWebp: opts.preferWebp !== false,
       brighten: Boolean(opts.brighten),
       watermarkText: opts.watermarkText || ''
     });
+    var ext = compressed.ext || 'jpg';
     var mode = getWorkMode();
     var token = getToken();
 
     if (mode === 'github' && token) {
-      var fname = (prefix || 'img') + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6) + '.jpg';
+      var fname = (prefix || 'img') + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6) + '.' + ext;
       var relPath = C.IMAGES_DIR + '/' + fname;
       var base64 = compressed.dataUrl.split(',')[1];
       var res = await uploadGitHubBinary(relPath, base64, '上传图片: ' + fname, token);
@@ -486,7 +501,7 @@
     }
 
     return {
-      name: (prefix || 'draft') + '_' + Date.now() + '.jpg',
+      name: (prefix || 'draft') + '_' + Date.now() + '.' + ext,
       url: compressed.dataUrl,
       sha: '',
       originalSize: compressed.originalSize,
@@ -505,7 +520,8 @@
 
     async function uploadDataUrlIfNeeded(url, prefix) {
       if (!url || url.indexOf('data:image/') !== 0) return url;
-      var fname = prefix + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6) + '.jpg';
+      var ext = url.indexOf('data:image/webp') === 0 ? '.webp' : '.jpg';
+      var fname = prefix + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6) + ext;
       var relPath = C.IMAGES_DIR + '/' + fname;
       var base64 = url.split(',')[1];
       await uploadGitHubBinary(relPath, base64, '同步图片: ' + fname, token);
@@ -568,9 +584,130 @@
     return C.ADMIN_PWD_SHA;
   }
 
+  function bytesToBase64Url(bytes) {
+    var binary = '';
+    for (var i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+    return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
+  function base64UrlToBytes(str) {
+    var b64 = String(str).replace(/-/g, '+').replace(/_/g, '/');
+    while (b64.length % 4) b64 += '=';
+    var binary = atob(b64);
+    var bytes = new Uint8Array(binary.length);
+    for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return bytes;
+  }
+
+  async function deriveAesKey(password, salt, usage) {
+    var raw = new TextEncoder().encode(String(password || ''));
+    var baseKey = await crypto.subtle.importKey('raw', raw, 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey(
+      { name: 'PBKDF2', salt: salt, iterations: 120000, hash: 'SHA-256' },
+      baseKey,
+      { name: 'AES-GCM', length: 256 },
+      false,
+      [usage]
+    );
+  }
+
+  // 使用管理密码 AES-GCM 加密 GitHub Token 生成跨设备配对口令
+  async function encryptPairingCode(token, password) {
+    var tk = String(token || '').trim();
+    if (!tk) throw new Error('当前未配置 GitHub 令牌');
+    if (!password) throw new Error('请输入管理密码以加密配对信息');
+    var salt = crypto.getRandomValues(new Uint8Array(12));
+    var iv = crypto.getRandomValues(new Uint8Array(12));
+    var key = await deriveAesKey(password, salt, 'encrypt');
+    var plain = new TextEncoder().encode(JSON.stringify({ t: tk, v: 1 }));
+    var cipherBuf = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, key, plain);
+    var cipher = new Uint8Array(cipherBuf);
+    var combined = new Uint8Array(salt.length + iv.length + cipher.length);
+    combined.set(salt, 0);
+    combined.set(iv, salt.length);
+    combined.set(cipher, salt.length + iv.length);
+    return 'YXP1.' + bytesToBase64Url(combined);
+  }
+
+  async function decryptPairingCode(code, password) {
+    var raw = String(code || '').trim();
+    if (raw.indexOf('YXP1.') !== 0) throw new Error('设备授权码格式无效');
+    if (!password) throw new Error('请输入管理密码以解密授权码');
+    var data = base64UrlToBytes(raw.slice(5));
+    if (data.length < 30) throw new Error('设备授权码已损坏');
+    var salt = data.slice(0, 12);
+    var iv = data.slice(12, 24);
+    var cipher = data.slice(24);
+    var key = await deriveAesKey(password, salt, 'decrypt');
+    try {
+      var plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: iv }, key, cipher);
+      var parsed = JSON.parse(new TextDecoder('utf-8').decode(plainBuf));
+      if (!parsed || !parsed.t) throw new Error('授权内容为空');
+      return String(parsed.t);
+    } catch (e) {
+      throw new Error('管理密码不正确或授权码已失效');
+    }
+  }
+
+  // 扫描 GitHub images/ 目录中未被任何数据引用的孤儿图片
+  async function listUnusedRepoImages(siteData, gallery) {
+    var tk = getToken();
+    if (!tk) throw new Error('请先配置 GitHub 令牌');
+    var r = await fetchRetry(YX.apiURL(C.IMAGES_DIR) + '?ref=' + C.GH_BRANCH + '&t=' + Date.now(), {
+      headers: { Authorization: 'token ' + tk }
+    });
+    if (!r.ok) throw new Error('读取仓库图片目录失败（HTTP ' + r.status + '）');
+    var items = await r.json();
+    if (!Array.isArray(items)) return [];
+
+    var used = {};
+    function markUsed(u) {
+      if (!u) return;
+      var clean = YX.resolveImageUrl(u).split('?')[0];
+      var base = clean.split('/').pop();
+      if (!base) return;
+      used[base] = true;
+      used[base.replace(/\.(jpe?g|webp)$/i, '.jpg')] = true;
+      used[base.replace(/\.(jpe?g|webp)$/i, '.webp')] = true;
+    }
+
+    ['icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'share-cover.jpg', 'share-cover.webp', 'grain.webp'].forEach(function (f) {
+      used[f] = true;
+    });
+    var norm = YX.normalizeSiteData(siteData);
+    markUsed(norm.store.wechatQr);
+    norm.brands.forEach(function (b) { markUsed(b.image); });
+    norm.products.forEach(function (p) {
+      markUsed(p.image);
+      (p.images || []).forEach(markUsed);
+      (p.variants || []).forEach(function (v) { markUsed(v.image); });
+    });
+    (gallery || []).forEach(function (g) { markUsed(g.url); });
+
+    return items.filter(function (it) {
+      if (it.type !== 'file') return false;
+      if (/\.json$/i.test(it.name)) return false;
+      return !used[it.name];
+    }).map(function (it) {
+      return { name: it.name, path: it.path, sha: it.sha, size: it.size || 0 };
+    });
+  }
+
+  async function deleteRepoImages(items) {
+    var list = Array.isArray(items) ? items : [];
+    for (var i = 0; i < list.length; i++) {
+      await deleteGitHubFile(list[i].path, list[i].sha, '清理冗余图片: ' + list[i].name);
+    }
+    return list.length;
+  }
+
   YX.Storage = {
     sha256hex: sha256hex,
     getEffectivePwdSha: getEffectivePwdSha,
+    encryptPairingCode: encryptPairingCode,
+    decryptPairingCode: decryptPairingCode,
+    listUnusedRepoImages: listUnusedRepoImages,
+    deleteRepoImages: deleteRepoImages,
     compressImage: compressImage,
     getToken: getToken,
     setToken: setToken,

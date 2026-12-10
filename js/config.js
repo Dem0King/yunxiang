@@ -120,6 +120,15 @@
 
   var PRESET_BRANDS = ['喜临门', '琪辉功能沙发', '云祥严选'];
   var PRESET_TAGS = ['主推', '新品', '热销', '特价', '展厅现货'];
+  var SLEEP_TAG_OPTIONS = [
+    { id: 'anti-disturb', label: '伴侣静音抗干扰' },
+    { id: 'soft', label: '偏软云端包裹' },
+    { id: 'medium', label: '软硬适中贴合' },
+    { id: 'firm', label: '偏硬护脊撑腰' },
+    { id: 'side', label: '适合侧睡贴合' },
+    { id: 'breathable', label: '透气亲肤可拆洗' },
+    { id: 'kids', label: '青少年 / 长辈护脊' }
+  ];
 
   var DEFAULT_STORE = {
     name: '云祥家具城',
@@ -177,6 +186,66 @@
     return rawURL(s.split('?')[0]);
   }
 
+  // 返回本地 JPG 对应的 WebP 加速地址
+  function getWebpCandidateUrl(url) {
+    if (!url) return '';
+    var s = String(url).trim();
+    if (s.indexOf('data:') === 0 || s.indexOf('blob:') === 0 || s.indexOf('http') === 0) return '';
+    if (!/\.(jpe?g)(\?.*)?$/i.test(s)) return '';
+    return s.replace(/\.(jpe?g)(\?.*)?$/i, '.webp$2');
+  }
+
+  function haptic(ms) {
+    try {
+      if (navigator && typeof navigator.vibrate === 'function') {
+        navigator.vibrate(ms || 12);
+      }
+    } catch (e) {}
+  }
+
+  function getStoreBusinessStatus(hoursStr) {
+    var m = String(hoursStr || '10:00 - 18:00').match(/(\d{1,2}):(\d{2})\s*[-~至—]\s*(\d{1,2}):(\d{2})/);
+    var startMin = m ? (parseInt(m[1], 10) * 60 + parseInt(m[2], 10)) : 600;
+    var endMin = m ? (parseInt(m[3], 10) * 60 + parseInt(m[4], 10)) : 1080;
+    var startTxt = m ? ((m[1].length < 2 ? '0' : '') + m[1] + ':' + m[2]) : '10:00';
+    var endTxt = m ? ((m[3].length < 2 ? '0' : '') + m[3] + ':' + m[4]) : '18:00';
+    var now = new Date();
+    var curMin = now.getHours() * 60 + now.getMinutes();
+    var isOpen = curMin >= startMin && curMin < endMin;
+    return {
+      isOpen: isOpen,
+      badgeText: isOpen ? ('营业中 · ' + endTxt + ' 打烊') : ('已打烊 · ' + startTxt + ' 开门'),
+      detailText: isOpen ? '欢迎直接到店试坐试躺' : '支持在线留单预约明日到店'
+    };
+  }
+
+  function parseDimensionsMeters(sizeStr, category) {
+    var defaults = {
+      sofa: { widthM: 2.8, depthM: 0.98 },
+      mattress: { widthM: 1.8, depthM: 2.0 },
+      bed: { widthM: 1.9, depthM: 2.15 },
+      dining: { widthM: 1.6, depthM: 0.9 },
+      wardrobe: { widthM: 2.0, depthM: 0.6 },
+      other: { widthM: 1.4, depthM: 0.7 }
+    };
+    var fallback = defaults[category] || defaults.other;
+    if (!sizeStr) return fallback;
+    var s = String(sizeStr);
+    var isCm = /cm|厘米/i.test(s) && !/m(?![a-z])|米/i.test(s);
+    var nums = s.match(/\d+(?:\.\d+)?/g);
+    if (!nums || nums.length === 0) return fallback;
+    var n1 = parseFloat(nums[0]);
+    var n2 = nums.length > 1 ? parseFloat(nums[1]) : fallback.depthM;
+    if (isCm || n1 > 12) n1 = n1 / 100;
+    if (isCm || n2 > 12) n2 = n2 / 100;
+    if (!(n1 > 0.3 && n1 < 8)) n1 = fallback.widthM;
+    if (!(n2 > 0.3 && n2 < 8)) n2 = fallback.depthM;
+    return {
+      widthM: Math.round(n1 * 100) / 100,
+      depthM: Math.round(n2 * 100) / 100
+    };
+  }
+
   function getCategoryName(catId) {
     return (CATEGORIES[catId] && CATEGORIES[catId].name) || '其他';
   }
@@ -232,6 +301,9 @@
     item.inStock = item.inStock !== false;
     item.status = item.status === 'off' ? 'off' : 'on';
     item.specs = Object.assign({ size: '', material: '', color: '', warranty: '' }, item.specs || {});
+    item.sleepTags = Array.isArray(item.sleepTags) ? item.sleepTags.filter(Boolean).map(String) : [];
+    item.arUsdz = typeof item.arUsdz === 'string' ? item.arUsdz.trim() : '';
+    item.arGlb = typeof item.arGlb === 'string' ? item.arGlb.trim() : '';
     item.variants = Array.isArray(item.variants) ? item.variants.filter(function (v) {
       return v && typeof v === 'object' && (v.label || v.size);
     }).map(function (v) {
@@ -239,7 +311,9 @@
         label: String(v.label || v.size || '').trim(),
         size: String(v.size || v.label || '').trim(),
         priceMode: v.priceMode || (v.price ? 'fixed' : 'consult'),
-        price: v.price !== undefined && v.price !== null ? String(v.price).trim() : ''
+        price: v.price !== undefined && v.price !== null ? String(v.price).trim() : '',
+        image: resolveImageUrl(v.image || ''),
+        swatchColor: typeof v.swatchColor === 'string' ? v.swatchColor.trim() : ''
       };
     }) : [];
     var imgs = Array.isArray(item.images) ? item.images.filter(Boolean) : [];
@@ -376,12 +450,17 @@
     CATEGORIES: CATEGORIES,
     PRESET_BRANDS: PRESET_BRANDS,
     PRESET_TAGS: PRESET_TAGS,
+    SLEEP_TAG_OPTIONS: SLEEP_TAG_OPTIONS,
     DEFAULT_STORE: DEFAULT_STORE,
     escapeHtml: escapeHtml,
     rawURL: rawURL,
     apiURL: apiURL,
     resolveImageUrl: resolveImageUrl,
     getFallbackRawUrl: getFallbackRawUrl,
+    getWebpCandidateUrl: getWebpCandidateUrl,
+    haptic: haptic,
+    getStoreBusinessStatus: getStoreBusinessStatus,
+    parseDimensionsMeters: parseDimensionsMeters,
     getCategoryName: getCategoryName,
     getSubName: getSubName,
     formatPrice: formatPrice,

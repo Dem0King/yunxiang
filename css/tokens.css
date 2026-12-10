@@ -44,6 +44,7 @@
   --shadow-lg: 0 18px 42px rgba(26, 23, 21, 0.14);
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-gallery: cubic-bezier(0.16, 1, 0.3, 1);
   --dur-fast: 160ms;
   --dur-base: 220ms;
 }
@@ -69,6 +70,19 @@ body {
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
   overflow-x: hidden;
+}
+
+/* 静态预烘焙纸感肌理（零 SVG 滤镜 GPU 开销） */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+  background-image: url('../images/grain.webp');
+  background-repeat: repeat;
+  background-size: 64px 64px;
+  opacity: 0.45;
 }
 
 img {

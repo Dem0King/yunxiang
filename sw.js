@@ -1,5 +1,5 @@
-// 云祥家具城 Service Worker v2.1.1
-const CACHE_VERSION = 'v2.1.1';
+// 云祥家具城 Service Worker v3.0.0
+const CACHE_VERSION = 'v3.0.0';
 const STATIC_CACHE = `yunxiang-static-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `yunxiang-runtime-${CACHE_VERSION}`;
 
@@ -20,7 +20,8 @@ const PRECACHE_URLS = [
   './js/admin.js',
   './images/icon-192.png',
   './images/icon-512.png',
-  './images/apple-touch-icon.png'
+  './images/apple-touch-icon.png',
+  './images/grain.webp'
 ];
 
 self.addEventListener('install', event => {

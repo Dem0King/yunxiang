@@ -989,9 +989,59 @@
 
 @media (min-width: 560px) {
   .variant-row {
-    grid-template-columns: 1.2fr 1fr 0.9fr 0.8fr auto;
+    grid-template-columns: 1.1fr 1fr 0.8fr 0.75fr 0.55fr 1fr auto;
     align-items: center;
   }
+}
+
+.sleep-tags-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sleep-tag-opt {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-page);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.pair-box {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.unused-list {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.unused-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-page);
+  font-size: var(--text-sm);
 }
 
 .collage-pick-list {

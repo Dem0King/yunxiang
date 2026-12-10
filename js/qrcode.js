@@ -792,6 +792,140 @@
     ctx.fillText('微信/电话同号：' + (YX.formatPhoneDisplay ? YX.formatPhoneDisplay(store.phone) : (store.phone || '')), 270, 1188);
   }
 
+  // 意向清单微信沟通长图（动态高度，900px 宽）
+  async function renderWishlistPoster(canvas, opts) {
+    var rawItems = Array.isArray(opts.items) ? opts.items.slice(0, 6) : [];
+    var store = opts.store || {};
+    var note = opts.customerNote ? String(opts.customerNote).trim() : '';
+    var url = opts.url || '';
+
+    var W = 900;
+    var headerH = 210;
+    var rowH = 156;
+    var rowGap = 16;
+    var noteH = note ? 104 : 0;
+    var footerH = 246;
+    var listH = rawItems.length > 0 ? (rawItems.length * rowH + (rawItems.length - 1) * rowGap) : 120;
+    var H = headerH + 28 + listH + (noteH ? noteH + 20 : 0) + 28 + footerH;
+
+    canvas.width = W;
+    canvas.height = H;
+    var ctx = canvas.getContext('2d');
+
+    ctx.fillStyle = '#F7F6F3';
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.fillStyle = '#2C211B';
+    ctx.fillRect(0, 0, W, headerH);
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#E8D5C0';
+    ctx.font = '600 22px "PingFang SC","Microsoft YaHei UI",sans-serif';
+    ctx.fillText((store.name || '云祥家具城') + ' · 选品意向沟通单', 48, 66);
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '700 42px "Noto Serif SC","Songti SC",serif';
+    ctx.fillText('我的选品清单（共 ' + rawItems.length + ' 款）', 48, 128);
+
+    ctx.fillStyle = '#D9C8B6';
+    ctx.font = '400 22px "PingFang SC","Microsoft YaHei UI",sans-serif';
+    var dateStr = new Date().toLocaleDateString('zh-CN');
+    ctx.fillText('生成日期：' + dateStr + '  |  长按发微信顾问查现货与组合优惠', 48, 174);
+
+    var entries = rawItems.map(function (it) {
+      return it && it.product ? it : { product: it, variant: null };
+    });
+    var imgs = await Promise.all(entries.map(function (en) {
+      var src = (en.variant && en.variant.image) || (en.product && en.product.image) || '';
+      return loadPosterImage(src);
+    }));
+
+    var y = headerH + 28;
+    for (var i = 0; i < entries.length; i++) {
+      var p = entries[i].product || {};
+      var v = entries[i].variant || null;
+
+      ctx.fillStyle = '#FFFFFF';
+      roundRect(ctx, 48, y, W - 96, rowH, 16);
+      ctx.fill();
+      ctx.strokeStyle = '#E4DFD6';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      var thumbX = 68, thumbY = y + 20, thumbW = 148, thumbH = 116;
+      ctx.save();
+      roundRect(ctx, thumbX, thumbY, thumbW, thumbH, 10);
+      ctx.clip();
+      ctx.fillStyle = '#EFECE6';
+      ctx.fillRect(thumbX, thumbY, thumbW, thumbH);
+      if (imgs[i]) {
+        var sc = Math.max(thumbW / imgs[i].width, thumbH / imgs[i].height);
+        var dw = imgs[i].width * sc;
+        var dh = imgs[i].height * sc;
+        ctx.drawImage(imgs[i], thumbX + (thumbW - dw) / 2, thumbY + (thumbH - dh) / 2, dw, dh);
+      }
+      ctx.restore();
+
+      var textX = 238;
+      ctx.fillStyle = '#9E6B3E';
+      ctx.font = '600 20px "PingFang SC","Microsoft YaHei UI",sans-serif';
+      ctx.fillText((i + 1) + '. ' + (p.brand || '') + (p.model ? ' · ' + p.model : ''), textX, y + 48);
+
+      ctx.fillStyle = '#1A1715';
+      ctx.font = '700 28px "PingFang SC","Microsoft YaHei UI",sans-serif';
+      ctx.fillText(String(p.name || '').slice(0, 18), textX, y + 88);
+
+      var sizeTxt = (v && (v.label || v.size)) || (p.specs && p.specs.size) || '标准尺寸';
+      var priceTxt = v && YX.formatVariantPrice ? YX.formatVariantPrice(v, p) : (YX.formatPrice ? YX.formatPrice(p) : '到店咨询');
+      ctx.fillStyle = '#5E574F';
+      ctx.font = '400 21px "PingFang SC","Microsoft YaHei UI",sans-serif';
+      ctx.fillText(('规格：' + sizeTxt).slice(0, 26), textX, y + 126);
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#2C211B';
+      ctx.font = '700 24px "PingFang SC","Microsoft YaHei UI",sans-serif';
+      ctx.fillText(priceTxt, W - 72, y + 88);
+      ctx.textAlign = 'left';
+
+      y += rowH + rowGap;
+    }
+
+    if (note) {
+      y += 4;
+      ctx.fillStyle = '#EFE5DA';
+      roundRect(ctx, 48, y, W - 96, noteH, 14);
+      ctx.fill();
+      ctx.fillStyle = '#2C211B';
+      ctx.font = '600 22px "PingFang SC","Microsoft YaHei UI",sans-serif';
+      ctx.fillText('客户户型 / 需求备注：', 72, y + 38);
+      ctx.fillStyle = '#5E574F';
+      ctx.font = '400 22px "PingFang SC","Microsoft YaHei UI",sans-serif';
+      var noteLines = wrapLines(ctx, note, W - 144, 2);
+      noteLines.forEach(function (ln, li) {
+        ctx.fillText(ln, 72, y + 72 + li * 26);
+      });
+      y += noteH + 20;
+    } else {
+      y += 12;
+    }
+
+    ctx.fillStyle = '#FFFFFF';
+    roundRect(ctx, 48, y, W - 96, footerH - 32, 20);
+    ctx.fill();
+    drawQRToCtx(ctx, url, 72, y + 22, 168, { quiet: 2 });
+
+    ctx.fillStyle = '#1A1715';
+    ctx.font = '700 28px "PingFang SC","Microsoft YaHei UI",sans-serif';
+    ctx.fillText(store.name || '云祥家具城', 268, y + 72);
+
+    ctx.fillStyle = '#5E574F';
+    ctx.font = '400 22px "PingFang SC","Microsoft YaHei UI",sans-serif';
+    ctx.fillText(store.address || '恭城燕新路 · 云祥家具城', 268, y + 116);
+
+    ctx.fillStyle = '#9E6B3E';
+    ctx.font = '600 24px "PingFang SC","Microsoft YaHei UI",sans-serif';
+    ctx.fillText('微信/电话同号：' + (YX.formatPhoneDisplay ? YX.formatPhoneDisplay(store.phone) : (store.phone || '')), 268, y + 162);
+  }
+
   function downloadCanvasPng(canvas, filename) {
     var link = document.createElement('a');
     link.download = filename || 'yunxiang-poster.png';
@@ -809,6 +943,7 @@
     renderProductTagPoster: renderProductTagPoster,
     renderCategoryPoster: renderCategoryPoster,
     renderCollagePoster: renderCollagePoster,
+    renderWishlistPoster: renderWishlistPoster,
     downloadCanvasPng: downloadCanvasPng
   };
   global.YX = YX;
