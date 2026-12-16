@@ -671,7 +671,11 @@
       used[base.replace(/\.(jpe?g|webp)$/i, '.webp')] = true;
     }
 
-    ['icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'share-cover.jpg', 'share-cover.webp', 'grain.webp'].forEach(function (f) {
+    [
+      'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
+      'share-cover.jpg', 'share-cover.webp', 'grain.webp',
+      'hero-ambience.jpg', 'hero-ambience.webp', 'hero-ambience-sm.webp'
+    ].forEach(function (f) {
       used[f] = true;
     });
     var norm = YX.normalizeSiteData(siteData);

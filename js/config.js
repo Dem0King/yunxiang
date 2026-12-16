@@ -130,13 +130,28 @@
     { id: 'kids', label: '青少年 / 长辈护脊' }
   ];
 
+  var AVAILABILITY_OPTIONS = [
+    { id: 'in_stock', label: '展厅现货', tone: 'success' },
+    { id: 'orderable', label: '门店可订货', tone: 'neutral' },
+    { id: 'out_of_stock', label: '暂时缺货', tone: 'danger' },
+    { id: 'pending', label: '库存待确认', tone: 'warning' }
+  ];
+
+  var IMAGE_ROLE_OPTIONS = [
+    { id: 'cover', label: '实拍主图（满幅裁切）', defaultFit: 'cover' },
+    { id: 'poster', label: '品牌宣传图（完整留白展示）', defaultFit: 'contain' },
+    { id: 'detail', label: '细节图（完整展示）', defaultFit: 'contain' },
+    { id: 'scene', label: '空间场景图（满幅裁切）', defaultFit: 'cover' }
+  ];
+
   var DEFAULT_STORE = {
     name: '云祥家具城',
-    slogan: '恭城燕新路实体展厅，喜临门与琪辉官方授权',
-    notice: '全城送货上门，专业师傅免费安装，床垫质保10年',
+    slogan: '恭城燕新路实体展厅，主营喜临门床垫与琪辉功能沙发，欢迎到店试坐试躺',
+    notice: '恭城县城及周边送货与安装服务详情请到店或微信确认',
     address: '恭城燕新路 · 云祥家具城',
     parking: '燕新路路边可停车，公交站步行3分钟',
     hours: '每天 10:00 - 18:00',
+    timezone: 'Asia/Shanghai',
     phone: '18177310007',
     backupPhones: ['13457337032', '18978398756'],
     wechatSameAsPhone: true,
@@ -203,19 +218,39 @@
     } catch (e) {}
   }
 
-  function getStoreBusinessStatus(hoursStr) {
+  function getStoreBusinessStatus(hoursStr, timeZone) {
     var m = String(hoursStr || '10:00 - 18:00').match(/(\d{1,2}):(\d{2})\s*[-~至—]\s*(\d{1,2}):(\d{2})/);
     var startMin = m ? (parseInt(m[1], 10) * 60 + parseInt(m[2], 10)) : 600;
     var endMin = m ? (parseInt(m[3], 10) * 60 + parseInt(m[4], 10)) : 1080;
     var startTxt = m ? ((m[1].length < 2 ? '0' : '') + m[1] + ':' + m[2]) : '10:00';
     var endTxt = m ? ((m[3].length < 2 ? '0' : '') + m[3] + ':' + m[4]) : '18:00';
-    var now = new Date();
-    var curMin = now.getHours() * 60 + now.getMinutes();
+    var tz = timeZone || 'Asia/Shanghai';
+    var curMin = 0;
+    try {
+      var parts = new Intl.DateTimeFormat('en-GB', {
+        timeZone: tz,
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      }).formatToParts(new Date());
+      var hh = 0;
+      var mm = 0;
+      parts.forEach(function (pt) {
+        if (pt.type === 'hour') hh = parseInt(pt.value, 10) % 24;
+        if (pt.type === 'minute') mm = parseInt(pt.value, 10);
+      });
+      curMin = hh * 60 + mm;
+    } catch (e) {
+      var nowUtc = new Date();
+      var utcMin = nowUtc.getUTCHours() * 60 + nowUtc.getUTCMinutes();
+      curMin = (utcMin + 480) % 1440;
+    }
     var isOpen = curMin >= startMin && curMin < endMin;
     return {
       isOpen: isOpen,
+      timezone: tz,
       badgeText: isOpen ? ('营业中 · ' + endTxt + ' 打烊') : ('已打烊 · ' + startTxt + ' 开门'),
-      detailText: isOpen ? '欢迎直接到店试坐试躺' : '支持在线留单预约明日到店'
+      detailText: isOpen ? '欢迎到店试坐试躺（北京时间）' : '支持复制意向单微信留言（北京时间）'
     };
   }
 
@@ -260,17 +295,17 @@
   }
 
   function formatPrice(product) {
-    if (!product) return '到店咨询';
+    if (!product) return '价格到店/微信咨询';
     var mode = product.priceMode || 'consult';
     var val = product.price !== undefined && product.price !== null ? String(product.price).trim() : '';
     var unit = product.priceUnit ? String(product.priceUnit).trim() : '';
-    if (mode === 'fixed' && val) {
+    if (mode === 'fixed' && val && !isNaN(Number(val))) {
       return '¥' + val + (unit ? ' ' + unit : '');
     }
-    if (mode === 'from' && val) {
+    if (mode === 'from' && val && !isNaN(Number(val))) {
       return '¥' + val + ' 起';
     }
-    return '到店咨询';
+    return '价格到店/微信咨询';
   }
 
   function formatVariantPrice(variant, product) {
@@ -278,10 +313,33 @@
     var mode = variant.priceMode || (variant.price ? 'fixed' : 'consult');
     var val = variant.price !== undefined && variant.price !== null ? String(variant.price).trim() : '';
     var unit = (product && product.priceUnit) ? String(product.priceUnit).trim() : '';
-    if (mode === 'fixed' && val) return '¥' + val + (unit ? ' ' + unit : '');
-    if (mode === 'from' && val) return '¥' + val + ' 起';
-    if (mode === 'consult') return '到店咨询';
+    if (mode === 'fixed' && val && !isNaN(Number(val))) return '¥' + val + (unit ? ' ' + unit : '');
+    if (mode === 'from' && val && !isNaN(Number(val))) return '¥' + val + ' 起';
+    if (mode === 'consult') return '价格到店/微信咨询';
     return formatPrice(product);
+  }
+
+  function getAvailabilityInfo(product) {
+    var code = (product && product.availability) || '';
+    if (!code && product) {
+      code = product.inStock === false ? 'orderable' : 'pending';
+    }
+    for (var i = 0; i < AVAILABILITY_OPTIONS.length; i++) {
+      if (AVAILABILITY_OPTIONS[i].id === code) return AVAILABILITY_OPTIONS[i];
+    }
+    return AVAILABILITY_OPTIONS[3];
+  }
+
+  function getImageMeta(product, url) {
+    var resolved = resolveImageUrl(url || '');
+    var rawMeta = (product && product.imageMeta && typeof product.imageMeta === 'object') ? product.imageMeta[resolved] : null;
+    var role = (rawMeta && rawMeta.role) || 'cover';
+    var fit = (rawMeta && (rawMeta.fit === 'contain' || rawMeta.fit === 'cover'))
+      ? rawMeta.fit
+      : (role === 'poster' || role === 'detail' ? 'contain' : 'cover');
+    var alt = (rawMeta && rawMeta.alt) || (product ? (product.brand + ' ' + product.name) : '商品图片');
+    var position = (rawMeta && rawMeta.position) || 'center';
+    return { role: role, fit: fit, alt: alt, position: position };
   }
 
   function normalizeProduct(p, idx) {
@@ -298,7 +356,11 @@
     item.priceMode = item.priceMode || (item.price ? 'fixed' : 'consult');
     item.price = item.price !== undefined && item.price !== null ? String(item.price) : '';
     item.priceUnit = item.priceUnit || '';
-    item.inStock = item.inStock !== false;
+    var validAvail = ['in_stock', 'orderable', 'out_of_stock', 'pending'];
+    if (validAvail.indexOf(item.availability) === -1) {
+      item.availability = item.inStock === false ? 'orderable' : 'pending';
+    }
+    item.inStock = item.availability === 'in_stock';
     item.status = item.status === 'off' ? 'off' : 'on';
     item.specs = Object.assign({ size: '', material: '', color: '', warranty: '' }, item.specs || {});
     item.sleepTags = Array.isArray(item.sleepTags) ? item.sleepTags.filter(Boolean).map(String) : [];
@@ -320,6 +382,23 @@
     if (imgs.length === 0 && item.image) imgs = [item.image];
     item.images = imgs.map(resolveImageUrl);
     item.image = item.images[0] || resolveImageUrl(item.image || '');
+    var cleanMeta = {};
+    if (item.imageMeta && typeof item.imageMeta === 'object') {
+      Object.keys(item.imageMeta).forEach(function (k) {
+        var rk = resolveImageUrl(k);
+        var m = item.imageMeta[k];
+        if (rk && m && typeof m === 'object') {
+          cleanMeta[rk] = {
+            role: ['cover', 'poster', 'detail', 'scene'].indexOf(m.role) !== -1 ? m.role : 'cover',
+            fit: m.fit === 'contain' ? 'contain' : 'cover',
+            alt: String(m.alt || '').trim(),
+            position: String(m.position || 'center').trim() || 'center'
+          };
+        }
+      });
+    }
+    item.imageMeta = cleanMeta;
+    item.lastVerifiedAt = item.lastVerifiedAt || '';
     item.updatedAt = item.updatedAt || '';
     return item;
   }
@@ -451,6 +530,8 @@
     PRESET_BRANDS: PRESET_BRANDS,
     PRESET_TAGS: PRESET_TAGS,
     SLEEP_TAG_OPTIONS: SLEEP_TAG_OPTIONS,
+    AVAILABILITY_OPTIONS: AVAILABILITY_OPTIONS,
+    IMAGE_ROLE_OPTIONS: IMAGE_ROLE_OPTIONS,
     DEFAULT_STORE: DEFAULT_STORE,
     escapeHtml: escapeHtml,
     rawURL: rawURL,
@@ -465,6 +546,8 @@
     getSubName: getSubName,
     formatPrice: formatPrice,
     formatVariantPrice: formatVariantPrice,
+    getAvailabilityInfo: getAvailabilityInfo,
+    getImageMeta: getImageMeta,
     normalizeProduct: normalizeProduct,
     normalizeSiteData: normalizeSiteData,
     normalizeGallery: normalizeGallery,

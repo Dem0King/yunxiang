@@ -318,16 +318,18 @@
           <hr style="border:none;border-top:1px solid var(--border-subtle);margin:20px 0">
           <h3 style="font-size:16px;color:var(--brand-primary);margin-bottom:10px">GitHub 线上同步与数据备份</h3>
           <div class="field">
-            <label for="sTokenInput">GitHub Personal Access Token</label>
+            <label for="sTokenInput">GitHub Fine-grained Personal Access Token</label>
             <div style="display:flex;gap:8px">
-              <input type="password" id="sTokenInput" class="input" placeholder="ghp_ 或 github_pat_ 开头">
+              <input type="password" id="sTokenInput" class="input" placeholder="github_pat_ 或 ghp_ 开头">
               <button type="button" class="btn btn-outline btn-sm" id="testTokenBtn">测试连接</button>
             </div>
+            <p class="field-hint">安全建议：仅授予本仓库 Contents 读写权限并设置较短有效期；在公用电脑使用后请点击下方清除本机令牌。</p>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px">
             <button type="button" class="btn btn-outline btn-sm" id="exportBackupBtn">导出 products.json 备份</button>
             <button type="button" class="btn btn-outline btn-sm" id="devicePairBtn">换手机免输令牌配对码</button>
             <button type="button" class="btn btn-outline btn-sm" id="scanUnusedBtn">扫描仓库冗余图片</button>
+            <button type="button" class="btn btn-danger btn-sm" id="clearTokenBtn">清除本机令牌</button>
           </div>
           <div id="unusedImgsBox" hidden style="margin-top:12px"></div>
         </div>
@@ -419,10 +421,14 @@
             <button type="button" class="pick-opt" data-fill-target="fTag" data-fill-val="特价">特价</button>
           </div>
         </div>
-        <div class="field" style="display:flex;align-items:center;padding-top:24px">
-          <label style="display:inline-flex;align-items:center;gap:8px;margin:0;cursor:pointer">
-            <input type="checkbox" id="fInStock" checked> 展厅有现货，支持到店试坐试躺
-          </label>
+        <div class="field">
+          <label for="fAvailability">库存与到店体验状态</label>
+          <select id="fAvailability" class="select">
+            <option value="pending">库存待确认（默认安全口径）</option>
+            <option value="in_stock">展厅现货（确认可到店试坐试躺）</option>
+            <option value="orderable">门店可订货</option>
+            <option value="out_of_stock">暂时缺货</option>
+          </select>
         </div>
       </div>
     </div>

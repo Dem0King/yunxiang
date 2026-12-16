@@ -14,7 +14,7 @@
     return { isWechat: isWechat, isIOS: isIOS, isAndroid: isAndroid, isStandalone: isStandalone };
   }
 
-  function registerSW() {
+  function registerSW(onUpdateReady) {
     if (!('serviceWorker' in navigator)) return;
     global.addEventListener('load', function () {
       navigator.serviceWorker.register('./sw.js').then(function (reg) {
@@ -23,7 +23,11 @@
           if (!next) return;
           next.addEventListener('statechange', function () {
             if (next.state === 'installed' && navigator.serviceWorker.controller) {
-              YX.showToast('发现展厅新内容，刷新即可更新');
+              if (typeof onUpdateReady === 'function') {
+                onUpdateReady();
+              } else {
+                YX.showToast('发现展厅新内容，刷新即可更新');
+              }
             }
           });
         });

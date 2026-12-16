@@ -1,7 +1,8 @@
-// 云祥家具城 Service Worker v3.0.0
-const CACHE_VERSION = 'v3.0.0';
+// 云祥家具城 Service Worker v4.0.0
+const CACHE_VERSION = 'v4.0.0';
 const STATIC_CACHE = `yunxiang-static-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `yunxiang-runtime-${CACHE_VERSION}`;
+const MAX_RUNTIME_ENTRIES = 60;
 
 const PRECACHE_URLS = [
   './',
@@ -21,8 +22,18 @@ const PRECACHE_URLS = [
   './images/icon-192.png',
   './images/icon-512.png',
   './images/apple-touch-icon.png',
-  './images/grain.webp'
+  './images/grain.webp',
+  './images/hero-ambience.webp',
+  './images/hero-ambience-sm.webp'
 ];
+
+async function trimCache(cacheName, maxItems) {
+  const cache = await caches.open(cacheName);
+  const keys = await cache.keys();
+  if (keys.length > maxItems) {
+    await Promise.all(keys.slice(0, keys.length - maxItems).map(k => cache.delete(k)));
+  }
+}
 
 self.addEventListener('install', event => {
   event.waitUntil(
@@ -76,14 +87,14 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // 图片与图标资源：缓存优先并后台刷新同一缓存
+  // 图片与图标资源：缓存优先并后台刷新，同时控制缓存条目上限
   event.respondWith(
     caches.open(RUNTIME_CACHE).then(cache =>
       cache.match(request).then(cached => {
         const networkFetch = fetch(request)
           .then(res => {
             if (res && res.ok) {
-              cache.put(request, res.clone());
+              cache.put(request, res.clone()).then(() => trimCache(RUNTIME_CACHE, MAX_RUNTIME_ENTRIES));
             }
             return res;
           })

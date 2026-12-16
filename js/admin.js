@@ -17,6 +17,7 @@
     selectedIds: {},
     editingProductId: null,
     draftImages: [],
+    draftImageMeta: {},
     draftVariants: [],
     draftSleepTags: [],
     draftPriceMode: 'consult',
@@ -412,6 +413,7 @@
     }
 
     state.draftImages = (p.images && p.images.length) ? p.images.slice() : (p.image ? [p.image] : []);
+    state.draftImageMeta = p.imageMeta && typeof p.imageMeta === 'object' ? JSON.parse(JSON.stringify(p.imageMeta)) : {};
     state.draftVariants = Array.isArray(p.variants) ? p.variants.map(function (v) { return Object.assign({}, v); }) : [];
     state.draftSleepTags = Array.isArray(p.sleepTags) ? p.sleepTags.slice() : [];
     state.draftPriceMode = p.priceMode || 'consult';
@@ -420,7 +422,8 @@
     document.getElementById('fBrand').value = p.brand;
     document.getElementById('fModel').value = p.model || '';
     document.getElementById('fTag').value = p.tag || '';
-    document.getElementById('fInStock').checked = p.inStock !== false;
+    var availSel = document.getElementById('fAvailability');
+    if (availSel) availSel.value = p.availability || 'pending';
     document.getElementById('fPrice').value = p.price || '';
     document.getElementById('fPriceUnit').value = p.priceUnit || '';
     document.getElementById('fSize').value = (p.specs && p.specs.size) || '';
@@ -519,8 +522,15 @@
       return;
     }
     wrap.innerHTML = state.draftImages.map(function (url, idx) {
+      var meta = state.draftImageMeta[url] || {};
+      var roleVal = meta.role || 'cover';
       return '<div class="thumb-item">' +
         imgHtml(url, '商品图' + (idx + 1), '') +
+        '<select data-thumb-role="' + idx + '" style="width:100%;font-size:11px;padding:3px 4px;border:none;border-top:1px solid var(--border-subtle);background:var(--bg-surface);color:var(--text-primary)">' +
+          '<option value="cover"' + (roleVal === 'cover' ? ' selected' : '') + '>实拍(满幅)</option>' +
+          '<option value="poster"' + (roleVal === 'poster' ? ' selected' : '') + '>海报(完整)</option>' +
+          '<option value="detail"' + (roleVal === 'detail' ? ' selected' : '') + '>细节(完整)</option>' +
+        '</select>' +
         '<div class="thumb-controls">' +
           '<button type="button" class="cover-btn" data-thumb-cover="' + idx + '">' + (idx === 0 ? '封面' : '设封面') + '</button>' +
           '<div>' +
@@ -540,7 +550,9 @@
     var category = document.getElementById('fCategory').value;
     var sub = document.getElementById('fSub').value;
     var tag = document.getElementById('fTag').value.trim();
-    var inStock = document.getElementById('fInStock').checked;
+    var availSel = document.getElementById('fAvailability');
+    var availability = availSel ? availSel.value : 'pending';
+    var inStock = availability === 'in_stock';
     var price = document.getElementById('fPrice').value.trim();
     var priceUnit = document.getElementById('fPriceUnit').value.trim();
     var size = document.getElementById('fSize').value.trim();
@@ -550,6 +562,10 @@
     var desc = document.getElementById('fDesc').value.trim();
     var usdzEl = document.getElementById('fArUsdz');
     var glbEl = document.getElementById('fArGlb');
+    var cleanMeta = {};
+    state.draftImages.forEach(function (u) {
+      if (state.draftImageMeta[u]) cleanMeta[u] = state.draftImageMeta[u];
+    });
 
     return YX.normalizeProduct({
       id: state.editingProductId || ('p' + Date.now()),
@@ -565,6 +581,7 @@
       priceMode: state.draftPriceMode,
       price: price,
       priceUnit: priceUnit,
+      availability: availability,
       inStock: inStock,
       status: 'on',
       specs: { size: size, material: material, color: color, warranty: warranty },
@@ -574,6 +591,7 @@
       arGlb: glbEl ? glbEl.value.trim() : '',
       images: state.draftImages.slice(),
       image: state.draftImages[0] || '',
+      imageMeta: cleanMeta,
       updatedAt: new Date().toISOString()
     }, 0);
   }
@@ -662,15 +680,18 @@
     var p = collectDrawerProduct();
     var box = document.getElementById('livePreviewBox');
     var info = resolveThumb(p.image);
+    var meta = YX.getImageMeta(p, p.image);
+    var avail = YX.getAvailabilityInfo(p);
+    var fitStyle = meta.fit === 'contain' ? 'object-fit:contain;padding:10px;background:var(--bg-subtle)' : 'object-fit:cover';
     var imgTag = info.primary
-      ? '<img src="' + esc(info.primary) + '" alt="预览">'
-      : '<div style="aspect-ratio:4/3;background:var(--bg-subtle);display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:13px">待上传实拍图</div>';
+      ? '<img src="' + esc(info.primary) + '" alt="预览" style="' + fitStyle + '">'
+      : '<div style="aspect-ratio:4/3;background:var(--bg-subtle);display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:13px">待上传商品图片</div>';
     box.innerHTML = '<div class="preview-card">' +
       imgTag +
       '<div class="preview-card-body">' +
-        '<div style="font-size:13px;color:var(--brand-accent);font-weight:600">' + esc(p.brand) + (p.tag ? ' · ' + esc(p.tag) : '') + '</div>' +
+        '<div style="font-size:13px;color:var(--brand-accent);font-weight:600">' + esc(p.brand) + ' · ' + esc(avail.label) + '</div>' +
         '<div style="font-weight:700;margin-top:4px">' + esc(p.name) + '</div>' +
-        '<div style="font-size:13px;color:var(--text-secondary);margin-top:4px">' + esc((p.specs && p.specs.size) || p.desc || '门店实拍现货') + '</div>' +
+        '<div style="font-size:13px;color:var(--text-secondary);margin-top:4px">' + esc((p.specs && p.specs.size) || p.desc || '欢迎到店查看实物') + '</div>' +
         '<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border-subtle);font-weight:700">' + esc(YX.formatPrice(p)) + '</div>' +
       '</div>' +
     '</div>';
@@ -685,6 +706,21 @@
     }
 
     var product = collectDrawerProduct();
+
+    // 发布前数据一致性校验
+    if ((product.priceMode === 'fixed' || product.priceMode === 'from') && (!product.price || isNaN(Number(product.price)) || Number(product.price) <= 0)) {
+      YX.showToast('明码一口价或起售价必须填写有效正数金额', 'error');
+      document.getElementById('fPrice').focus();
+      return;
+    }
+    var badVarImg = (product.variants || []).some(function (v) {
+      return v.image && product.images.indexOf(v.image) === -1;
+    });
+    if (badVarImg) {
+      YX.showToast('存在变体绑定了不属于本商品的图片，请重新选择对应图片', 'error');
+      return;
+    }
+
     var btn = document.getElementById('saveProductBtn');
     btn.disabled = true;
     btn.textContent = '正在保存...';
@@ -1343,6 +1379,24 @@
     ['fName', 'fBrand', 'fModel', 'fTag', 'fPrice', 'fPriceUnit', 'fSize', 'fDesc'].forEach(function (id) {
       document.getElementById(id).addEventListener('input', updateLivePreview);
     });
+    var availSel = document.getElementById('fAvailability');
+    if (availSel) availSel.addEventListener('change', updateLivePreview);
+
+    document.getElementById('draftThumbGrid').addEventListener('change', function (e) {
+      var roleSel = e.target.closest('[data-thumb-role]');
+      if (!roleSel) return;
+      var idx = parseInt(roleSel.dataset.thumbRole, 10);
+      var url = state.draftImages[idx];
+      if (!url) return;
+      var role = roleSel.value;
+      state.draftImageMeta[url] = {
+        role: role,
+        fit: (role === 'poster' || role === 'detail') ? 'contain' : 'cover',
+        alt: document.getElementById('fName').value.trim() || '',
+        position: 'center'
+      };
+      updateLivePreview();
+    });
 
     var uploadZone = document.getElementById('productUploadZone');
     var productFilesInput = document.getElementById('productFilesInput');
@@ -1694,6 +1748,18 @@
       a.download = 'yunxiang-products-backup.json';
       a.click();
     });
+
+    var clearTokenBtn = document.getElementById('clearTokenBtn');
+    if (clearTokenBtn) {
+      clearTokenBtn.addEventListener('click', function () {
+        if (!confirm('确定清除保存在当前浏览器的 GitHub 令牌？下次线上同步需重新输入或扫码配对。')) return;
+        YX.Storage.setToken('');
+        YX.Storage.setWorkMode('draft');
+        document.getElementById('sTokenInput').value = '';
+        renderStatusBar();
+        YX.showToast('已清除本机保存的 GitHub 令牌', 'success');
+      });
+    }
 
     // 换手机免手输令牌配对弹窗
     var pairModal = document.getElementById('devicePairModal');

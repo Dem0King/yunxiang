@@ -2,11 +2,12 @@
   "schemaVersion": 2,
   "store": {
     "name": "云祥家具城",
-    "slogan": "恭城燕新路实体展厅，喜临门与琪辉官方授权",
-    "notice": "全城送货上门，专业师傅免费安装，床垫质保10年",
+    "slogan": "恭城燕新路实体展厅，主营喜临门床垫与琪辉功能沙发，欢迎到店试坐试躺",
+    "notice": "送货安装范围及质保细则以门店当面或微信确认为准",
     "address": "恭城燕新路 · 云祥家具城",
     "parking": "燕新路路边可停车，公交站步行3分钟",
     "hours": "每天 10:00 - 18:00",
+    "timezone": "Asia/Shanghai",
     "phone": "18177310007",
     "backupPhones": [
       "13457337032",
@@ -26,7 +27,7 @@
       "brand": "喜临门",
       "name": "欢乐颂 系列床垫",
       "model": "XLM-HLS",
-      "desc": "独立袋装弹簧 + 乳胶舒适层，贴合人体曲线，静音抗干扰。喜临门旗舰系列，为深度睡眠而生。",
+      "desc": "独立袋装弹簧搭配乳胶舒适层，侧睡贴合且减少伴侣翻身干扰，具体睡感与配置欢迎到店实躺体验。",
       "tag": "主推",
       "tagType": "hot",
       "action": "咨询价格",
@@ -35,13 +36,14 @@
       "priceMode": "consult",
       "price": "",
       "priceUnit": "元/张",
-      "inStock": true,
+      "availability": "pending",
+      "inStock": false,
       "status": "on",
       "specs": {
         "size": "1.8 × 2.0 m / 1.5 × 2.0 m",
-        "material": "独立袋装弹簧 + 天然乳胶",
+        "material": "独立袋装弹簧 + 乳胶舒适层（以实物资料为准）",
         "color": "经典米白",
-        "warranty": "质保10年"
+        "warranty": "质保条款以门店与品牌凭证为准"
       },
       "sleepTags": ["anti-disturb", "medium", "side"],
       "variants": [
@@ -52,14 +54,22 @@
       "images": [
         "images/product_1_1788553492634.jpg"
       ],
-      "updatedAt": "2026-09-05T14:30:00.000Z"
+      "imageMeta": {
+        "images/product_1_1788553492634.jpg": {
+          "role": "poster",
+          "fit": "contain",
+          "alt": "喜临门欢乐颂系列床垫品牌宣传图",
+          "position": "center"
+        }
+      },
+      "updatedAt": "2026-12-16T14:45:00.000Z"
     },
     {
       "id": "p2",
       "brand": "琪辉",
       "name": "电动功能沙发",
       "model": "QH-801",
-      "desc": "一键电动调节靠背与脚踏，可坐可躺可小憩，包裹感强，适合现代客厅与小户型。",
+      "desc": "电动调节靠背与脚托，兼顾日常待客与居家放松，具体座位组合、面料色卡及展开尺寸欢迎到店体验确认。",
       "tag": "新品",
       "tagType": "new",
       "action": "咨询价格",
@@ -68,31 +78,39 @@
       "priceMode": "consult",
       "price": "",
       "priceUnit": "元/套",
-      "inStock": true,
+      "availability": "pending",
+      "inStock": false,
       "status": "on",
       "specs": {
-        "size": "三人位 / 多规格可选",
-        "material": "科技布 / 高弹海绵 / 合金支架",
-        "color": "暖咖色",
-        "warranty": "质保3年"
+        "size": "三人位 / 多规格可咨询门店",
+        "material": "科技布 / 高弹海绵 / 金属支架（以实物为准）",
+        "color": "暖咖 / 浅灰等多色可选",
+        "warranty": "售后细则以门店凭证为准"
       },
       "variants": [
-        { "label": "110° 会客坐姿 · 暖咖", "size": "2.8 × 0.98 m（三人位）", "priceMode": "consult", "price": "", "swatchColor": "#A58A73", "image": "images/product_2_1788553508127.jpg" },
-        { "label": "135° 观影半躺 · 暖咖", "size": "2.8 × 1.35 m（展开腿托）", "priceMode": "consult", "price": "", "swatchColor": "#8C6F56", "image": "images/img_1788608532067_mv3hoc.jpg" },
-        { "label": "160° 零重力全躺 · 贵妃组", "size": "3.4 × 1.65 m（四人位）", "priceMode": "consult", "price": "", "swatchColor": "#C4BDB3", "image": "images/img_1788608925448_j2gxwd.jpg" }
+        { "label": "三人位（常规客厅）", "size": "具体外廓尺寸以门店实测为准", "priceMode": "consult", "price": "", "swatchColor": "#A58A73" },
+        { "label": "四人位 / 组合位（可咨询定制）", "size": "具体外廓尺寸以门店实测为准", "priceMode": "consult", "price": "", "swatchColor": "#C4BDB3" }
       ],
       "image": "images/product_2_1788553508127.jpg",
       "images": [
         "images/product_2_1788553508127.jpg"
       ],
-      "updatedAt": "2026-09-05T14:30:00.000Z"
+      "imageMeta": {
+        "images/product_2_1788553508127.jpg": {
+          "role": "poster",
+          "fit": "contain",
+          "alt": "琪辉功能沙发系列宣传图",
+          "position": "center"
+        }
+      },
+      "updatedAt": "2026-12-16T14:45:00.000Z"
     },
     {
       "id": "p3",
       "brand": "喜临门",
       "name": "云呼吸系列床垫",
       "model": "XLM-YHX",
-      "desc": "高密度回弹海绵搭配可拆洗亲肤面料，透气舒爽，打理省心。",
+      "desc": "主打透气亲肤与均衡承托，日常打理省心，具体软硬度与内层结构以门店实物与产品资料为准。",
       "tag": "",
       "tagType": "",
       "action": "咨询价格",
@@ -101,42 +119,51 @@
       "priceMode": "consult",
       "price": "",
       "priceUnit": "元/张",
-      "inStock": true,
+      "availability": "pending",
+      "inStock": false,
       "status": "on",
       "specs": {
         "size": "1.8 × 2.0 m / 1.5 × 2.0 m",
-        "material": "高密度回弹海绵 + 可拆洗面料",
+        "material": "针织透气面料 + 复合承托层（以实物资料为准）",
         "color": "云朵白",
-        "warranty": "质保10年"
+        "warranty": "质保条款以门店与品牌凭证为准"
       },
       "sleepTags": ["breathable", "medium", "kids"],
       "variants": [
-        { "label": "1.5 × 2.0 m", "size": "1.5 × 2.0 m", "priceMode": "consult", "price": "" },
-        { "label": "1.8 × 2.0 m", "size": "1.8 × 2.0 m", "priceMode": "consult", "price": "" }
+        { "label": "1.5 × 2.0 m 标准双人", "size": "1.5 × 2.0 m", "priceMode": "consult", "price": "" },
+        { "label": "1.8 × 2.0 m 豪华大床", "size": "1.8 × 2.0 m", "priceMode": "consult", "price": "" }
       ],
       "image": "images/product_3_1788553604128.jpg",
       "images": [
         "images/product_3_1788553604128.jpg"
       ],
-      "updatedAt": "2026-09-05T14:30:00.000Z"
+      "imageMeta": {
+        "images/product_3_1788553604128.jpg": {
+          "role": "poster",
+          "fit": "contain",
+          "alt": "喜临门云呼吸系列床垫品牌宣传图",
+          "position": "center"
+        }
+      },
+      "updatedAt": "2026-12-16T14:45:00.000Z"
     }
   ],
   "brands": [
     {
       "id": "b1",
       "name": "喜临门",
-      "badge": "核心品牌",
+      "badge": "经销品牌",
       "badgeType": "core",
-      "desc": "喜临门家居专注睡眠与健康，以独立弹簧、天然乳胶与记忆棉技术带来整夜安稳支撑。云祥家具城为恭城区域正式代理，全系床垫可到店试躺。",
+      "desc": "专注床垫与睡眠产品。云祥家具城在恭城实体展厅提供喜临门在售款式实躺体验，具体在售型号与售后条款欢迎到店咨询。",
       "feature": true,
       "image": "images/brand_1_1788548431251.jpg"
     },
     {
       "id": "b2",
       "name": "琪辉功能沙发",
-      "badge": "合作品牌",
+      "badge": "经销品牌",
       "badgeType": "new",
-      "desc": "琪辉专注多功能电动沙发研发，一键调节坐躺角度，兼顾客厅待客与日常小憩，大小户型皆能舒展自如。",
+      "desc": "主打客厅功能沙发产品，支持坐姿与半躺舒展体验。具体面料小样、尺寸组合与现货情况欢迎前往恭城展厅试坐。",
       "feature": false,
       "image": "images/brand_2_1788553379400.jpg"
     }

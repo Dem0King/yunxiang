@@ -1,35 +1,43 @@
-/* 云祥家具城设计系统 Tokens
-   方向：当代建筑感家具画册 (Architectural Gallery Showroom)
-   字号纪律：正文严格 3 档 (13px / 15px / 18px)，品牌与 H1 单独架构缩放 */
-:root {
-  --bg-page: #F7F6F3;
-  --bg-surface: #FFFFFF;
-  --bg-subtle: #EFECE6;
-  --bg-warm: #FAF8F5;
+/* 云祥家具城 v4.0-R1 设计系统 Tokens
+   风格：Architectural Living Gallery（建筑石灰白 + 烟熏胡桃 + 松林灰绿）
+   支持日间默认主题与可选夜间暖灯主题，所有图片保持原色不施加染色滤镜 */
+:root,
+[data-theme="day"] {
+  --bg-page: #F4F3EF;
+  --bg-surface: #FCFBF9;
+  --bg-elevated: #EAE7E0;
+  --bg-subtle: #E6E2DA;
+  --bg-warm: #F0EDE6;
 
-  --text-primary: #1A1715;
-  --text-secondary: #5E574F;
-  --text-muted: #766E65;
+  --text-primary: #161513;
+  --text-secondary: #57534C;
+  --text-muted: #716B62;
 
-  --brand-primary: #2C211B;
-  --brand-primary-hover: #1E1612;
-  --brand-accent: #9E6B3E;
-  --brand-accent-soft: #EFE5DA;
+  --brand-primary: #1E1A17;
+  --brand-primary-hover: #0F0D0C;
+  --brand-primary-fg: #FCFBF9;
 
-  --border-subtle: #E4DFD6;
-  --border-strong: #CEC6B9;
+  --brand-accent: #2E4A3F;
+  --brand-accent-hover: #22382F;
+  --brand-accent-soft: #E3ECE8;
 
-  --status-success: #1F7A52;
-  --status-success-bg: #E8F5EE;
-  --status-warning: #A6631B;
-  --status-warning-bg: #FDF3E7;
-  --status-danger: #B83B2F;
-  --status-danger-bg: #FCECEB;
+  --hairline: rgba(22, 21, 19, 0.11);
+  --border-subtle: rgba(22, 21, 19, 0.11);
+  --border-strong: rgba(22, 21, 19, 0.24);
 
-  --font-display: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+  --header-scrolled-bg: rgba(252, 251, 249, 0.94);
+  --tabbar-bg: rgba(252, 251, 249, 0.96);
+
+  --status-success: #1E6B4B;
+  --status-success-bg: #E5F3EC;
+  --status-warning: #925614;
+  --status-warning-bg: #FBF1E3;
+  --status-danger: #A93328;
+  --status-danger-bg: #FBEAE8;
+
+  --font-display: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
   --font-sans: "PingFang SC", "Microsoft YaHei UI", "Noto Sans SC", system-ui, -apple-system, sans-serif;
 
-  /* 严格 3 档正文字号 */
   --text-sm: 0.8125rem;   /* 13px */
   --text-body: 0.9375rem; /* 15px */
   --text-lg: 1.125rem;    /* 18px */
@@ -39,14 +47,52 @@
   --radius-lg: 14px;
   --radius-xl: 20px;
 
-  --shadow-sm: 0 1px 2px rgba(26, 23, 21, 0.05);
-  --shadow-md: 0 6px 20px rgba(26, 23, 21, 0.08);
-  --shadow-lg: 0 18px 42px rgba(26, 23, 21, 0.14);
+  --shadow-sm: 0 1px 2px rgba(22, 21, 19, 0.05);
+  --shadow-md: 0 8px 24px rgba(22, 21, 19, 0.08);
+  --shadow-lg: 0 22px 48px rgba(22, 21, 19, 0.16);
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-gallery: cubic-bezier(0.16, 1, 0.3, 1);
   --dur-fast: 160ms;
-  --dur-base: 220ms;
+  --dur-base: 240ms;
+}
+
+[data-theme="evening"] {
+  --bg-page: #151311;
+  --bg-surface: #1E1B18;
+  --bg-elevated: #282420;
+  --bg-subtle: #2F2A25;
+  --bg-warm: #231F1B;
+
+  --text-primary: #F3EFE8;
+  --text-secondary: #B6AEA3;
+  --text-muted: #938B80;
+
+  --brand-primary: #EDE6DC;
+  --brand-primary-hover: #FFFFFF;
+  --brand-primary-fg: #161513;
+
+  --brand-accent: #C89462;
+  --brand-accent-hover: #D6A574;
+  --brand-accent-soft: rgba(200, 148, 98, 0.16);
+
+  --hairline: rgba(243, 239, 232, 0.12);
+  --border-subtle: rgba(243, 239, 232, 0.12);
+  --border-strong: rgba(243, 239, 232, 0.25);
+
+  --header-scrolled-bg: rgba(21, 19, 17, 0.94);
+  --tabbar-bg: rgba(24, 21, 19, 0.96);
+
+  --status-success: #5AC092;
+  --status-success-bg: rgba(90, 192, 146, 0.14);
+  --status-warning: #E5A95D;
+  --status-warning-bg: rgba(229, 169, 93, 0.15);
+  --status-danger: #E97B70;
+  --status-danger-bg: rgba(233, 123, 112, 0.16);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.36);
+  --shadow-lg: 0 22px 48px rgba(0, 0, 0, 0.52);
 }
 
 *, *::before, *::after {
@@ -64,16 +110,19 @@ html {
 body {
   font-family: var(--font-sans);
   font-size: var(--text-body);
-  line-height: 1.55;
+  line-height: 1.6;
   color: var(--text-primary);
   background: var(--bg-page);
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
   overflow-x: hidden;
+  transition: background-color var(--dur-base) var(--ease-out),
+              color var(--dur-base) var(--ease-out);
 }
 
-/* 静态预烘焙纸感肌理（零 SVG 滤镜 GPU 开销） */
-body::before {
+/* 静态轻纸感肌理（仅日间模式极低透明度，不给商品照片染色） */
+[data-theme="day"] body::before,
+:root:not([data-theme="evening"]) body::before {
   content: "";
   position: fixed;
   inset: 0;
@@ -82,7 +131,7 @@ body::before {
   background-image: url('../images/grain.webp');
   background-repeat: repeat;
   background-size: 64px 64px;
-  opacity: 0.45;
+  opacity: 0.28;
 }
 
 img {
@@ -107,6 +156,11 @@ button {
   border: none;
 }
 
+:focus-visible {
+  outline: 2px solid var(--brand-accent);
+  outline-offset: 2px;
+}
+
 .tabular {
   font-variant-numeric: tabular-nums;
 }
@@ -122,14 +176,14 @@ button {
   border: 0;
 }
 
-/* 统一按钮与交互基类（显式声明过渡属性，绝不使用 transition: all） */
+/* 统一按钮与交互基类 */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 40px;
-  padding: 0 16px;
+  min-height: 44px;
+  padding: 0 18px;
   border-radius: var(--radius-md);
   font-size: var(--text-body);
   font-weight: 600;
@@ -147,7 +201,7 @@ button {
 
 .btn-primary {
   background: var(--brand-primary);
-  color: #FFFFFF;
+  color: var(--brand-primary-fg);
 }
 
 .btn-primary:hover {
@@ -159,8 +213,12 @@ button {
   color: #FFFFFF;
 }
 
+[data-theme="evening"] .btn-accent {
+  color: #161513;
+}
+
 .btn-accent:hover {
-  background: #885A32;
+  background: var(--brand-accent-hover);
 }
 
 .btn-outline {
@@ -171,7 +229,7 @@ button {
 
 .btn-outline:hover {
   border-color: var(--brand-primary);
-  background: var(--bg-subtle);
+  background: var(--bg-elevated);
 }
 
 .btn-danger {
@@ -180,26 +238,26 @@ button {
 }
 
 .btn-danger:hover {
-  background: #9B2E24;
+  opacity: 0.92;
 }
 
 .btn-sm {
-  min-height: 34px;
-  padding: 0 12px;
+  min-height: 36px;
+  padding: 0 13px;
   font-size: var(--text-sm);
 }
 
 /* 通用轻提示 Toast */
 .yx-toast {
   position: fixed;
-  top: 16px;
+  top: 18px;
   left: 50%;
   transform: translate(-50%, -18px);
   z-index: 1200;
   padding: 10px 18px;
   border-radius: var(--radius-md);
   background: var(--brand-primary);
-  color: #FFFFFF;
+  color: var(--brand-primary-fg);
   font-size: var(--text-sm);
   font-weight: 500;
   box-shadow: var(--shadow-lg);
@@ -217,10 +275,12 @@ button {
 
 .yx-toast.success {
   background: var(--status-success);
+  color: #FFFFFF;
 }
 
 .yx-toast.error {
   background: var(--status-danger);
+  color: #FFFFFF;
 }
 
 @media (prefers-reduced-motion: reduce) {
