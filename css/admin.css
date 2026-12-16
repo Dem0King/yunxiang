@@ -735,6 +735,7 @@
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   padding: 18px;
+  min-width: 0;
 }
 
 .poster-canvas-wrap {
@@ -788,13 +789,13 @@
 /* 品牌与设置区 */
 .settings-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 18px;
 }
 
-@media (min-width: 920px) {
+@media (min-width: 960px) {
   .settings-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 }
 

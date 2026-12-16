@@ -288,7 +288,7 @@
   position: relative;
   z-index: 2;
   width: 100%;
-  padding: 96px 0 36px;
+  padding: 96px 0 56px;
 }
 
 @media (min-width: 900px) {
@@ -298,16 +298,17 @@
 }
 
 .hero-content {
-  max-width: 560px;
+  max-width: 600px;
 }
 
 .hero-title {
   font-family: var(--font-display);
-  font-size: clamp(2.1rem, 4.8vw, 3.85rem);
+  font-size: clamp(1.95rem, 4.1vw, 3.45rem);
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.14;
   letter-spacing: -0.025em;
   color: #161513;
+  text-wrap: balance;
 }
 
 .hero-lead {
@@ -463,13 +464,14 @@
 }
 
 .select-ctrl {
-  min-height: 44px;
+  height: 44px;
   padding: 0 12px;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
   background: var(--bg-surface);
   font-size: var(--text-sm);
   font-weight: 500;
+  line-height: 42px;
   color: var(--text-primary);
 }
 

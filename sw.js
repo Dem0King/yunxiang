@@ -1,5 +1,5 @@
-// 云祥家具城 Service Worker v4.0.0
-const CACHE_VERSION = 'v4.0.0';
+// 云祥家具城 Service Worker v4.0.1
+const CACHE_VERSION = 'v4.0.1';
 const STATIC_CACHE = `yunxiang-static-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `yunxiang-runtime-${CACHE_VERSION}`;
 const MAX_RUNTIME_ENTRIES = 60;
